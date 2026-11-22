@@ -1,0 +1,710 @@
+{
+  "fer": {
+    "name": "Fer",
+    "intro": [
+      "The Fers have kept this break in the scarp for longer than the songs count. Iron holds here. Anything cleverer than iron does not: the sky sees to that.",
+      "Sixty years ago the second sun came near and the sky burned for two years. The old ones call it the Nearing. It is six years off again.",
+      "You speak for Fer. Set the households to their works, give one order to build and one to learn each season, and watch what the hold draws to itself: the more there is of Fer, the more notice it gets."
+    ],
+    "calendar": {
+      "seasons": [
+        "Ember",
+        "Setting",
+        "Deep",
+        "Rising"
+      ],
+      "length": 24,
+      "start_year": 17,
+      "year": "Year",
+      "notes": {
+        "Ember": "Er Minor lights the night: no true dark, and the palms bear well.",
+        "Deep": "True dark. The palms bear little, and the living things stir."
+      }
+    },
+    "tides": {
+      "name": "Flux",
+      "levels": [
+        "Still",
+        "Flowing",
+        "High",
+        "Storm"
+      ],
+      "weights": [
+        3,
+        4,
+        2,
+        1
+      ],
+      "by_season": {
+        "Deep": 0.5
+      },
+      "rise": 1.5,
+      "forecast": "1 + 2 * skyreading",
+      "notes": {
+        "High": "High flux: weaving is strong, old devices wear.",
+        "Storm": "Flux storm: the sky stands in curtains. Weaving is at its strongest; devices fail; Fer is seen from far off."
+      }
+    },
+    "stocks": {
+      "food": {
+        "name": "Food",
+        "start": 20,
+        "max": "30 + 20 * pits",
+        "warn": "people * 2"
+      },
+      "stone": {
+        "name": "Stone",
+        "start": 6,
+        "max": 40
+      },
+      "metal": {
+        "name": "Metal",
+        "start": 4,
+        "max": 30
+      },
+      "lore": {
+        "name": "Lore",
+        "start": 0,
+        "max": 40
+      },
+      "notice": {
+        "name": "Notice",
+        "start": 4,
+        "max": 100,
+        "show_max": false,
+        "rate": "0.15 * people + 0.25 * works + (2 - stillroom) * (lamp + pump) + 2 * storm + diggings - 2.5"
+      }
+    },
+    "values": {
+      "watch": {
+        "name": "Watch",
+        "show": true,
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp"
+      },
+      "relics": "lamp + pump",
+      "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1)"
+    },
+    "people": {
+      "name": "households",
+      "start": 6,
+      "eats": {
+        "food": 1
+      },
+      "growth": "0.34 if food > people * 2 else 0",
+      "room": "6 + 3 * hulks",
+      "grow_text": "A new household raises its roof in Fer.",
+      "shrink_text": "A household leaves Fer.",
+      "starve_text": "Hunger takes %d of the households. Gone south, the elders say."
+    },
+    "works": {
+      "palms": {
+        "name": "Vent-palms",
+        "start": 1,
+        "staff": 3,
+        "max": 3,
+        "hands": 3,
+        "cost": {
+          "stone": 4
+        },
+        "yields": {
+          "food": "(1.5 if deep else (3 if ember else 2.5)) + 0.5 * canals"
+        },
+        "text": "Food from each hand: most in the Ember, little in the Deep."
+      },
+      "beds": {
+        "name": "Fungus beds",
+        "max": 2,
+        "hands": 2,
+        "cost": {
+          "stone": 3
+        },
+        "needs": "mycel",
+        "yields": {
+          "food": 1.5
+        },
+        "text": "Food from each hand, the same in every season."
+      },
+      "quarry": {
+        "name": "Scarp quarry",
+        "start": 1,
+        "staff": 1,
+        "max": 2,
+        "hands": 2,
+        "cost": {
+          "metal": 2
+        },
+        "yields": {
+          "stone": 2
+        },
+        "text": "Stone from each hand."
+      },
+      "diggings": {
+        "name": "Scrap diggings",
+        "max": 2,
+        "hands": 2,
+        "cost": {
+          "stone": 3
+        },
+        "yields": {
+          "metal": 1.5
+        },
+        "text": "Metal from each hand, out of the old hulls. Digging among them gets Fer noticed."
+      },
+      "hulks": {
+        "name": "Hulk-houses",
+        "max": 4,
+        "cost": {
+          "metal": 3,
+          "stone": 2
+        },
+        "dearer": 0.25,
+        "text": "Room for three more households, under old hull plate."
+      },
+      "pits": {
+        "name": "Store-pits",
+        "max": 2,
+        "cost": {
+          "stone": 6
+        },
+        "text": "Keep 20 more food."
+      },
+      "wall": {
+        "name": "Scrap wall",
+        "max": 2,
+        "cost": {
+          "stone": 5,
+          "metal": 4
+        },
+        "dearer": 0.5,
+        "text": "Watch +3."
+      },
+      "post": {
+        "name": "Watch post",
+        "max": 2,
+        "hands": 2,
+        "cost": {
+          "stone": 2,
+          "metal": 2
+        },
+        "text": "Watch +2 for each hand that stands it."
+      },
+      "forge": {
+        "name": "Forge",
+        "max": 1,
+        "hands": 2,
+        "cost": {
+          "stone": 4,
+          "metal": 3
+        },
+        "needs": "ironwork",
+        "upkeep": {
+          "metal": 0.5
+        },
+        "text": "Watch +1.5 for each hand at it: spearheads and ring-mail. Eats half a metal a season."
+      },
+      "lodge": {
+        "name": "Singers' lodge",
+        "max": 1,
+        "hands": 2,
+        "cost": {
+          "stone": 3
+        },
+        "yields": {
+          "lore": "1 + 0.5 * tablets"
+        },
+        "text": "Lore from each hand: the songs gone over, the old count kept."
+      },
+      "ring": {
+        "name": "Weavers' ring",
+        "max": 1,
+        "hands": 2,
+        "cost": {
+          "stone": 6
+        },
+        "needs": "weaving",
+        "text": "Watch for each hand, more the higher the flux: +1 when still, +4 in a storm."
+      },
+      "lamp": {
+        "name": "The Lamp",
+        "max": 0,
+        "text": "A relic of the Erebus. Watch +4 while it burns. It gets Fer noticed."
+      },
+      "pump": {
+        "name": "The Pump",
+        "max": 0,
+        "makes": {
+          "food": 3
+        },
+        "text": "A relic of the Erebus. Warm water to the palms: 3 food a season. It gets Fer noticed."
+      },
+      "tablets": {
+        "name": "Clay tablets",
+        "finding": true,
+        "cost": {
+          "lore": 4
+        },
+        "needs": "lodge",
+        "text": "The count written down. Each hand in the lodge brings half as much lore again."
+      },
+      "canals": {
+        "name": "Vent canals",
+        "finding": true,
+        "cost": {
+          "lore": 6
+        },
+        "text": "Warm water led to the roots. Each hand in the palms brings half a measure more."
+      },
+      "mycel": {
+        "name": "The under-thread",
+        "finding": true,
+        "cost": {
+          "lore": 5
+        },
+        "text": "How to bed the pale fungus that feeds in the dark. Opens the fungus beds."
+      },
+      "ironwork": {
+        "name": "Ironwork",
+        "finding": true,
+        "cost": {
+          "lore": 7
+        },
+        "text": "Bloom iron from scrap, the Taros way. Opens the forge."
+      },
+      "skyreading": {
+        "name": "Sky-reading",
+        "finding": true,
+        "cost": {
+          "lore": 6
+        },
+        "text": "The curtains read like weather. The flux is told two seasons further ahead."
+      },
+      "weaving": {
+        "name": "Flux-weaving",
+        "finding": true,
+        "cost": {
+          "lore": 10
+        },
+        "text": "Hands that can lean on the sky. Opens the weavers' ring."
+      },
+      "stillroom": {
+        "name": "The still room",
+        "finding": true,
+        "cost": {
+          "lore": 9,
+          "metal": 4
+        },
+        "needs": "erebus",
+        "text": "A room lined in hull plate where the sky does not reach. Relics wear far slower, and draw half the notice."
+      }
+    },
+    "events": [
+      {
+        "id": "hull",
+        "if": "erebus",
+        "role": "story",
+        "text": "The hull of the Erebus still smokes on the flats, a day's ride out. Whatever is in it will not be there long.",
+        "choices": [
+          {
+            "text": "Send two households to strip it before the Deep.",
+            "if": "idle >= 2",
+            "do": [
+              {
+                "random": [
+                  [
+                    {
+                      "say": "They come back with plate, wire, and a machine that lifts water by itself.",
+                      "stock": {
+                        "metal": 8,
+                        "notice": 4
+                      },
+                      "work": {
+                        "pump": 1
+                      }
+                    }
+                  ],
+                  [
+                    {
+                      "say": "They come back with plate and wire, and without Old Hask, who went in first. Something was already there.",
+                      "role": "combat",
+                      "stock": {
+                        "metal": 8,
+                        "notice": 4
+                      },
+                      "people": -1
+                    }
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "text": "Take only what lies outside it.",
+            "say": "A cartload of plate. The hull is left to the flats.",
+            "do": [
+              {
+                "stock": {
+                  "metal": 4
+                },
+                "set": "nest"
+              }
+            ]
+          },
+          {
+            "text": "Leave it. Fer has iron enough.",
+            "say": "By the next Deep there are lights in the hull that are not fires.",
+            "do": [
+              {
+                "set": "nest"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "erebus",
+        "if": "turn >= 2",
+        "chance": 0.6,
+        "role": "story",
+        "text": "A star falls the wrong way: slow, burning, and it does not go out. It comes down beyond the scarp. By morning there are strangers at the gate in cloth no one has seen, eleven of them, and one word painted on what they carry: EREBUS.",
+        "do": [
+          {
+            "set": "erebus",
+            "stock": {
+              "notice": 6
+            }
+          }
+        ],
+        "choices": [
+          {
+            "text": "Open the gate. Take the Perds in, and what they carry.",
+            "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it.",
+            "do": [
+              {
+                "people": 2,
+                "work": {
+                  "lamp": 1
+                },
+                "stock": {
+                  "lore": 3
+                },
+                "set": "perds"
+              }
+            ]
+          },
+          {
+            "text": "Feed them, hear them out, and send them along the Gird to Rigs.",
+            "say": "They talk half the night. The singers keep what they can of it.",
+            "do": [
+              {
+                "stock": {
+                  "food": -4,
+                  "lore": 4
+                }
+              }
+            ]
+          },
+          {
+            "text": "Bar the gate. What follows falling stars will follow them.",
+            "say": "They go round by the scarp road. No one in Fer sleeps well.",
+            "do": [
+              {
+                "stock": {
+                  "notice": -4
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lamp_fails",
+        "once": false,
+        "if": "lamp",
+        "chance": "wear",
+        "role": "warning",
+        "text": "The Lamp over the gate gutters, sings one high note, and is a dead thing of glass.",
+        "do": [
+          {
+            "work": {
+              "lamp": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "pump_fails",
+        "once": false,
+        "if": "pump",
+        "chance": "wear",
+        "role": "warning",
+        "text": "The Pump runs backward for a morning, then seizes for good.",
+        "do": [
+          {
+            "work": {
+              "pump": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "visitors",
+        "if": "turn >= 7 and notice >= 20",
+        "chance": 0.4,
+        "role": "story",
+        "text": "Three figures in sealed suits walk in off the flats at noon and stop a spear's throw from the gate. One holds up empty hands. They want to stand on the wall for a night and measure the sky.",
+        "choices": [
+          {
+            "text": "Let them up.",
+            "say": "They measure until dawn and say little. One leaves a bar of clean metal on the wall, the way one leaves bread at a shrine.",
+            "do": [
+              {
+                "stock": {
+                  "lore": 5,
+                  "metal": 5,
+                  "notice": 4
+                }
+              }
+            ]
+          },
+          {
+            "text": "Sell them food and no more.",
+            "if": "food >= 12",
+            "say": "They pay in wire and go back the way they came.",
+            "do": [
+              {
+                "stock": {
+                  "food": -6,
+                  "metal": 7
+                }
+              }
+            ]
+          },
+          {
+            "text": "Spears on the wall. They are not of the Whorls.",
+            "say": "They back away without turning round. Whatever they wanted to learn, they learn it somewhere else.",
+            "do": [
+              {
+                "stock": {
+                  "notice": -2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "singer",
+        "if": "lodge",
+        "chance": 0.35,
+        "role": "story",
+        "text": "A blind singer from Taros asks for a place by the lodge fire. She has the count of the Whorls as it was sung before the last Nearing.",
+        "do": [
+          {
+            "stock": {
+              "lore": 4
+            }
+          }
+        ]
+      },
+      {
+        "id": "riders",
+        "once": false,
+        "if": "not deep",
+        "chance": 0.2,
+        "text": "Scarab-riders from Rigs unload at the gate.",
+        "choices": [
+          {
+            "text": "Six food for five metal.",
+            "if": "food >= 14",
+            "do": [
+              {
+                "stock": {
+                  "food": -6,
+                  "metal": 5
+                }
+              }
+            ]
+          },
+          {
+            "text": "Five stone for six food.",
+            "if": "stone >= 5",
+            "do": [
+              {
+                "stock": {
+                  "stone": -5,
+                  "food": 6
+                }
+              }
+            ]
+          },
+          {
+            "text": "Nothing today.",
+            "do": []
+          }
+        ]
+      },
+      {
+        "id": "bearing",
+        "once": false,
+        "if": "ember",
+        "chance": 0.25,
+        "role": "success",
+        "text": "The palms bear twice. The children are sick of fruit.",
+        "do": [
+          {
+            "stock": {
+              "food": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "curtains",
+        "once": false,
+        "if": "storm",
+        "chance": 0.6,
+        "role": "warning",
+        "text": "The sky stands in curtains of green fire. Iron sings on its pegs, and every dead device in the scrap wakes for an hour.",
+        "do": [
+          {
+            "if": "ring_hands",
+            "then": [
+              {
+                "say": "The weavers stand in it till dawn, and learn.",
+                "stock": {
+                  "lore": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "omen",
+        "if": "left <= 8",
+        "role": "story",
+        "text": "Er Minor no longer sets. The oldest woman in Fer, who was a child at the last Nearing, has her bed carried to the wall to watch it come.",
+        "do": [
+          {
+            "stock": {
+              "notice": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "nearing",
+        "if": "left <= 3",
+        "role": "combat",
+        "text": "The Nearing. Two suns in one sky and no night at all. Out on the flats, everything that lives or walks is moving the same way: toward the last lit place.",
+        "do": [
+          {
+            "threat": "nearing"
+          }
+        ]
+      }
+    ],
+    "threats": {
+      "shamblers": {
+        "name": "Mag-shamblers",
+        "if": "notice >= 8 and (deep or tide >= 2)",
+        "chance": "0.2 + notice / 200",
+        "strength": "2 + notice / 8 + tide + 2 * nest",
+        "text": "Shamblers have come down off the scarp: slow, wide, crusted in iron filings. They are circling toward the stores.",
+        "held_text": "The shamblers lean on the wall for a night, find it stands, and drift off north.",
+        "lost_text": "The shamblers come through the fence as if it were reeds.",
+        "on_held": [
+          {
+            "stock": {
+              "notice": -3
+            }
+          }
+        ],
+        "on_lost": [
+          {
+            "stock": {
+              "food": -8
+            }
+          },
+          {
+            "if": "turn >= 8",
+            "then": [
+              {
+                "people": -1,
+                "say": "A household is not found afterwards."
+              }
+            ]
+          }
+        ]
+      },
+      "bent": {
+        "name": "The Bent",
+        "if": "food >= 24 and turn >= 5",
+        "chance": 0.2,
+        "warn": 2,
+        "strength": "3 + people / 3",
+        "text": "The Bent are on the flats: people once, of some hold that did not last a Nearing. They have counted Fer's store-pits.",
+        "held_text": "The Bent test the gate at dusk, lose three, and are gone by morning.",
+        "lost_text": "The Bent are over the wall before the horn sounds twice.",
+        "on_lost": [
+          {
+            "stock": {
+              "food": "-food / 2",
+              "metal": "-metal / 3"
+            }
+          }
+        ]
+      },
+      "warden": {
+        "name": "A warden",
+        "if": "relics >= 1 and notice >= 25",
+        "chance": 0.3,
+        "warn": 2,
+        "strength": "6 + notice / 8",
+        "text": "Something walks the scarp at night with a tread that never changes. It is older than Fer and it does not fail, and it is coming for the machines.",
+        "held_text": "The warden breaks on the wall. What is left of it is cold, heavy, and worth keeping.",
+        "lost_text": "The warden walks through Fer to the machines, unmakes them, and walks out again.",
+        "on_held": [
+          {
+            "stock": {
+              "metal": 6,
+              "lore": 3,
+              "notice": -6
+            }
+          }
+        ],
+        "on_lost": [
+          {
+            "work": {
+              "lamp": -1,
+              "pump": -1
+            },
+            "people": -1
+          }
+        ]
+      },
+      "nearing": {
+        "name": "The Nearing",
+        "called": true,
+        "warn": 2,
+        "strength": "7 + notice / 6",
+        "text": "They will reach the wall as the Nearing peaks.",
+        "held_text": "They break on Fer like weather. For two nights the wall is a shore. Then the sky begins, very slowly, to let go.",
+        "lost_text": "The wall goes in three places at once.",
+        "on_lost": [
+          {
+            "people": "-people / 2",
+            "stock": {
+              "food": "-food / 2"
+            }
+          }
+        ]
+      }
+    },
+    "fail_if": "people < 3",
+    "fail_text": "Too few are left to keep a wall. The last households of Fer load what they can carry and take the Gird road east.",
+    "empty_text": "No one is left in Fer.",
+    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + weaving + stillroom) + 15 * relics",
+    "end_text": "The twenty-fourth season ends. Fer has stood through the Nearing."
+  }
+}

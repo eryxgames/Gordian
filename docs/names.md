@@ -1,0 +1,81 @@
+# Names of Gordian Moon
+
+Where each name stands. **Set**: the author's. **In the slice**: used in the game's files now,
+open to change. **Offered**: suggested, not used yet. All of them live in data (`realms.json`,
+`texts.json`), so a change is an edit of a word.
+
+## The sky
+
+| Name | What | Standing | From |
+| --- | --- | --- | --- |
+| Er | the double star (HD 176051, in Lyra) | set | the author; in Plato, Er is the man who saw the other world and came back |
+| Er Prime, Er Minor | its G-type and K-type stars | set | |
+| Gord | the giant planet, at Er Prime | set | |
+| Gordian Moon | the moon | set | "of Gord" |
+| the Nearing | the suns' closest approach, every 61 years (88 seasons) | in the slice | |
+| Ember, Setting, Deep, Rising | the seasons, by where Er Minor stands | in the slice | |
+| Flux: Still, Flowing, High, Storm | the state of the sky's fields | in the slice | |
+| the Whorls | the belts of latitude | in the slice (a mention) | the eight whorls of the Spindle in the Myth of Er |
+| the Spindle | the world's axis | offered | the Spindle of Necessity |
+| Anank | the field as a power | offered | Ananke, Necessity |
+| Amel | the forgetting that takes devices | offered | the river Ameles, whose water no vessel holds |
+
+## Peoples and places
+
+| Name | What | Standing | From |
+| --- | --- | --- | --- |
+| Fers | the people of the scarps and scrap (was Ferrum) | set | iron |
+| Fer, Taros, Bits, Rigs | their holds | set | |
+| Hulk, Keel, Gant, Slag, Rivit | more Fer holds | offered | hull and yard words, worn down |
+| Vents (Ventus); Calda, Fuma, Foro, Castra, Therm | the rift people; holds | offered | wind, and the hot vents |
+| Kryss (Krystalloi); Prys, Faset, Lumen, Beryl, Shard | the crystal people; holds | offered | |
+| Umbers (Umbra); Rime, Floe, Hoar, Nunat, Skerry | the ice people; camps | offered | |
+| Perds (Perditus) | castaways and their children | in the slice | the lost |
+| Maidey, Sos, Kargo, Beacon | Perd places | offered | what they remember: mayday, SOS, cargo |
+| Erebus | where the cargo hauler came down | set | the cargo hauler of CLIo's *Derelict* has this name |
+| the Gird | the equatorial belt, under Gord | in the slice | girdle |
+| Uranga, Abaas | the equatorial continent / region | set (notes) | |
+| Kalir / Rilak | islands on opposed hemispheres | set (notes) | a name and its mirror |
+| Noleth / Thelon | a second mirrored pair | offered | from the author's Noleth and Ethelon |
+| Barath, Angara, Garnus | places | set (notes) | |
+
+## North: the ascent
+
+| Name | Standing | From |
+| --- | --- | --- |
+| Asha / Ashar (the zone), Mount Meru (at the pole), Borea | set (notes) | |
+| Varga | offered | Svarga, heaven; sounds as Varog's own |
+| Iry | offered | Iriy, the Slavic paradise the birds fly to |
+| Aaru | offered | the Egyptian Field of Reeds (for northern methane fens) |
+| Druva, Hara, Thula, Himin | offered | the fixed pole star; the Avestan world mountain; Thule; the Norse heaven-cliffs |
+| the Seven Rungs | offered | northern lines of latitude, mirroring the Gates |
+
+## South: the descent
+
+| Name | Standing | From |
+| --- | --- | --- |
+| Asurath / Asuwrath (the zone), Naraka, Eresh (queen of the great below), the Southland of No Return, the Southern Descent | set (notes) | |
+| "gone south" | in the slice | said of the dead and the lost |
+| Kigal | offered | "the great below" (Eresh-ki-gal: its queen) |
+| Kurnu | offered | Kur-nu-gi-a, the land of no return |
+| Ganzir | offered | the gate of the Sumerian underworld |
+| Nav, Dis, Avern, Helveg, Vaitar | offered | Slavic underworld; the Roman city of the dead; Avernus; the Norse Hel-road; the river before Naraka |
+| the Seven Gates | offered | southern lines of latitude; at each a kind of device stops working (Inanna gives up one thing at each of seven gates) |
+| Ardi | offered | Ardiaeus, who is never let out: a named ancient thing in the far south |
+
+## Powers
+
+| Name | Standing | From |
+| --- | --- | --- |
+| Varog, Lesh, Eresh, Serk | set (notes) | |
+| Anank, Yam | offered | Necessity; Yama, judge and lord of the south |
+
+## What walks the moon
+
+| Name | What | Standing |
+| --- | --- | --- |
+| Mag-shamblers | living, slow, crusted in iron filings; stirred by dark and flux | in the slice (from the bestiary) |
+| the Bent | people once, of a hold that did not last a Nearing | in the slice |
+| wardens | constructs of the Ancients, shielded, drawn to working machines | in the slice |
+| visitors | off-worlders in sealed suits, with motives of their own | in the slice |
+| sail-drakes, crystal-shriekers, plasma-eels, iron-blood swarms, rusted colossi, void mechs | | from the bestiary, not in the slice yet |
