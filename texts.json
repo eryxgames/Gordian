@@ -1,4 +1,4 @@
 {
-  "outro_win": "Er Minor draws off, a little smaller each night, and the sky lets go. Fer is still there when the curtains fade: the wall, the palms, the fires. The singers add a line to the count of the Whorls. It will be sixty years before anyone has to do this again.",
-  "outro_lose": "The fires of Fer go out one by one. Riders from Taros, passing on the Gird, find the gate open and the palms unpicked, and do not stop."
+  "outro_win": "{name:er_minor} draws off, a little smaller each night, and the sky lets go. {name:fer} is still there when the curtains fade: the wall, the palms, the fires. The singers add a line to the count of the {name:whorls}. It will be sixty years before anyone has to do this again.",
+  "outro_lose": "The fires of {name:fer} go out one by one. Riders from {name:taros}, passing on the {name:gird}, find the gate open and the palms unpicked, and do not stop."
 }

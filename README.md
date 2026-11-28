@@ -17,11 +17,12 @@ You speak for a hold on Gordian Moon. Iron works there; anything cleverer than i
 for long. Set the households to their works, build, learn, read the sky - and watch what the
 hold draws to itself, because the more there is of it, the more notice it gets.
 
-**Status: an early slice (0.3.0).** One hold (Fer, of the Fers), twenty-four seasons: the six
+**Status: an early slice (0.4.0).** One hold (Fer, of the Fers), twenty-four seasons: the six
 years before the Nearing. Fer has its march now - seven places joined by roads - and heroes to
 send along them: Ilka the rider, Sen the weaver, and whoever the sky drops. What comes down the
 Salt Stair walks the same roads, and can be met on them. The march is drawn on the screen, with
-who stands where. No fights played out yet.
+who stands where. Heroes are not all there at the start: some step out of the households when
+something goes well - a wall that held, a full store, a ring built. No fights played out yet.
 
 ## Play
 
@@ -72,9 +73,11 @@ legacy/prototype/                                  the first version in Python (
 ```
 
 Everything a player reads is in `realms.json` and `texts.json`: peoples, places, heroes, works
-and events can be renamed and rewritten there without touching code. In `realms.json` a name is
-written once - a hero's or a site's `name`, or an entry of `words` - and the texts say it by its
-id (`{name:fer}`, `{name:vey}`, `{name:ship}`), so changing a name changes it everywhere. Where
-each place stands on the screen is its `at`; the screen itself is `panels`.
+and events can be renamed and rewritten there without touching code. A name is written once - a
+hero's or a site's `name` in `realms.json`, or an entry of `words` in `game.json` (the people,
+the ship, the Nearing, Gord) - and every text in every file says it by its id (`{name:fer}`,
+`{name:vey}`, `{name:ship}`), so changing a name changes it everywhere. Where each place stands on
+the screen is its `at`; the screen itself is `panels`; when a hero steps out of the households is
+his `rise`.
 
 Copyright Daniel Sandner. The engine is CLIo (Apache-2.0).

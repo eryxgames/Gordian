@@ -1,115 +1,166 @@
 {
   "fer": {
     "panels": {
-      "lines": 21,
+      "lines": 23,
       "colour": "amber",
       "border": "heavy",
-      "cols": [
+      "width": 112,
+      "rows": [
         {
-          "title": "THE MARCH",
-          "widgets": [
+          "size": 5,
+          "cols": [
             {
-              "map": true
+              "size": 30,
+              "widgets": [
+                {
+                  "text": "{name:fer}",
+                  "letters": true,
+                  "bright": true
+                }
+              ]
+            },
+            {
+              "title": "{name:fers}  ·  {name:gird}",
+              "widgets": [
+                {
+                  "text": "HOUSEHOLDS {people:.0f}   IDLE {idle:.0f}   WATCH {watch:.0f}   HEROES {heroes:.0f}",
+                  "bright": true
+                },
+                {
+                  "text": "{left:.0f} seasons to the {name:near}."
+                }
+              ]
             }
           ]
         },
         {
-          "size": 36,
-          "rows": [
+          "cols": [
             {
-              "title": "STORES",
-              "size": 8,
+              "title": "THE MARCH",
               "widgets": [
                 {
-                  "gauge": "food",
-                  "max": "food_room"
-                },
-                {
-                  "gauge": "stone",
-                  "max": 40
-                },
-                {
-                  "gauge": "metal",
-                  "max": 30
-                },
-                {
-                  "gauge": "lore",
-                  "max": 40
-                },
-                {
-                  "gauge": "notice",
-                  "max": 100,
-                  "warn": 0.4,
-                  "hot": 0.6
-                },
-                {
-                  "text": "WATCH {watch:.0f}   HOUSEHOLDS {people:.0f}   IDLE {idle:.0f}"
+                  "map": true
                 }
               ]
             },
             {
-              "title": "FLUX",
-              "size": 4,
-              "widgets": [
+              "size": 36,
+              "rows": [
                 {
-                  "lamps": [
+                  "title": "STORES",
+                  "size": 7,
+                  "widgets": [
                     {
-                      "label": "STILL",
-                      "if": "still",
-                      "tone": "good"
+                      "gauge": "food",
+                      "max": "food_room"
                     },
                     {
-                      "label": "FLOW",
-                      "if": "flowing",
-                      "tone": "good"
+                      "gauge": "stone",
+                      "max": 40
                     },
                     {
-                      "label": "HIGH",
-                      "if": "high",
-                      "tone": "warn"
+                      "gauge": "metal",
+                      "max": 30
                     },
                     {
-                      "label": "STORM",
-                      "if": "storm",
-                      "tone": "hot"
+                      "gauge": "lore",
+                      "max": 40
+                    },
+                    {
+                      "gauge": "notice",
+                      "max": 100,
+                      "warn": 0.4,
+                      "hot": 0.6
                     }
                   ]
                 },
                 {
-                  "lamps": [
+                  "title": "FLUX",
+                  "size": 6,
+                  "widgets": [
                     {
-                      "label": "EMBER",
-                      "if": "ember",
-                      "tone": "warn"
+                      "lamps": [
+                        {
+                          "label": "STILL",
+                          "if": "still",
+                          "tone": "good"
+                        },
+                        {
+                          "label": "FLOW",
+                          "if": "flowing",
+                          "tone": "good"
+                        },
+                        {
+                          "label": "HIGH",
+                          "if": "high",
+                          "tone": "warn"
+                        },
+                        {
+                          "label": "STORM",
+                          "if": "storm",
+                          "tone": "hot"
+                        }
+                      ]
                     },
                     {
-                      "label": "DEEP",
-                      "if": "deep",
-                      "tone": "hot"
+                      "text": "then"
                     },
                     {
-                      "label": "RELICS",
-                      "if": "relics >= 1",
-                      "tone": "good"
+                      "lamps": [
+                        {
+                          "label": "STILL",
+                          "if": "tide_next == 0",
+                          "tone": "good"
+                        },
+                        {
+                          "label": "FLOW",
+                          "if": "tide_next == 1",
+                          "tone": "good"
+                        },
+                        {
+                          "label": "HIGH",
+                          "if": "tide_next == 2",
+                          "tone": "warn"
+                        },
+                        {
+                          "label": "STORM",
+                          "if": "tide_next == 3",
+                          "tone": "hot"
+                        }
+                      ]
+                    },
+                    {
+                      "lamps": [
+                        {
+                          "label": "EMBER",
+                          "if": "ember",
+                          "tone": "warn"
+                        },
+                        {
+                          "label": "DEEP",
+                          "if": "deep",
+                          "tone": "hot"
+                        },
+                        {
+                          "label": "RELICS",
+                          "if": "relics >= 1",
+                          "tone": "good"
+                        }
+                      ]
                     }
                   ]
-                }
-              ]
-            },
-            {
-              "title": "TO THE NEARING",
-              "widgets": [
-                {
-                  "number": "left",
-                  "big": true,
-                  "label": "SEASONS"
                 },
                 {
-                  "plot": [
-                    "notice",
-                    "watch"
-                  ],
-                  "rows": 4
+                  "title": "NOTICE AND WATCH",
+                  "widgets": [
+                    {
+                      "plot": [
+                        "notice",
+                        "watch"
+                      ],
+                      "rows": 5
+                    }
+                  ]
                 }
               ]
             }
@@ -120,7 +171,7 @@
     "name": "Fer",
     "intro": [
       "The {name:fers} have kept this break in the scarp for longer than the songs count. Iron holds here. Anything cleverer than iron does not: the sky sees to that.",
-      "Sixty years ago the second sun came near and the sky burned for two years. The old ones call it the {name:nearing}. It is six years off again.",
+      "Sixty years ago the second sun came near and the sky burned for two years. The old ones call it the {name:near}. It is six years off again.",
       "You speak for {name:fer}. Set the households to their works, give one order to build and one to learn each season, send its heroes along the roads, and watch what the hold draws to itself: the more there is of {name:fer}, the more notice it gets."
     ],
     "calendar": {
@@ -134,7 +185,7 @@
       "start_year": 17,
       "year": "Year",
       "notes": {
-        "Ember": "Er Minor lights the night: no true dark, and the palms bear well.",
+        "Ember": "{name:er_minor} lights the night: no true dark, and the palms bear well.",
         "Deep": "True dark. The palms bear little, and the living things stir."
       }
     },
@@ -340,13 +391,7 @@
           "stone": 6
         },
         "needs": "weaving",
-        "text": "Watch for each hand, more the higher the flux: +1 when still, +4 in a storm.",
-        "on_built": [
-          {
-            "hero": "ka",
-            "say": "A child nobody claims walks out of the first weaving. The weavers keep her: the ring-child."
-          }
-        ]
+        "text": "Watch for each hand, more the higher the flux: +1 when still, +4 in a storm."
       },
       "lamp": {
         "name": "The Lamp",
@@ -690,7 +735,7 @@
             "if_text": "Only a weaver finds the way between the Doors.",
             "seasons": 1,
             "chance": "0.5 + 0.1 * flux + 0.1 * tide",
-            "say": "Behind the fourth door: tablets of a stone that is not stone, warm to the hand. The singers will be years at them. And someone, alive, who answers to {name:nak}.",
+            "say": "Behind the fourth door: tablets of a stone that is not stone, warm to the hand. The singers will be years at them.",
             "do": [
               {
                 "stock": {
@@ -698,9 +743,6 @@
                   "notice": 2
                 },
                 "set": "delved"
-              },
-              {
-                "hero": "nak"
               }
             ],
             "fail_say": "The Doors have moved since the songs were made. Nothing is brought back but the count of them."
@@ -754,6 +796,24 @@
         "mount": "strider",
         "text": "Second hand of {name:wreck}. Learned to ride before learning the word for it."
       },
+      "gram": {
+        "name": "Gram",
+        "title": "Warden",
+        "might": 4,
+        "text": "Stood on the wall the night the warden broke on it, and has not left the wall since.",
+        "rise": [
+          {
+            "on": "held",
+            "of": "warden",
+            "say": "{Name:gram}, who held the gate through it, is called Warden after that."
+          },
+          {
+            "on": "held",
+            "chance": "0.2 + 0.1 * wall",
+            "say": "When the wall is counted in the morning, one of the households has not left it: {name:gram}. Nobody tells {name:gram} to."
+          }
+        ]
+      },
       "ka": {
         "name": "Ka",
         "title": "Weaver",
@@ -762,27 +822,63 @@
         "might": 0,
         "flux": 3,
         "text": "Came out of the weavers' ring in a storm, speaking to the iron. Has no name yet: names are earned.",
-        "named_text": "The ring-child comes back with a name the sky gave: {name:ka}."
-      },
-      "hor": {
-        "name": "Hor",
-        "title": "Rider",
-        "might": 3,
-        "mount": "scarab",
-        "text": "Rode convoy for the {name:rigs} yards until the yards stopped paying."
+        "named_text": "The ring-child comes back with a name the sky gave: {name:ka}.",
+        "rise": [
+          {
+            "on": "built",
+            "of": "ring",
+            "say": "A child nobody claims walks out of the first weaving. The weavers keep her: the ring-child."
+          },
+          {
+            "on": "storm",
+            "if": "lodge >= 1",
+            "chance": 0.3,
+            "say": "In the storm a child nobody claims stands in the gate, speaking to the iron. The singers keep her: the ring-child."
+          }
+        ]
       },
       "nak": {
         "name": "Nak",
         "title": "Delver",
         "might": 2,
         "flux": 1,
-        "text": "Was found behind the fifth door, and will not say for how long."
+        "text": "Asks what lies under things, and goes to see.",
+        "rise": [
+          {
+            "on": "task",
+            "of": "delve",
+            "say": "And behind the fifth door someone, alive, who answers to {name:nak}."
+          },
+          {
+            "on": "full",
+            "of": [
+              "stone",
+              "metal"
+            ],
+            "chance": 0.12,
+            "say": "The stores are full, and the one who filled them asks what lies under the scarp. {Name:nak} is a delver from that day."
+          }
+        ]
       },
-      "gram": {
-        "name": "Gram",
-        "title": "Warden",
-        "might": 4,
-        "text": "Stood on the wall the night the warden broke on it, and has not left the wall since."
+      "hor": {
+        "name": "Hor",
+        "title": "Rider",
+        "might": 3,
+        "mount": "scarab",
+        "text": "Rode convoy for the {name:rigs} yards until the yards stopped paying.",
+        "rise": [
+          {
+            "on": "task",
+            "of": "trade",
+            "chance": 0.15,
+            "say": "A convoy rider comes back up the road with the plate, out of work and not sorry: {name:hor}."
+          },
+          {
+            "on": "met",
+            "chance": 0.15,
+            "say": "Word of the stand on the road gets round. A rider from {name:rigs} turns up at the gate asking who leads: {name:hor}."
+          }
+        ]
       }
     },
     "events": [
@@ -929,7 +1025,7 @@
         "if": "lodge",
         "chance": 0.35,
         "role": "story",
-        "text": "A blind singer from {name:taros} asks for a place by the lodge fire. She has the count of the {name:whorls} as it was sung before the last {name:nearing}. She sings of nine doors in the scarp, and what was put behind them.",
+        "text": "A blind singer from {name:taros} asks for a place by the lodge fire. She has the count of the {name:whorls} as it was sung before the last {name:near}. She sings of nine doors in the scarp, and what was put behind them.",
         "do": [
           {
             "stock": {
@@ -1011,6 +1107,9 @@
                 }
               }
             ]
+          },
+          {
+            "rise": "storm"
           }
         ]
       },
@@ -1018,7 +1117,7 @@
         "id": "omen",
         "if": "left <= 8",
         "role": "story",
-        "text": "Er Minor no longer sets. The oldest woman in {name:fer}, who was a child at the last {name:nearing}, has her bed carried to the wall to watch it come.",
+        "text": "{name:er_minor} no longer sets. The oldest woman in {name:fer}, who was a child at the last {name:near}, has her bed carried to the wall to watch it come.",
         "do": [
           {
             "stock": {
@@ -1031,7 +1130,7 @@
         "id": "nearing",
         "if": "left <= 3",
         "role": "combat",
-        "text": "The {name:nearing}. Two suns in one sky and no night at all. Out on the flats, everything that lives or walks is moving the same way: toward the last lit place.",
+        "text": "The {name:near}. Two suns in one sky and no night at all. Out on the flats, everything that lives or walks is moving the same way: toward the last lit place.",
         "do": [
           {
             "threat": "nearing"
@@ -1105,7 +1204,7 @@
         "chance": 0.2,
         "warn": 2,
         "strength": "5 + people / 2",
-        "text": "The Bent are on the flats: people once, of some hold that did not last a {name:nearing}. They have counted {name:fer}'s store-pits.",
+        "text": "The Bent are on the flats: people once, of some hold that did not last a {name:near}. They have counted {name:fer}'s store-pits.",
         "held_text": "The Bent test the gate at dusk, lose three, and are gone by morning.",
         "lost_text": "The Bent are over the wall before the horn sounds twice.",
         "on_lost": [
@@ -1133,15 +1232,6 @@
               "lore": 3,
               "notice": -6
             }
-          },
-          {
-            "if": "not gram",
-            "then": [
-              {
-                "hero": "gram",
-                "say": "{name:gram}, who held the gate through it, is called Warden after that."
-              }
-            ]
           }
         ],
         "on_lost": [
@@ -1158,8 +1248,8 @@
         "name": "The Nearing",
         "called": true,
         "warn": 2,
-        "strength": "15 + notice / 4",
-        "text": "They will reach the wall as the {name:nearing} peaks.",
+        "strength": "12 + notice / 4",
+        "text": "They will reach the wall as the {name:near} peaks.",
         "held_text": "They break on {name:fer} like weather. For two nights the wall is a shore. Then the sky begins, very slowly, to let go.",
         "lost_text": "The wall goes in three places at once.",
         "on_lost": [
@@ -1179,16 +1269,7 @@
     "fail_text": "Too few are left to keep a wall. The last households of {name:fer} load what they can carry and take the {name:gird} road east.",
     "empty_text": "No one is left in {name:fer}.",
     "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + weaving + stillroom) + 15 * relics + 5 * heroes + 10 * delved + 10 * cleared",
-    "end_text": "The twenty-fourth season ends. {name:fer} has stood through the {name:nearing}.",
-    "words": {
-      "fers": "Fers",
-      "ship": "Erebus",
-      "perds": "Perds",
-      "taros": "Taros",
-      "gird": "Gird",
-      "nearing": "Nearing",
-      "whorls": "Whorls",
-      "hask": "Old Hask"
-    }
+    "end_text": "The twenty-fourth season ends. {name:fer} has stood through the {name:near}.",
+    "roster": 5
   }
 }

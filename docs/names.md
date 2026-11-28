@@ -53,6 +53,24 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | Ka, Hor, Nak, Gram | heroes: Ka a weaver who is "the ring-child" until the name is earned; Hor a rider hired at Rigs; Nak a delver found behind the Nine Doors; Gram a warden of the wall | set (the names); in the slice (who they are: open to change) |
 | starsailor | one who came down in a starsail | in the slice (offered) |
 
+## How heroes come to the hold
+
+In the first Gordian a hero could step out of the population after a defence that held. Here
+each hero's `rise` in `realms.json` says what brings him; all of it is open to change.
+
+| Hero | Kind | Comes |
+| --- | --- | --- |
+| Ilka, Sen | Rider, Weaver | with the hold from the start |
+| Vey | Starsailor | if the castaways of the starsail are taken in |
+| Gram | Warden | when a warden breaks on the wall; or, by chance, after any defence that held (likelier with walls) |
+| Ka | Weaver | when the weavers' ring is built; or, by chance, in a flux storm once there is a singers' lodge |
+| Nak | Delver | when the Nine Doors are delved; or, by chance, when the stone or metal store is full |
+| Hor | Rider | hired at Rigs; or, by chance, after a trade there or after a threat is stopped on the road |
+
+Offered, not in yet: a **Singer** (keeper of the count) after a finding is learned; an **Envoy**
+after the visitors are let up or a pact is made; a **Herder** (a tamer of mounts) when the
+households grow in an Ember; a **Smith** after the forge is built, who makes things with the art.
+
 ## North: the ascent
 
 | Name | Standing | From |
