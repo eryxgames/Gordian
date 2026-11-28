@@ -23,7 +23,7 @@
               "title": "{name:fers}  ·  {name:gird}",
               "widgets": [
                 {
-                  "text": "HOUSEHOLDS {people:.0f}   IDLE {idle:.0f}   WATCH {watch:.0f}   HEROES {heroes:.0f}",
+                  "text": "HOUSEHOLDS {people:.0f}   IDLE {idle:.0f}   WATCH {watch:.0f}   HEROES {heroes:.0f} OF 5",
                   "bright": true
                 },
                 {
@@ -209,8 +209,8 @@
       "rise": 1.5,
       "forecast": "1 + 2 * skyreading",
       "notes": {
-        "High": "High flux: weaving is strong, old devices wear.",
-        "Storm": "Flux storm: the sky stands in curtains. Weaving is at its strongest; devices fail; {name:fer} is seen from far off."
+        "High": "High flux: startalk is strong, old devices wear.",
+        "Storm": "Flux storm: the sky stands in curtains. Startalk is at its strongest; devices fail; {name:fer} is seen from far off."
       }
     },
     "stocks": {
@@ -218,7 +218,8 @@
         "name": "Food",
         "start": 20,
         "max": "30 + 20 * pits",
-        "warn": "people * 2"
+        "warn": "people * 2",
+        "rate": "0.5 * herd"
       },
       "stone": {
         "name": "Stone",
@@ -233,24 +234,25 @@
       "lore": {
         "name": "Lore",
         "start": 0,
-        "max": 40
+        "max": 40,
+        "rate": "0.5 * song"
       },
       "notice": {
         "name": "Notice",
         "start": 4,
         "max": 100,
         "show_max": false,
-        "rate": "0.15 * people + 0.25 * works + (2 - stillroom) * (lamp + pump) + 2 * storm + diggings - 2.5"
+        "rate": "0.15 * people + 0.25 * works + (2 - stillroom) * (lamp + pump) + 2 * storm + diggings - 2.5 - 0.3 * word"
       }
     },
     "values": {
       "watch": {
         "name": "Watch",
         "show": true,
-        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2"
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge"
       },
       "relics": "lamp + pump",
-      "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1)",
+      "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1) * clamp(1 - 0.15 * craft, 0.4, 1)",
       "food_room": "30 + 20 * pits"
     },
     "people": {
@@ -384,13 +386,13 @@
         "text": "Lore from each hand: the songs gone over, the old count kept."
       },
       "ring": {
-        "name": "Weavers' ring",
+        "name": "Startalkers' ring",
         "max": 1,
         "hands": 2,
         "cost": {
           "stone": 6
         },
-        "needs": "weaving",
+        "needs": "startalk",
         "text": "Watch for each hand, more the higher the flux: +1 when still, +4 in a storm."
       },
       "lamp": {
@@ -447,13 +449,13 @@
         },
         "text": "The curtains read like weather. The flux is told two seasons further ahead."
       },
-      "weaving": {
-        "name": "Flux-weaving",
+      "startalk": {
+        "name": "Startalk",
         "finding": true,
         "cost": {
           "lore": 10
         },
-        "text": "Hands that can lean on the sky. Opens the weavers' ring."
+        "text": "Hands that can speak to the sky and have it answer: the lesser startalk, of fields and what moves in them. Opens the startalkers' ring."
       },
       "stillroom": {
         "name": "The still room",
@@ -464,6 +466,19 @@
         },
         "needs": "erebus",
         "text": "A room lined in hull plate where the sky does not reach. Relics wear far slower, and draw half the notice."
+      },
+      "wallhands": {
+        "name": "Wall-hands",
+        "max": 0,
+        "text": "Households that have stood a night on the wall and learned it. Watch +1 each."
+      },
+      "keepers": {
+        "name": "Count-keepers",
+        "max": 0,
+        "makes": {
+          "lore": 0.5
+        },
+        "text": "Households that keep the count by heart. Half a lore a season each."
       }
     },
     "sites": {
@@ -517,12 +532,12 @@
         "tasks": {
           "dowse": {
             "name": "Dowse",
-            "text": "A weaver walks the scrap and feels for what still holds a charge.",
+            "text": "A startalker walks the scrap and feels for what still holds a charge.",
             "if": "flux >= 1 and diggings >= 1",
-            "if_text": "It wants a weaver, and diggings to walk.",
+            "if_text": "It wants a startalker, and diggings to walk.",
             "once": false,
             "seasons": 1,
-            "say": "Under a span of dead hull the weaver's hands go cold: wire, still bright.",
+            "say": "Under a span of dead hull the startalker's hands go cold: wire, still bright.",
             "do": [
               {
                 "stock": {
@@ -551,7 +566,7 @@
         "tasks": {
           "trade": {
             "name": "Trade",
-            "text": "Six food for five metal at the {name:rigs} yards.",
+            "text": "Six food for five metal at the {name:rigs} yards; an envoy gets more.",
             "if": "food >= 14",
             "if_text": "{name:fer} has no food to spare.",
             "once": false,
@@ -560,7 +575,7 @@
               {
                 "stock": {
                   "food": -6,
-                  "metal": 5
+                  "metal": "5 + word"
                 }
               }
             ]
@@ -582,23 +597,6 @@
                 "mount": {
                   "who": "scarab"
                 }
-              }
-            ]
-          },
-          "hire": {
-            "name": "Hire",
-            "text": "A convoy rider out of work, for six metal.",
-            "if": "metal >= 6 and not hor",
-            "if_text": "It wants six metal, and a rider to hire.",
-            "say": "{name:hor} looks {who} over, looks the metal over, and saddles up.",
-            "do": [
-              {
-                "stock": {
-                  "metal": -6
-                }
-              },
-              {
-                "hero": "hor"
               }
             ]
           }
@@ -648,7 +646,9 @@
                   "notice": 2
                 }
               }
-            ]
+            ],
+            "deadly": 0.15,
+            "fall_text": "Plate and wire come back from {name:wreck}. {who} does not. Something was already there."
           },
           "clear": {
             "name": "Clear",
@@ -668,7 +668,8 @@
                 }
               }
             ],
-            "fail_say": "What nests in {name:wreck} is not moved."
+            "fail_say": "What nests in {name:wreck} is not moved.",
+            "deadly": 0.15
           }
         },
         "at": [
@@ -707,7 +708,9 @@
                 }
               }
             ],
-            "fail_say": "The Stair is theirs yet. It was not a place to stand and fight."
+            "fail_say": "The Stair is theirs yet. It was not a place to stand and fight.",
+            "deadly": 0.2,
+            "fall_text": "{name:salt} keeps {who}."
           }
         },
         "at": [
@@ -730,9 +733,9 @@
         "tasks": {
           "delve": {
             "name": "Delve",
-            "text": "Go down between the Doors with a weaver's sense for what is buried.",
+            "text": "Go down between the Doors with a startalker's sense for what is buried.",
             "if": "flux >= 1",
-            "if_text": "Only a weaver finds the way between the Doors.",
+            "if_text": "Only a startalker finds the way between the Doors.",
             "seasons": 1,
             "chance": "0.5 + 0.1 * flux + 0.1 * tide",
             "say": "Behind the fourth door: tablets of a stone that is not stone, warm to the hand. The singers will be years at them.",
@@ -779,22 +782,25 @@
         "start": true,
         "might": 3,
         "mount": "scarab",
-        "text": "Rides the scarp roads for {name:fer} and knows every break in them."
+        "text": "Rides the scarp roads for {name:fer} and knows every break in them.",
+        "herd": 1
       },
       "sen": {
         "name": "Sen",
-        "title": "Weaver",
+        "title": "Startalker",
         "start": true,
         "might": 1,
         "flux": 2,
-        "text": "Leans on the sky: finds what is buried, turns what comes. Stronger the higher the flux."
+        "text": "Leans on the sky: finds what is buried, turns what comes. Stronger the higher the flux.",
+        "song": 1
       },
       "vey": {
         "name": "Vey",
         "title": "Starsailor",
         "might": 2,
         "mount": "strider",
-        "text": "Second hand of {name:wreck}. Learned to ride before learning the word for it."
+        "text": "Second hand of {name:wreck}. Learned to ride before learning the word for it.",
+        "craft": 1
       },
       "gram": {
         "name": "Gram",
@@ -805,29 +811,62 @@
           {
             "on": "held",
             "of": "warden",
-            "say": "{Name:gram}, who held the gate through it, is called Warden after that."
+            "say": "{Name:gram}, who held the gate through it, is called Warden after that.",
+            "else_say": "The households that held the gate through it are wall-hands after that.",
+            "else": [
+              {
+                "if": "wallhands < 3",
+                "then": [
+                  {
+                    "work": {
+                      "wallhands": 1
+                    }
+                  }
+                ]
+              }
+            ]
           },
           {
             "on": "held",
             "chance": "0.2 + 0.1 * wall",
-            "say": "When the wall is counted in the morning, one of the households has not left it: {name:gram}. Nobody tells {name:gram} to."
+            "say": "When the wall is counted in the morning, one of the households has not left it: {name:gram}. Nobody tells {name:gram} to.",
+            "else_say": "When the wall is counted in the morning, one household has not left it. They are wall-hands now.",
+            "else": [
+              {
+                "if": "wallhands < 3",
+                "then": [
+                  {
+                    "work": {
+                      "wallhands": 1
+                    }
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
       "ka": {
         "name": "Ka",
-        "title": "Weaver",
+        "title": "Startalker",
         "call": "the ring-child",
         "named_at": 2,
-        "might": 0,
         "flux": 3,
-        "text": "Came out of the weavers' ring in a storm, speaking to the iron. Has no name yet: names are earned.",
+        "text": "Came out of the startalkers' ring in a storm, speaking to the iron. Has no name yet: names are earned.",
         "named_text": "The ring-child comes back with a name the sky gave: {name:ka}.",
         "rise": [
           {
             "on": "built",
             "of": "ring",
-            "say": "A child nobody claims walks out of the first weaving. The weavers keep her: the ring-child."
+            "say": "A child nobody claims walks out of the first talking. The startalkers keep her: the ring-child.",
+            "else_say": "The first talking leaves the singers a night's worth of new count.",
+            "else": [
+              {
+                "stock": {
+                  "lore": 2
+                }
+              }
+            ]
           },
           {
             "on": "storm",
@@ -847,7 +886,14 @@
           {
             "on": "task",
             "of": "delve",
+            "chance": 0.5,
             "say": "And behind the fifth door someone, alive, who answers to {name:nak}."
+          },
+          {
+            "on": "task",
+            "of": "dowse",
+            "chance": 0.2,
+            "say": "One of the diggers follows the startalker's hands all day, and by dusk is finding wire alone: {name:nak}."
           },
           {
             "on": "full",
@@ -855,8 +901,16 @@
               "stone",
               "metal"
             ],
-            "chance": 0.12,
-            "say": "The stores are full, and the one who filled them asks what lies under the scarp. {Name:nak} is a delver from that day."
+            "chance": 0.15,
+            "say": "The stores are full, and the one who filled them asks what lies under the scarp. {Name:nak} is a delver from that day.",
+            "else_say": "The stores are full, and the diggers have time to cut the scarp deeper.",
+            "else": [
+              {
+                "stock": {
+                  "stone": 4
+                }
+              }
+            ]
           }
         ]
       },
@@ -870,13 +924,114 @@
           {
             "on": "task",
             "of": "trade",
-            "chance": 0.15,
-            "say": "A convoy rider comes back up the road with the plate, out of work and not sorry: {name:hor}."
+            "chance": 0.25,
+            "say": "A convoy rider comes back up the road with the plate, out of work and not sorry: {name:hor}.",
+            "else_say": "The {name:rigs} riders bring the road's news with the plate: who has been seen, and where.",
+            "else": [
+              {
+                "stock": {
+                  "notice": -2
+                }
+              }
+            ]
           },
           {
             "on": "met",
-            "chance": 0.15,
+            "chance": 0.3,
             "say": "Word of the stand on the road gets round. A rider from {name:rigs} turns up at the gate asking who leads: {name:hor}."
+          }
+        ],
+        "word": 1
+      },
+      "oan": {
+        "name": "Oan",
+        "title": "Singer",
+        "song": 2,
+        "flux": 1,
+        "text": "Keeps the count of the {name:whorls} and adds to it. Lore comes of having a singer at home.",
+        "rise": [
+          {
+            "on": "found",
+            "chance": 0.15,
+            "say": "The finding is sung before it is a season old. The one who made the song is {name:oan}.",
+            "else_say": "The finding is sung before it is a season old, and a household takes up the count.",
+            "else": [
+              {
+                "if": "keepers < 3",
+                "then": [
+                  {
+                    "work": {
+                      "keepers": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "tesh": {
+        "name": "Tesh",
+        "title": "Envoy",
+        "word": 2,
+        "might": 1,
+        "text": "Talks to strangers as if they were kin. Trades better; an envoy at home keeps the hold less noticed.",
+        "rise": [
+          {
+            "on": "guests",
+            "chance": 0.6,
+            "say": "One of the households talked with the visitors all night, and understood a third of it: {name:tesh}."
+          },
+          {
+            "on": "task",
+            "of": "trade",
+            "chance": 0.15,
+            "say": "Somebody in the yards drove the bargain the hero could not: {name:tesh}, of {name:fer}, as it turns out."
+          }
+        ]
+      },
+      "bry": {
+        "name": "Bry",
+        "title": "Herder",
+        "herd": 2,
+        "might": 2,
+        "mount": "strider",
+        "text": "Gentles what the flats send. Food comes of having a herder at home.",
+        "rise": [
+          {
+            "on": "grown",
+            "if": "ember",
+            "chance": 0.4,
+            "say": "With the new roof comes a tide-strider nobody caught: it followed {name:bry} in off the flats.",
+            "else_say": "With the new roof come two fat flat-runners somebody gentled. The pots are full.",
+            "else": [
+              {
+                "stock": {
+                  "food": 4
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "dru": {
+        "name": "Dru",
+        "title": "Smith",
+        "craft": 2,
+        "might": 2,
+        "text": "Makes iron do what it is told, and old devices last. A smith at home is worth a watch on the wall.",
+        "rise": [
+          {
+            "on": "built",
+            "of": "forge",
+            "chance": 0.6,
+            "say": "The first bloom out of the forge is {name:dru}'s, and so is the second."
+          },
+          {
+            "on": "full",
+            "of": "metal",
+            "chance": 0.2,
+            "say": "With metal to spare, {name:dru} starts making things nobody asked for, and they work."
           }
         ]
       }
@@ -991,6 +1146,9 @@
                   "metal": 5,
                   "notice": 4
                 }
+              },
+              {
+                "rise": "guests"
               }
             ]
           },
@@ -1101,7 +1259,7 @@
             "if": "ring_hands",
             "then": [
               {
-                "say": "The weavers stand in it till dawn, and learn.",
+                "say": "The startalkers stand in it till dawn, and learn.",
                 "stock": {
                   "lore": 2
                 }
@@ -1179,7 +1337,9 @@
               "notice": -2
             }
           }
-        ]
+        ],
+        "deadly": 0.15,
+        "fall_text": "When the shamblers have passed, {who} is not on the road."
       },
       "scavengers": {
         "name": "Mag-shamblers",
@@ -1196,7 +1356,8 @@
           {
             "set": "nest"
           }
-        ]
+        ],
+        "deadly": 0.1
       },
       "bent": {
         "name": "The Bent",
@@ -1268,7 +1429,7 @@
     "fail_if": "people < 3",
     "fail_text": "Too few are left to keep a wall. The last households of {name:fer} load what they can carry and take the {name:gird} road east.",
     "empty_text": "No one is left in {name:fer}.",
-    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + weaving + stillroom) + 15 * relics + 5 * heroes + 10 * delved + 10 * cleared",
+    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 10 * delved + 10 * cleared",
     "end_text": "The twenty-fourth season ends. {name:fer} has stood through the {name:near}.",
     "roster": 5
   }

@@ -17,12 +17,13 @@ You speak for a hold on Gordian Moon. Iron works there; anything cleverer than i
 for long. Set the households to their works, build, learn, read the sky - and watch what the
 hold draws to itself, because the more there is of it, the more notice it gets.
 
-**Status: an early slice (0.4.0).** One hold (Fer, of the Fers), twenty-four seasons: the six
+**Status: an early slice (0.5.0).** One hold (Fer, of the Fers), twenty-four seasons: the six
 years before the Nearing. Fer has its march now - seven places joined by roads - and heroes to
-send along them: Ilka the rider, Sen the weaver, and whoever the sky drops. What comes down the
+send along them: Ilka the rider, Sen the startalker, and whoever the sky drops. What comes down the
 Salt Stair walks the same roads, and can be met on them. The march is drawn on the screen, with
 who stands where. Heroes are not all there at the start: some step out of the households when
-something goes well - a wall that held, a full store, a ring built. No fights played out yet.
+something goes well - a wall that held, a full store, a ring built. Fer keeps five at a time; a
+hero can be lost on the road, and then another can come. No fights played out yet.
 
 ## Play
 

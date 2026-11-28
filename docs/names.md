@@ -47,29 +47,38 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | starsail | a ship or probe from outside, flying or fallen (the Erebus is one) | set |
 | skiff | a vessel of the moon's own peoples, under sail or otherwise driven | set |
 | flux-sailing | the Ancients' way of travel, a thing of legend: some guardian constructs and a few devices still do it | set |
-| weaving | the art of the flux (the MHD fields): finding the way, finding what is buried, working it as spells, making things; the strongest shamans can destroy with it. Kin to Eryxian Ethnosorcery (the Stellar Arts) | set; "weaving", "weaver" in the slice |
+| startalk | the art of the flux (the MHD fields and the physics that hangs on them): in its lesser modes, finding the way, finding what is buried, small workings; in its greater, making things, and - for the strongest shamans - destroying. Kin to Eryxian Ethnosorcery (Star Talk, the Stellar Arts) | set (was "weaving") |
+| startalker, the startalkers' ring | one who has the art; where a hold's startalkers stand together | in the slice |
 | scarab, tide-strider | mounts: scarp and scrap; flats and fens | in the slice (from the bestiary) |
-| Ilka, Sen, Vey | heroes of Fer: a rider, a weaver, a starsailor of the Erebus | in the slice |
-| Ka, Hor, Nak, Gram | heroes: Ka a weaver who is "the ring-child" until the name is earned; Hor a rider hired at Rigs; Nak a delver found behind the Nine Doors; Gram a warden of the wall | set (the names); in the slice (who they are: open to change) |
 | starsailor | one who came down in a starsail | in the slice (offered) |
 
-## How heroes come to the hold
+## Heroes
 
-In the first Gordian a hero could step out of the population after a defence that held. Here
-each hero's `rise` in `realms.json` says what brings him; all of it is open to change.
+In the first Gordian a hero could step out of the population after a defence that held. Here each
+hero's `rise` in `realms.json` says what brings him, and each has his strengths from the start
+(they grow by one with each level). Fer keeps five heroes; when one is lost another can come, and
+while the roster is full the same occasions better a household instead (wall-hands,
+count-keepers, a fuller store). Ilka, Sen, Vey, Ka, Hor, Nak, Gram: **set** (the names). Oan,
+Tesh, Bry, Dru: **offered**. Who each is, and every number: in the slice, open to change.
 
-| Hero | Kind | Comes |
-| --- | --- | --- |
-| Ilka, Sen | Rider, Weaver | with the hold from the start |
-| Vey | Starsailor | if the castaways of the starsail are taken in |
-| Gram | Warden | when a warden breaks on the wall; or, by chance, after any defence that held (likelier with walls) |
-| Ka | Weaver | when the weavers' ring is built; or, by chance, in a flux storm once there is a singers' lodge |
-| Nak | Delver | when the Nine Doors are delved; or, by chance, when the stone or metal store is full |
-| Hor | Rider | hired at Rigs; or, by chance, after a trade there or after a threat is stopped on the road |
+| Hero | Kind | Strengths | Comes |
+| --- | --- | --- | --- |
+| Ilka | Rider | might 3, herd 1; rides a scarab | with the hold from the start |
+| Sen | Startalker | might 1, flux 2, song 1 | with the hold from the start |
+| Vey | Starsailor | might 2, craft 1; rides a tide-strider | if the castaways of the starsail are taken in |
+| Gram | Warden | might 4 | when a warden breaks on the wall; or, by chance, after any defence that held (likelier with walls) |
+| Ka | Startalker | flux 3; "the ring-child" until the name is earned | when the startalkers' ring is built; or, by chance, in a flux storm once there is a singers' lodge |
+| Nak | Delver | might 2, flux 1 | by chance: the Nine Doors delved, the diggings dowsed, the stone or metal store full |
+| Hor | Rider | might 3, word 1; rides a scarab | by chance: a trade at Rigs, a threat stopped on the road |
+| Oan | Singer | song 2, flux 1 | by chance, when a finding is learned |
+| Tesh | Envoy | word 2, might 1 | by chance: the visitors let up onto the wall, a trade at Rigs |
+| Bry | Herder | herd 2, might 2; rides a tide-strider | by chance, when the households grow in an Ember |
+| Dru | Smith | craft 2, might 2 | by chance: the forge built, the metal store full |
 
-Offered, not in yet: a **Singer** (keeper of the count) after a finding is learned; an **Envoy**
-after the visitors are let up or a pact is made; a **Herder** (a tamer of mounts) when the
-households grow in an Ember; a **Smith** after the forge is built, who makes things with the art.
+What the strengths do, for heroes at home: **might** and **flux** stand on the wall (flux the more
+the higher the sky's flux) and meet what walks the roads; **song** brings lore; **word** keeps Fer
+less noticed, and gets more in trade; **herd** brings food; **craft** adds to the watch where
+there is a forge, and makes relics last.
 
 ## North: the ascent
 

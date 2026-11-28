@@ -4,7 +4,7 @@
   "subtitle": "The Last Generation",
   "description": "Strategy by turns on a moon where machines fail. Keep the hold of Fer through the six years before the Nearing.",
   "author": "Daniel Sandner",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "website": "eryxian.com",
   "words": {
     "fers": "Fers",
@@ -23,6 +23,6 @@
   "title_banner": {"style": "line", "palette": "amber"},
   "show_title": false,
   "music": {"generate": {"mood": "mystery", "seed": "gordian"}},
-  "about": "Gordian Moon is a game of the Eryxian universe, made with CLIo. This is an early slice: one hold and its march, seven heroes to find, twenty-four seasons.",
+  "about": "Gordian Moon is a game of the Eryxian universe, made with CLIo. This is an early slice: one hold and its march, eleven heroes, five at a time, twenty-four seasons.",
   "score": {"realm_score": 1, "win": 100}
 }
