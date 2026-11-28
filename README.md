@@ -17,13 +17,15 @@ You speak for a hold on Gordian Moon. Iron works there; anything cleverer than i
 for long. Set the households to their works, build, learn, read the sky - and watch what the
 hold draws to itself, because the more there is of it, the more notice it gets.
 
-**Status: an early slice (0.1.0).** One hold (Fer, of the Fers), twenty-four seasons: the six
-years before the Nearing. No heroes, no map of sites, no fights played out yet.
+**Status: an early slice (0.2.0).** One hold (Fer, of the Fers), twenty-four seasons: the six
+years before the Nearing. Fer has its march now - seven places joined by roads - and heroes to
+send along them: Ilka the rider, Sen the weaver, and whoever the sky drops. What comes down the
+Salt Stair walks the same roads, and can be met on them. No fights played out yet.
 
 ## Play
 
 Gordian Moon is a CLIo game folder: this repository is the game, CLIo is the engine. It needs a
-CLIo that has realms (`engine/realm.py`: after 3.5.0).
+CLIo whose realms have sites and heroes (after 3.8.0).
 
 ```
 git clone https://github.com/eryxgames/CLIo
@@ -36,7 +38,9 @@ python -m engine.realm ../Gordian 12   # a steward plays it twelve times: how of
 
 At the prompt: `end` (or `e`) ends the season; `build` and `find` alone list what can be built
 and learned; `put 2 quarry` sets hands to a work; `works`, `sky`, `news`; `save`, `load`,
-`quit`; `steward 4` lets the steward play four seasons.
+`quit`; `steward 4` lets the steward play four seasons. `map` lists the places of the march and
+what can be done at each; `heroes` lists the heroes; `send ilka erebus salvage` sends one to a
+place to do a thing, `send sen quarry` to stand there, `recall sen` home.
 
 ## The world, in short
 
@@ -59,7 +63,8 @@ the notes of the first version (2024-25), not yet brought into line with the abo
 ```
 game.json  scenes.json  items.json  texts.json     the game, as CLIo reads it
 realms.json                                        the hold: seasons, flux, stocks, works, findings,
-                                                   events, threats - every name and number is here
+                                                   events, threats, sites, heroes - every name and
+                                                   number is here
 docs/                                              names, older lore notes
 legacy/prototype/                                  the first version in Python (2024-25), kept for reference
 ```

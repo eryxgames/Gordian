@@ -4,7 +4,7 @@
     "intro": [
       "The Fers have kept this break in the scarp for longer than the songs count. Iron holds here. Anything cleverer than iron does not: the sky sees to that.",
       "Sixty years ago the second sun came near and the sky burned for two years. The old ones call it the Nearing. It is six years off again.",
-      "You speak for Fer. Set the households to their works, give one order to build and one to learn each season, and watch what the hold draws to itself: the more there is of Fer, the more notice it gets."
+      "You speak for Fer. Set the households to their works, give one order to build and one to learn each season, send its heroes along the roads, and watch what the hold draws to itself: the more there is of Fer, the more notice it gets."
     ],
     "calendar": {
       "seasons": [
@@ -79,7 +79,7 @@
       "watch": {
         "name": "Watch",
         "show": true,
-        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp"
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2"
       },
       "relics": "lamp + pump",
       "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1)"
@@ -297,69 +297,278 @@
         "text": "A room lined in hull plate where the sky does not reach. Relics wear far slower, and draw half the notice."
       }
     },
-    "events": [
-      {
-        "id": "hull",
-        "if": "erebus",
-        "role": "story",
-        "text": "The hull of the Erebus still smokes on the flats, a day's ride out. Whatever is in it will not be there long.",
-        "choices": [
-          {
-            "text": "Send two households to strip it before the Deep.",
-            "if": "idle >= 2",
-            "do": [
-              {
-                "random": [
-                  [
-                    {
-                      "say": "They come back with plate, wire, and a machine that lifts water by itself.",
-                      "stock": {
-                        "metal": 8,
-                        "notice": 4
-                      },
-                      "work": {
-                        "pump": 1
-                      }
-                    }
-                  ],
-                  [
-                    {
-                      "say": "They come back with plate and wire, and without Old Hask, who went in first. Something was already there.",
-                      "role": "combat",
-                      "stock": {
-                        "metal": 8,
-                        "notice": 4
-                      },
-                      "people": -1
-                    }
-                  ]
-                ]
-              }
-            ]
-          },
-          {
-            "text": "Take only what lies outside it.",
-            "say": "A cartload of plate. The hull is left to the flats.",
+    "sites": {
+      "fer": {
+        "name": "Fer",
+        "hold": true
+      },
+      "grove": {
+        "name": "the Vent-palms",
+        "kind": "works",
+        "roads": {
+          "fer": {
+            "seasons": 1,
+            "ground": "flat"
+          }
+        }
+      },
+      "cut": {
+        "name": "the Quarry",
+        "kind": "works",
+        "roads": {
+          "fer": {
+            "seasons": 1,
+            "ground": "scarp"
+          }
+        }
+      },
+      "scrap": {
+        "name": "the Diggings",
+        "kind": "works",
+        "roads": {
+          "fer": {
+            "seasons": 1,
+            "ground": "scrap"
+          }
+        },
+        "tasks": {
+          "dowse": {
+            "name": "Dowse",
+            "text": "A weaver walks the scrap and feels for what still holds a charge.",
+            "if": "flux >= 1 and diggings >= 1",
+            "if_text": "It wants a weaver, and diggings to walk.",
+            "once": false,
+            "seasons": 1,
+            "say": "Under a span of dead hull the weaver's hands go cold: wire, still bright.",
             "do": [
               {
                 "stock": {
-                  "metal": 4
-                },
-                "set": "nest"
-              }
-            ]
-          },
-          {
-            "text": "Leave it. Fer has iron enough.",
-            "say": "By the next Deep there are lights in the hull that are not fires.",
-            "do": [
-              {
-                "set": "nest"
+                  "metal": "2 + tide",
+                  "notice": 1
+                }
               }
             ]
           }
+        }
+      },
+      "rigs": {
+        "name": "Rigs",
+        "kind": "hold of the Fers",
+        "roads": {
+          "scrap": {
+            "seasons": 1,
+            "ground": "scrap"
+          }
+        },
+        "tasks": {
+          "trade": {
+            "name": "Trade",
+            "text": "Six food for five metal at the Rigs yards.",
+            "if": "food >= 14",
+            "if_text": "Fer has no food to spare.",
+            "once": false,
+            "say": "The Rigs yards weigh the fruit and pay in plate.",
+            "do": [
+              {
+                "stock": {
+                  "food": -6,
+                  "metal": 5
+                }
+              }
+            ]
+          },
+          "scarab": {
+            "name": "Bargain",
+            "text": "A scarab from the Rigs pens, for eight metal: it halves the scarp and scrap roads.",
+            "if": "metal >= 8",
+            "if_text": "The pens want eight metal.",
+            "once": false,
+            "say": "A young scarab, saddle-broken, that hisses at everyone alike.",
+            "do": [
+              {
+                "stock": {
+                  "metal": -8
+                }
+              },
+              {
+                "mount": {
+                  "who": "scarab"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "wreck": {
+        "name": "the Erebus",
+        "kind": "starsail",
+        "if": "erebus",
+        "roads": {
+          "fer": {
+            "seasons": 2,
+            "ground": "flat"
+          }
+        },
+        "tasks": {
+          "salvage": {
+            "name": "Salvage",
+            "text": "Strip the starsail before something else does.",
+            "if": "not nest",
+            "if_text": "There are lights in the hull that are not fires. It is a lair now.",
+            "chance": "0.45 + 0.1 * might + 0.1 * flux",
+            "hurt": 2,
+            "say": "Out of the Erebus: plate, wire, and a machine that lifts water by itself.",
+            "do": [
+              {
+                "stock": {
+                  "metal": 8,
+                  "notice": 4
+                },
+                "work": {
+                  "pump": 1
+                },
+                "set": "stripped"
+              }
+            ],
+            "fail_say": "Plate and wire come back from the Erebus, and a hero on a litter. Something was already there.",
+            "fail": [
+              {
+                "stock": {
+                  "metal": 4,
+                  "notice": 2
+                }
+              }
+            ]
+          },
+          "clear": {
+            "name": "Clear",
+            "text": "Burn out what nests in the hull.",
+            "if": "nest",
+            "if_text": "Nothing nests there.",
+            "once": false,
+            "hurt": 2,
+            "chance": "clamp((might + flux * (1 + tide) / 2 - 2) / 4, 0.1, 0.9)",
+            "say": "The hull of the Erebus is dark again, and only dark.",
+            "do": [
+              {
+                "clear": "nest",
+                "stock": {
+                  "metal": 4,
+                  "notice": -4
+                }
+              }
+            ],
+            "fail_say": "What nests in the Erebus is not moved."
+          }
+        }
+      },
+      "salt": {
+        "name": "the Salt Stair",
+        "kind": "lair",
+        "roads": {
+          "wreck": {
+            "seasons": 2,
+            "ground": "scarp"
+          },
+          "cut": {
+            "seasons": 2,
+            "ground": "scarp"
+          }
+        },
+        "tasks": {
+          "clear": {
+            "name": "Clear",
+            "text": "Go up the Salt Stair and burn the shamblers out.",
+            "hurt": 2,
+            "chance": "clamp((might + flux * (1 + tide) / 2 - 3) / 4, 0.05, 0.9)",
+            "say": "The Salt Stair is quiet. The nests burn for three nights, and the iron in them sings.",
+            "do": [
+              {
+                "set": "cleared",
+                "stock": {
+                  "notice": -6,
+                  "metal": 3
+                }
+              }
+            ],
+            "fail_say": "The Stair is theirs yet. It was not a place to stand and fight."
+          }
+        }
+      },
+      "doors": {
+        "name": "the Nine Doors",
+        "kind": "ruin",
+        "if": "tablets or skyreading or told",
+        "roads": {
+          "fer": {
+            "seasons": 2,
+            "ground": "scarp"
+          }
+        },
+        "tasks": {
+          "delve": {
+            "name": "Delve",
+            "text": "Go down between the Doors with a weaver's sense for what is buried.",
+            "if": "flux >= 1",
+            "if_text": "Only a weaver finds the way between the Doors.",
+            "seasons": 1,
+            "chance": "0.5 + 0.1 * flux + 0.1 * tide",
+            "say": "Behind the fourth door: tablets of a stone that is not stone, warm to the hand. The singers will be years at them.",
+            "do": [
+              {
+                "stock": {
+                  "lore": 8,
+                  "notice": 2
+                },
+                "set": "delved"
+              }
+            ],
+            "fail_say": "The Doors have moved since the songs were made. Nothing is brought back but the count of them."
+          }
+        }
+      }
+    },
+    "mounts": {
+      "scarab": {
+        "name": "Scarab",
+        "ground": [
+          "scarp",
+          "scrap"
         ]
       },
+      "strider": {
+        "name": "Tide-strider",
+        "ground": [
+          "flat"
+        ]
+      }
+    },
+    "heroes": {
+      "ilka": {
+        "name": "Ilka",
+        "title": "Rider",
+        "start": true,
+        "might": 3,
+        "mount": "scarab",
+        "text": "Rides the scarp roads for Fer and knows every break in them."
+      },
+      "sen": {
+        "name": "Sen",
+        "title": "Weaver",
+        "start": true,
+        "might": 1,
+        "flux": 2,
+        "text": "Leans on the sky: finds what is buried, turns what comes. Stronger the higher the flux."
+      },
+      "vey": {
+        "name": "Vey",
+        "title": "Starsailor",
+        "might": 2,
+        "mount": "strider",
+        "text": "Second hand of the Erebus. Learned to ride before learning the word for it."
+      }
+    },
+    "events": [
       {
         "id": "erebus",
         "if": "turn >= 2",
@@ -372,12 +581,15 @@
             "stock": {
               "notice": 6
             }
+          },
+          {
+            "say": "The starsail itself lies on the flats, two seasons out. Whatever is in it will not be there long."
           }
         ],
         "choices": [
           {
             "text": "Open the gate. Take the Perds in, and what they carry.",
-            "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it.",
+            "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it. One of them, Vey, asks for a spear and a place on the wall.",
             "do": [
               {
                 "people": 2,
@@ -388,6 +600,9 @@
                   "lore": 3
                 },
                 "set": "perds"
+              },
+              {
+                "hero": "vey"
               }
             ]
           },
@@ -497,12 +712,15 @@
         "if": "lodge",
         "chance": 0.35,
         "role": "story",
-        "text": "A blind singer from Taros asks for a place by the lodge fire. She has the count of the Whorls as it was sung before the last Nearing.",
+        "text": "A blind singer from Taros asks for a place by the lodge fire. She has the count of the Whorls as it was sung before the last Nearing. She sings of nine doors in the scarp, and what was put behind them.",
         "do": [
           {
             "stock": {
               "lore": 4
             }
+          },
+          {
+            "set": "told"
           }
         ]
       },
@@ -607,10 +825,10 @@
     "threats": {
       "shamblers": {
         "name": "Mag-shamblers",
-        "if": "notice >= 8 and (deep or tide >= 2)",
+        "if": "notice >= 8 and (deep or tide >= 2) and not cleared",
         "chance": "0.2 + notice / 200",
-        "strength": "2 + notice / 8 + tide + 2 * nest",
-        "text": "Shamblers have come down off the scarp: slow, wide, crusted in iron filings. They are circling toward the stores.",
+        "strength": "3 + notice / 8 + tide + 2 * nest",
+        "text": "Shamblers have come down the Salt Stair: slow, wide, crusted in iron filings. They are making for Fer's stores.",
         "held_text": "The shamblers lean on the wall for a night, find it stands, and drift off north.",
         "lost_text": "The shamblers come through the fence as if it were reeds.",
         "on_held": [
@@ -635,6 +853,33 @@
               }
             ]
           }
+        ],
+        "from": "salt",
+        "field": "might + flux * (1 + tide) / 2",
+        "met_text": "The shamblers are turned on the road, and drift back toward the Stair.",
+        "on_met": [
+          {
+            "stock": {
+              "notice": -2
+            }
+          }
+        ]
+      },
+      "scavengers": {
+        "name": "Mag-shamblers",
+        "if": "erebus and not stripped and not nest and not cleared",
+        "chance": 0.3,
+        "from": "salt",
+        "to": "wreck",
+        "strength": "3 + tide",
+        "field": "might + flux * (1 + tide) / 2",
+        "text": "Mag-shamblers leave the Salt Stair for the wreck of the Erebus.",
+        "met_text": "The shamblers find the Erebus kept, and go back up the Stair.",
+        "reached_text": "There are lights in the hull of the Erebus that are not fires.",
+        "on_reached": [
+          {
+            "set": "nest"
+          }
         ]
       },
       "bent": {
@@ -642,7 +887,7 @@
         "if": "food >= 24 and turn >= 5",
         "chance": 0.2,
         "warn": 2,
-        "strength": "3 + people / 3",
+        "strength": "4 + people / 3",
         "text": "The Bent are on the flats: people once, of some hold that did not last a Nearing. They have counted Fer's store-pits.",
         "held_text": "The Bent test the gate at dusk, lose three, and are gone by morning.",
         "lost_text": "The Bent are over the wall before the horn sounds twice.",
@@ -660,7 +905,7 @@
         "if": "relics >= 1 and notice >= 25",
         "chance": 0.3,
         "warn": 2,
-        "strength": "6 + notice / 8",
+        "strength": "8 + notice / 8",
         "text": "Something walks the scarp at night with a tread that never changes. It is older than Fer and it does not fail, and it is coming for the machines.",
         "held_text": "The warden breaks on the wall. What is left of it is cold, heavy, and worth keeping.",
         "lost_text": "The warden walks through Fer to the machines, unmakes them, and walks out again.",
@@ -687,7 +932,7 @@
         "name": "The Nearing",
         "called": true,
         "warn": 2,
-        "strength": "7 + notice / 6",
+        "strength": "11 + notice / 6",
         "text": "They will reach the wall as the Nearing peaks.",
         "held_text": "They break on Fer like weather. For two nights the wall is a shore. Then the sky begins, very slowly, to let go.",
         "lost_text": "The wall goes in three places at once.",
@@ -704,7 +949,7 @@
     "fail_if": "people < 3",
     "fail_text": "Too few are left to keep a wall. The last households of Fer load what they can carry and take the Gird road east.",
     "empty_text": "No one is left in Fer.",
-    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + weaving + stillroom) + 15 * relics",
+    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + weaving + stillroom) + 15 * relics + 5 * heroes + 10 * delved + 10 * cleared",
     "end_text": "The twenty-fourth season ends. Fer has stood through the Nearing."
   }
 }

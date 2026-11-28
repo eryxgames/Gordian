@@ -35,9 +35,22 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | Erebus | where the cargo hauler came down | set | the cargo hauler of CLIo's *Derelict* has this name |
 | the Gird | the equatorial belt, under Gord | in the slice | girdle |
 | Uranga, Abaas | the equatorial continent / region | set (notes) | |
-| Kalir / Rilak | islands on opposed hemispheres | set (notes) | a name and its mirror |
+| Kalhir / Rihlak | two ruins of the Ancients on opposed sides of the moon: standing landmarks of a stone-like material, with deep and high parts, that change over time | set | a name and its mirror (was Kalir / Rilak) |
 | Noleth / Thelon | a second mirrored pair | offered | from the author's Noleth and Ethelon |
 | Barath, Angara, Garnus | places | set (notes) | |
+| the Vent-palms, the Quarry, the Diggings, the Salt Stair, the Nine Doors | places of Fer's march | in the slice | |
+
+## Craft, travel and the art
+
+| Name | What | Standing |
+| --- | --- | --- |
+| starsail | a ship or probe from outside, flying or fallen (the Erebus is one) | set |
+| skiff | a vessel of the moon's own peoples, under sail or otherwise driven | set |
+| flux-sailing | the Ancients' way of travel, a thing of legend: some guardian constructs and a few devices still do it | set |
+| weaving | the art of the flux (the MHD fields): finding the way, finding what is buried, working it as spells, making things; the strongest shamans can destroy with it. Kin to Eryxian Ethnosorcery (the Stellar Arts) | set; "weaving", "weaver" in the slice |
+| scarab, tide-strider | mounts: scarp and scrap; flats and fens | in the slice (from the bestiary) |
+| Ilka, Sen, Vey | heroes of Fer: a rider, a weaver, a starsailor of the Erebus | in the slice |
+| starsailor | one who came down in a starsail | in the slice (offered) |
 
 ## North: the ascent
 
