@@ -50,6 +50,7 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | weaving | the art of the flux (the MHD fields): finding the way, finding what is buried, working it as spells, making things; the strongest shamans can destroy with it. Kin to Eryxian Ethnosorcery (the Stellar Arts) | set; "weaving", "weaver" in the slice |
 | scarab, tide-strider | mounts: scarp and scrap; flats and fens | in the slice (from the bestiary) |
 | Ilka, Sen, Vey | heroes of Fer: a rider, a weaver, a starsailor of the Erebus | in the slice |
+| Ka, Hor, Nak, Gram | heroes: Ka a weaver who is "the ring-child" until the name is earned; Hor a rider hired at Rigs; Nak a delver found behind the Nine Doors; Gram a warden of the wall | set (the names); in the slice (who they are: open to change) |
 | starsailor | one who came down in a starsail | in the slice (offered) |
 
 ## North: the ascent
