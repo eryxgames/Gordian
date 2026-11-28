@@ -17,22 +17,35 @@ You speak for a hold on Gordian Moon. Iron works there; anything cleverer than i
 for long. Set the households to their works, build, learn, read the sky - and watch what the
 hold draws to itself, because the more there is of it, the more notice it gets.
 
-**Status: an early slice (0.5.0).** One hold (Fer, of the Fers), twenty-four seasons: the six
+**Status: an early slice (0.6.0).** One hold (Fer, of the Fers), twenty-four seasons: the six
 years before the Nearing. Fer has its march now - seven places joined by roads - and heroes to
 send along them: Ilka the rider, Sen the startalker, and whoever the sky drops. What comes down the
 Salt Stair walks the same roads, and can be met on them. The march is drawn on the screen, with
 who stands where. Heroes are not all there at the start: some step out of the households when
 something goes well - a wall that held, a full store, a ring built. Fer keeps five at a time; a
-hero can be lost on the road, and then another can come. No fights played out yet.
+hero can be lost on the road, and then another can come. At home a hero does one working a
+season: a startalker wards the gate or hushes the hold, a smith makes spears and mail for the
+others to carry. No fights played out yet.
 
 ## Play
 
-Gordian Moon is a CLIo game folder: this repository is the game, CLIo is the engine. It needs a
-CLIo whose realms have sites and heroes (after 3.8.0).
+You need Python 3.8 or newer, and nothing else.
 
 ```
-git clone https://github.com/eryxgames/CLIo
 git clone https://github.com/eryxgames/Gordian
+cd Gordian
+python play.py            # python3 on some systems; on Windows, play.bat does the same
+```
+
+The game is this folder; the engine is [CLIo](https://github.com/eryxgames/CLIo). The first time,
+`play.py` fetches the engine named in `engine.json` into `.clio/` here - a folder git ignores, so
+it never shows in this repository - and after that it only starts the game. `python play.py
+--update` fetches the engine again; `python play.py --engine ../CLIo` uses a CLIo you already
+have. Whatever follows goes to the engine: `python play.py --check` looks the game's files over.
+
+With a CLIo of your own beside it, the long way round still works:
+
+```
 cd CLIo
 python clio.py ../Gordian              # play
 python clio.py ../Gordian --check      # look the game's files over
@@ -44,7 +57,9 @@ and learned; `put 2 quarry` sets hands to a work; `works`, `sky`, `news`; `save`
 `quit`; `steward 4` lets the steward play four seasons. `map` lists the places of the march and
 what can be done at each; `heroes` lists the heroes; `send ilka erebus salvage` sends one to a
 place to do a thing, `send sen quarry` to stand there, `recall sen` home. `name ilka Kara` gives
-a hero a name of yours; one of them has none until it is earned.
+a hero a name of yours; one of them has none until it is earned. `workings` lists what the heroes
+can do at home (`talk sen ward`, `make dru spear`); `gear` lists what is in store, and `give spear
+ilka` hands it out.
 
 ## The world, in short
 
@@ -65,6 +80,7 @@ the notes of the first version (2024-25), not yet brought into line with the abo
 ## What is where
 
 ```
+play.py  play.bat  engine.json                     start the game; which CLIo it runs on
 game.json  scenes.json  items.json  texts.json     the game, as CLIo reads it
 realms.json                                        the hold: seasons, flux, stocks, works, findings,
                                                    events, threats, sites, heroes - every name and

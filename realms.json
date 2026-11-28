@@ -20,7 +20,7 @@
               ]
             },
             {
-              "title": "{name:fers}  ·  {name:gird}",
+              "title": "{name:fers}  ·  {name:scarplands}  ·  {name:gird}",
               "widgets": [
                 {
                   "text": "HOUSEHOLDS {people:.0f}   IDLE {idle:.0f}   WATCH {watch:.0f}   HEROES {heroes:.0f} OF 5",
@@ -170,7 +170,7 @@
     },
     "name": "Fer",
     "intro": [
-      "The {name:fers} have kept this break in the scarp for longer than the songs count. Iron holds here. Anything cleverer than iron does not: the sky sees to that.",
+      "The {name:fers} have kept this break in the scarp of the {name:scarplands} for longer than the songs count. Iron holds here. Anything cleverer than iron does not: the sky sees to that.",
       "Sixty years ago the second sun came near and the sky burned for two years. The old ones call it the {name:near}. It is six years off again.",
       "You speak for {name:fer}. Set the households to their works, give one order to build and one to learn each season, send its heroes along the roads, and watch what the hold draws to itself: the more there is of {name:fer}, the more notice it gets."
     ],
@@ -249,10 +249,10 @@
       "watch": {
         "name": "Watch",
         "show": true,
-        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge"
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide)"
       },
       "relics": "lamp + pump",
-      "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1) * clamp(1 - 0.15 * craft, 0.4, 1)",
+      "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1) * clamp(1 - 0.15 * craft, 0.4, 1) * (0.5 if soothe else 1)",
       "food_room": "30 + 20 * pits"
     },
     "people": {
@@ -800,7 +800,8 @@
         "might": 2,
         "mount": "strider",
         "text": "Second hand of {name:wreck}. Learned to ride before learning the word for it.",
-        "craft": 1
+        "craft": 1,
+        "gear": "sidearm"
       },
       "gram": {
         "name": "Gram",
@@ -952,7 +953,7 @@
         "rise": [
           {
             "on": "found",
-            "chance": 0.15,
+            "chance": 0.12,
             "say": "The finding is sung before it is a season old. The one who made the song is {name:oan}.",
             "else_say": "The finding is sung before it is a season old, and a household takes up the count.",
             "else": [
@@ -966,7 +967,8 @@
                   }
                 ]
               }
-            ]
+            ],
+            "if": "tablets + canals + mycel + ironwork + skyreading + startalk + stillroom <= 2"
           }
         ]
       },
@@ -1034,6 +1036,179 @@
             "say": "With metal to spare, {name:dru} starts making things nobody asked for, and they work."
           }
         ]
+      }
+    },
+    "workings": {
+      "ward": {
+        "name": "Ward the gate",
+        "verb": "talk",
+        "kind": "lesser startalk",
+        "if": "flux >= 2",
+        "if_text": "It wants a surer voice: flux 2.",
+        "lasts": 1,
+        "text": "The iron of the gate is asked to hold. Watch +2 this season, more the higher the flux. It is noticed.",
+        "say": "{who} speaks to the gate, and the gate listens until the season turns.",
+        "do": [
+          {
+            "stock": {
+              "notice": 1
+            }
+          }
+        ]
+      },
+      "hush": {
+        "name": "Hush the hold",
+        "verb": "talk",
+        "kind": "lesser startalk",
+        "if": "flux >= 2",
+        "if_text": "It wants a surer voice: flux 2.",
+        "text": "The hold's own hum is laid under the sky's. Notice falls, more the higher the flux. It holds two seasons and cannot be said again till then.",
+        "say": "{who} walks the wall saying one low thing over and over. From the flats, {name:fer} is a little harder to find.",
+        "lasts": 2,
+        "do": [
+          {
+            "stock": {
+              "notice": "-(1 + tide)"
+            }
+          }
+        ]
+      },
+      "soothe": {
+        "name": "Soothe the relics",
+        "verb": "talk",
+        "kind": "lesser startalk",
+        "if": "flux >= 1 and relics >= 1",
+        "if_text": "It wants a startalker, and a relic to sit with.",
+        "lasts": 2,
+        "text": "A night beside the old devices, talking the sky off them. They wear half as fast for two seasons.",
+        "say": "{who} sits the night with the old devices. In the morning they run sweeter."
+      },
+      "wake": {
+        "name": "Wake the Lamp",
+        "verb": "talk",
+        "kind": "greater startalk",
+        "if": "flux >= 4 and perds and lamp < 1",
+        "if_text": "It wants flux 4, and a dead lamp over the gate.",
+        "cost": {
+          "metal": 3
+        },
+        "chance": "0.4 + 0.1 * tide",
+        "text": "A dead relic is told what it was. It may remember. Likelier the higher the flux.",
+        "say": "{who} holds the dead glass and tells it what it was. It remembers.",
+        "do": [
+          {
+            "work": {
+              "lamp": 1
+            },
+            "stock": {
+              "notice": 2
+            }
+          }
+        ],
+        "fail_say": "{who} holds the dead glass a long time. It stays glass."
+      },
+      "curtain": {
+        "name": "Call the curtain down",
+        "verb": "talk",
+        "kind": "great startalk",
+        "if": "flux >= 6 and tide >= 2",
+        "if_text": "Only the strongest can, flux 6, and only under a high sky.",
+        "tires": 2,
+        "deed": true,
+        "text": "The sky's fire is called to ground on what walks toward {name:fer}. All of it is the weaker; all the moon sees it done.",
+        "say": "{who} stands on the wall and says the long word. The curtain comes down on the flats like a hand.",
+        "do": [
+          {
+            "weaken": "flux + 2 * tide"
+          },
+          {
+            "stock": {
+              "notice": 8
+            }
+          }
+        ]
+      },
+      "spearhead": {
+        "name": "Make a spear",
+        "verb": "make",
+        "kind": "craft",
+        "if": "craft >= 1 and forge >= 1",
+        "if_text": "It wants a forge, and someone with the craft.",
+        "cost": {
+          "metal": 3
+        },
+        "text": "A bloom-iron spear: might +1 for whoever carries it.",
+        "say": "{who} draws a spearhead out of bloom iron.",
+        "do": [
+          {
+            "gear": {
+              "spear": 1
+            }
+          }
+        ]
+      },
+      "ringmail": {
+        "name": "Make ring-mail",
+        "verb": "make",
+        "kind": "craft",
+        "if": "craft >= 2 and forge >= 1",
+        "if_text": "It wants a forge, and craft 2.",
+        "cost": {
+          "metal": 5
+        },
+        "text": "A coat of rings: might +2 for whoever carries it.",
+        "say": "{who} closes the last ring of a coat that took the season.",
+        "do": [
+          {
+            "gear": {
+              "mail": 1
+            }
+          }
+        ]
+      },
+      "talkrod": {
+        "name": "Make a talking-rod",
+        "verb": "make",
+        "kind": "craft",
+        "if": "craft >= 2 and startalk",
+        "if_text": "It wants craft 2, and the startalkers' knowing.",
+        "cost": {
+          "metal": 3,
+          "lore": 3
+        },
+        "text": "Scrap wire wound the way the startalkers say: flux +1 for whoever carries it.",
+        "say": "{who} winds the wire the way the startalkers say, and it hums when the sky does.",
+        "do": [
+          {
+            "gear": {
+              "rod": 1
+            }
+          }
+        ]
+      }
+    },
+    "gear": {
+      "spear": {
+        "name": "Spear",
+        "might": 1,
+        "text": "Bloom iron on a palm-wood shaft. Might +1."
+      },
+      "mail": {
+        "name": "Ring-mail",
+        "might": 2,
+        "text": "A coat of rings. Might +2."
+      },
+      "rod": {
+        "name": "Talking-rod",
+        "flux": 1,
+        "text": "Wound wire that carries the voice. Flux +1."
+      },
+      "sidearm": {
+        "name": "Sidearm",
+        "might": 2,
+        "wear": "0.07 + 0.04 * tide",
+        "text": "A starsailor's weapon. Might +2 while it lasts, and it will not last.",
+        "break_text": "{who}'s sidearm gives one dry click and is a weight of metal. The sky does not let such things last."
       }
     },
     "events": [
@@ -1409,7 +1584,7 @@
         "name": "The Nearing",
         "called": true,
         "warn": 2,
-        "strength": "12 + notice / 4",
+        "strength": "13 + notice / 4",
         "text": "They will reach the wall as the {name:near} peaks.",
         "held_text": "They break on {name:fer} like weather. For two nights the wall is a shore. Then the sky begins, very slowly, to let go.",
         "lost_text": "The wall goes in three places at once.",

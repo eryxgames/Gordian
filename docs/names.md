@@ -34,6 +34,7 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | Maidey, Sos, Kargo, Beacon | Perd places | offered | what they remember: mayday, SOS, cargo |
 | Erebus | where the cargo hauler came down | set | the cargo hauler of CLIo's *Derelict* has this name |
 | the Gird | the equatorial belt, under Gord | in the slice | girdle |
+| the Scarplands | the scarp country of the Gird, tide-flexed and broken, where the Fers have their holds; Fer's march lies in it | set (the term); in the slice | the first notes: "the Tidally-Flexed Equatorial Scarplands" |
 | Uranga, Abaas | the equatorial continent / region | set (notes) | |
 | Kalhir / Rihlak | two ruins of the Ancients on opposed sides of the moon: standing landmarks of a stone-like material, with deep and high parts, that change over time | set | a name and its mirror (was Kalir / Rilak) |
 | Noleth / Thelon | a second mirrored pair | offered | from the author's Noleth and Ethelon |
@@ -52,6 +53,25 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | scarab, tide-strider | mounts: scarp and scrap; flats and fens | in the slice (from the bestiary) |
 | starsailor | one who came down in a starsail | in the slice (offered) |
 
+## Startalk and craft
+
+What a hero can do at home, one working a season (`workings` in `realms.json`: names, needs and
+numbers all open to change).
+
+| Working | Kind | Needs | Does |
+| --- | --- | --- | --- |
+| Ward the gate | lesser startalk | flux 2 | watch +2 this season, more under a higher flux; a little notice |
+| Hush the hold | lesser startalk | flux 2 | notice falls, more under a higher flux; holds two seasons |
+| Soothe the relics | lesser startalk | flux 1, a relic | relics wear half as fast for two seasons |
+| Wake the Lamp | greater startalk | flux 4, a dead Lamp, 3 metal | may bring the Lamp back; likelier under a higher flux |
+| Call the curtain down | great startalk | flux 6, a High or Storm sky | everything walking toward the hold is weaker; much notice; the startalker mends two seasons |
+| Make a spear | craft | craft 1, a forge, 3 metal | a spear: might +1 for whoever carries it |
+| Make ring-mail | craft | craft 2, a forge, 5 metal | ring-mail: might +2 |
+| Make a talking-rod | craft | craft 2, the Startalk finding, 3 metal, 3 lore | a talking-rod: flux +1 |
+
+Also gear: the **sidearm** Vey comes with (might +2), which fails within a few seasons, sooner
+under a high flux - as every device from outside does.
+
 ## Heroes
 
 In the first Gordian a hero could step out of the population after a defence that held. Here each
@@ -65,7 +85,7 @@ Tesh, Bry, Dru: **offered**. Who each is, and every number: in the slice, open t
 | --- | --- | --- | --- |
 | Ilka | Rider | might 3, herd 1; rides a scarab | with the hold from the start |
 | Sen | Startalker | might 1, flux 2, song 1 | with the hold from the start |
-| Vey | Starsailor | might 2, craft 1; rides a tide-strider | if the castaways of the starsail are taken in |
+| Vey | Starsailor | might 2, craft 1; rides a tide-strider; carries a sidearm | if the castaways of the starsail are taken in |
 | Gram | Warden | might 4 | when a warden breaks on the wall; or, by chance, after any defence that held (likelier with walls) |
 | Ka | Startalker | flux 3; "the ring-child" until the name is earned | when the startalkers' ring is built; or, by chance, in a flux storm once there is a singers' lodge |
 | Nak | Delver | might 2, flux 1 | by chance: the Nine Doors delved, the diggings dowsed, the stone or metal store full |
