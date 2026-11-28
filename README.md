@@ -17,15 +17,19 @@ You speak for a hold on Gordian Moon. Iron works there; anything cleverer than i
 for long. Set the households to their works, build, learn, read the sky - and watch what the
 hold draws to itself, because the more there is of it, the more notice it gets.
 
-**Status: an early slice (0.6.0).** One hold (Fer, of the Fers), twenty-four seasons: the six
-years before the Nearing. Fer has its march now - seven places joined by roads - and heroes to
-send along them: Ilka the rider, Sen the startalker, and whoever the sky drops. What comes down the
-Salt Stair walks the same roads, and can be met on them. The march is drawn on the screen, with
-who stands where. Heroes are not all there at the start: some step out of the households when
-something goes well - a wall that held, a full store, a ring built. Fer keeps five at a time; a
-hero can be lost on the road, and then another can come. At home a hero does one working a
-season: a startalker wards the gate or hushes the hold, a smith makes spears and mail for the
-others to carry. No fights played out yet.
+**Status: early (0.7.0).** One hold, Fer of the Fers, in two tellings:
+
+- **The Last Generation** - twenty-four seasons, the six years before the Nearing. One wall to hold.
+- **The Great Year** - eighty-eight seasons, from one Nearing to the next: three ages of knowing
+  (the Tell, the Polis, the Republic), and four ways to meet the end - behind the wall (**the
+  Hold**), bound to Rigs and Taros (**the League**), down in the ruin of Kalhir (**the
+  Awakening**), or away in the starsail made whole (**the Departure**).
+
+Fer has its march - places joined by roads - and heroes to send along them: some are there at the
+start, others step out of the households when something goes well. Fer keeps five at a time; a
+hero can be lost, and then another can come. What comes down the Salt Stair walks the same roads,
+and can be met on them. At home a hero does one working a season: a startalker wards the gate or
+hushes the hold, a smith makes spears and mail for the others to carry. No fights played out yet.
 
 ## Play
 
@@ -34,7 +38,8 @@ You need Python 3.8 or newer, and nothing else.
 ```
 git clone https://github.com/eryxgames/Gordian
 cd Gordian
-python play.py            # python3 on some systems; on Windows, play.bat does the same
+python play.py            # or: ./play.sh (Linux, macOS), play.bat (Windows)
+python play.py --mode year     # straight to the Great Year
 ```
 
 The game is this folder; the engine is [CLIo](https://github.com/eryxgames/CLIo). The first time,
@@ -49,7 +54,7 @@ With a CLIo of your own beside it, the long way round still works:
 cd CLIo
 python clio.py ../Gordian              # play
 python clio.py ../Gordian --check      # look the game's files over
-python -m engine.realm ../Gordian 12   # a steward plays it twelve times: how often Fer stands
+python -m engine.realm ../Gordian 12   # a steward plays each telling twelve times: how often Fer stands
 ```
 
 At the prompt: `end` (or `e`) ends the season; `build` and `find` alone list what can be built
@@ -80,11 +85,12 @@ the notes of the first version (2024-25), not yet brought into line with the abo
 ## What is where
 
 ```
-play.py  play.bat  engine.json                     start the game; which CLIo it runs on
+play.py  play.sh  play.bat  engine.json            start the game; which CLIo it runs on
 game.json  scenes.json  items.json  texts.json     the game, as CLIo reads it
 realms.json                                        the hold: seasons, flux, stocks, works, findings,
                                                    events, threats, sites, heroes - every name and
-                                                   number is here
+                                                   number is here. "great" is the Great Year: it is
+                                                   "like" "fer", and holds only what differs
 docs/                                              names, older lore notes
 legacy/prototype/                                  the first version in Python (2024-25), kept for reference
 ```

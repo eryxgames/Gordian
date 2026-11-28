@@ -1,0 +1,6 @@
+# Line endings that the scripts need, whatever system commits them.
+*.sh    text eol=lf
+*.py    text eol=lf
+*.bat   text eol=crlf
+*.json  text eol=lf
+*.md    text eol=lf

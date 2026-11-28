@@ -5,5 +5,12 @@
     "area": "The Scarplands",
     "description": "{name:fer} stands where the scarp breaks: hulk-houses of old hull plate, vent-palms in the warm ground, and over the wall {name:gord}, filling a tenth of the sky.",
     "realm": "fer"
+  },
+  {
+    "id": "great",
+    "name": "Fer",
+    "area": "The Scarplands",
+    "description": "{Name:fer}, new-built where the scarp breaks: a few hulk-houses, a fence, the first palms set in the warm ground, and over them {name:gord}, filling a tenth of the sky.",
+    "realm": "great"
   }
 ]

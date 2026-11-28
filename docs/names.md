@@ -16,6 +16,7 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | Ember, Setting, Deep, Rising | the seasons, by where Er Minor stands | in the slice | |
 | Flux: Still, Flowing, High, Storm | the state of the sky's fields | in the slice | |
 | the Whorls | the belts of latitude | in the slice (a mention) | the eight whorls of the Spindle in the Myth of Er |
+| a tide, a turn, a month, a year | the calendar, offered: a **tide** is one circuit of the moon round Gord (3.55 days); a **turn** is two tides, Gord once across the sky; a **month** is 22 tides (78 days); a **year** is 13 months = 286 tides, which is Gord's own year (286.2) to within a day; a Great Year is 22 years. Four seasons of three months, and a thirteenth month that belongs to none | offered (the numbers follow from Gord's 1016-day year and the 3.55-day moon; the 3.55 was a free choice) | 13 x 22 tides a year, 22 years a Great Year |
 | the Spindle | the world's axis | offered | the Spindle of Necessity |
 | Anank | the field as a power | offered | Ananke, Necessity |
 | Amel | the forgetting that takes devices | offered | the river Ameles, whose water no vessel holds |
@@ -39,6 +40,10 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | Kalhir / Rihlak | two ruins of the Ancients on opposed sides of the moon: standing landmarks of a stone-like material, with deep and high parts, that change over time | set | a name and its mirror (was Kalir / Rilak) |
 | Noleth / Thelon | a second mirrored pair | offered | from the author's Noleth and Ethelon |
 | Barath, Angara, Garnus | places | set (notes) | |
+| Kalhir (on the map of the Great Year) | far down the scarp past the Nine Doors; shut, except under a high sky to a great startalker | in the game | |
+| the Tell, the Polis, the Republic | the three ages of knowing in the Great Year | in the game (from the rules) | |
+| the Hold, the League, the Awakening, the Departure | the four endings of the Great Year | in the game (from the rules) | |
+| cores | what turns in a warden's chest; the one made thing the sky does not wear. Three wake a starsail | in the game (from the rules) | |
 | the Vent-palms, the Quarry, the Diggings, the Salt Stair, the Nine Doors | places of Fer's march | in the slice | |
 
 ## Craft, travel and the art

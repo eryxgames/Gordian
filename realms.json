@@ -1607,5 +1607,813 @@
     "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 10 * delved + 10 * cleared",
     "end_text": "The twenty-fourth season ends. {name:fer} has stood through the {name:near}.",
     "roster": 5
+  },
+  "great": {
+    "like": "fer",
+    "name": "Fer",
+    "intro": [
+      "The sky has only just let go. The last {name:near} took two holds of the {name:fers} and most of a third; {name:fer} is what a few households made of the pieces, in this break in the scarp of the {name:scarplands}.",
+      "It will be sixty years - twenty-two of the moon's, eighty-eight seasons - before the second sun comes near again. Nobody here now will see it young. What they build, their children's children will stand on.",
+      "You speak for {name:fer}, and for whoever speaks for it after you. Set the households to their works, build, learn, send the heroes along the roads. Three ages of knowing lie ahead, and more than one way to meet the {name:near}: behind a wall, in a league of holds, down in what the Ancients left, or gone from the moon altogether."
+    ],
+    "calendar": {
+      "length": 88,
+      "start_year": 1
+    },
+    "panels": {
+      "lines": 24,
+      "colour": "amber",
+      "border": "heavy",
+      "width": 112,
+      "rows": [
+        {
+          "size": 6,
+          "cols": [
+            {
+              "size": 30,
+              "widgets": [
+                {
+                  "text": "{name:fer}",
+                  "letters": true,
+                  "bright": true
+                }
+              ]
+            },
+            {
+              "title": "{name:fers}  ·  {name:scarplands}  ·  {name:gird}",
+              "widgets": [
+                {
+                  "text": "HOUSEHOLDS {people:.0f}   IDLE {idle:.0f}   WATCH {watch:.0f}   HEROES {heroes:.0f} OF 5",
+                  "bright": true
+                },
+                {
+                  "text": "ERA {era:.0f} OF 3   PACTS {pacts:.0f}   CORES {cores:.0f} OF 3"
+                },
+                {
+                  "text": "{left:.0f} seasons to the {name:near}."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "cols": [
+            {
+              "title": "THE MARCH",
+              "widgets": [
+                {
+                  "map": true
+                }
+              ]
+            },
+            {
+              "size": 36,
+              "rows": [
+                {
+                  "title": "STORES",
+                  "size": 7,
+                  "widgets": [
+                    {
+                      "gauge": "food",
+                      "max": "food_room"
+                    },
+                    {
+                      "gauge": "stone",
+                      "max": 40
+                    },
+                    {
+                      "gauge": "metal",
+                      "max": 30
+                    },
+                    {
+                      "gauge": "lore",
+                      "max": 40
+                    },
+                    {
+                      "gauge": "notice",
+                      "max": 100,
+                      "warn": 0.4,
+                      "hot": 0.6
+                    }
+                  ]
+                },
+                {
+                  "title": "FLUX",
+                  "size": 6,
+                  "widgets": [
+                    {
+                      "lamps": [
+                        {
+                          "label": "STILL",
+                          "if": "still",
+                          "tone": "good"
+                        },
+                        {
+                          "label": "FLOW",
+                          "if": "flowing",
+                          "tone": "good"
+                        },
+                        {
+                          "label": "HIGH",
+                          "if": "high",
+                          "tone": "warn"
+                        },
+                        {
+                          "label": "STORM",
+                          "if": "storm",
+                          "tone": "hot"
+                        }
+                      ]
+                    },
+                    {
+                      "text": "then"
+                    },
+                    {
+                      "lamps": [
+                        {
+                          "label": "STILL",
+                          "if": "tide_next == 0",
+                          "tone": "good"
+                        },
+                        {
+                          "label": "FLOW",
+                          "if": "tide_next == 1",
+                          "tone": "good"
+                        },
+                        {
+                          "label": "HIGH",
+                          "if": "tide_next == 2",
+                          "tone": "warn"
+                        },
+                        {
+                          "label": "STORM",
+                          "if": "tide_next == 3",
+                          "tone": "hot"
+                        }
+                      ]
+                    },
+                    {
+                      "lamps": [
+                        {
+                          "label": "EMBER",
+                          "if": "ember",
+                          "tone": "warn"
+                        },
+                        {
+                          "label": "DEEP",
+                          "if": "deep",
+                          "tone": "hot"
+                        },
+                        {
+                          "label": "RELICS",
+                          "if": "relics >= 1",
+                          "tone": "good"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "NOTICE AND WATCH",
+                  "widgets": [
+                    {
+                      "plot": [
+                        "notice",
+                        "watch"
+                      ],
+                      "rows": 5
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "stocks": {
+      "lore": {
+        "max": "40 + 20 * polis + 20 * republic"
+      },
+      "cores": {
+        "name": "Cores",
+        "start": 0,
+        "max": 3
+      },
+      "notice": {
+        "rate": "0.15 * people + 0.25 * works + (2 - stillroom) * (lamp + pump) + 2 * storm + diggings - 2.5 - 0.3 * word + 0.5 * (polis + republic) - 0.5 * council - 0.3 * pacts - notice / 12"
+      }
+    },
+    "values": {
+      "era": {
+        "name": "Era",
+        "formula": "1 + polis + republic"
+      },
+      "pacts": {
+        "name": "Pacts",
+        "formula": "pact_rigs + pact_taros"
+      },
+      "watch": {
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + phalanx * post_hands + 5 * arsenal + 3 * pacts"
+      }
+    },
+    "works": {
+      "wall": {
+        "max": 4
+      },
+      "hulks": {
+        "max": 6
+      },
+      "pits": {
+        "max": 3
+      },
+      "polis": {
+        "name": "The Polis",
+        "finding": true,
+        "cost": {
+          "lore": 20
+        },
+        "needs": "tablets",
+        "text": "The second age: a hold that is a city, with a square to argue in and a law cut in stone. Opens the phalanx, the aqueduct, and pacts with other holds."
+      },
+      "phalanx": {
+        "name": "The phalanx",
+        "finding": true,
+        "cost": {
+          "lore": 12
+        },
+        "needs": "polis",
+        "text": "Shields locked, spears level. Each hand at a watch post is worth one more."
+      },
+      "aqueduct": {
+        "name": "Aqueduct",
+        "max": 1,
+        "cost": {
+          "stone": 14
+        },
+        "needs": "polis",
+        "makes": {
+          "food": 3
+        },
+        "text": "Warm water carried on arches from the vents: 3 food a season."
+      },
+      "republic": {
+        "name": "The Republic",
+        "finding": true,
+        "cost": {
+          "lore": 35
+        },
+        "needs": "polis",
+        "text": "The third age: a council, sworn orders, convoys under seal. Opens the arsenal and the council house, and pacts further off."
+      },
+      "arsenal": {
+        "name": "Arsenal",
+        "max": 1,
+        "cost": {
+          "stone": 10,
+          "metal": 12
+        },
+        "needs": "republic",
+        "text": "A yard that arms the whole hold in a night. Watch +5."
+      },
+      "council": {
+        "name": "Council house",
+        "max": 1,
+        "cost": {
+          "stone": 10
+        },
+        "needs": "republic",
+        "makes": {
+          "lore": 1
+        },
+        "text": "Where the hold's quarrels are spoken instead of shouted. A lore a season, and the hold is a little less noticed."
+      }
+    },
+    "sites": {
+      "rigs": {
+        "tasks": {
+          "pact": {
+            "name": "Pact",
+            "text": "Bind {name:rigs} to {name:fer}: convoys on the road, spears at the {name:near}.",
+            "if": "word >= 2 and polis and food >= 12",
+            "if_text": "It wants an envoy (word 2), the Polis, and twelve food for the feast.",
+            "chance": "0.4 + 0.1 * word",
+            "say": "Bread is broken on the {name:rigs} wall. Two holds will stand as one when the sky comes down.",
+            "do": [
+              {
+                "stock": {
+                  "food": -12
+                },
+                "set": "pact_rigs"
+              }
+            ],
+            "fail_say": "{name:rigs} eats the feast and gives no word. Next year, perhaps.",
+            "fail": [
+              {
+                "stock": {
+                  "food": -6
+                }
+              }
+            ]
+          }
+        }
+      },
+      "taros": {
+        "name": "Taros",
+        "kind": "hold of the Fers",
+        "sign": "TAROS",
+        "tone": "cool",
+        "at": [
+          96,
+          40
+        ],
+        "if": "polis",
+        "rumour": true,
+        "rumour_text": "far",
+        "roads": {
+          "rigs": {
+            "seasons": 2,
+            "ground": "scrap"
+          }
+        },
+        "tasks": {
+          "pact": {
+            "name": "Pact",
+            "text": "Bind {name:taros} to {name:fer}. The iron-masters do not bind cheaply.",
+            "if": "word >= 3 and republic and metal >= 10",
+            "if_text": "It wants a proven envoy (word 3), the Republic, and ten metal as surety.",
+            "chance": "0.3 + 0.1 * word",
+            "say": "The masters of {name:taros} set their seal beside {name:fer}'s. Three holds, one wall.",
+            "do": [
+              {
+                "stock": {
+                  "metal": -10
+                },
+                "set": "pact_taros"
+              }
+            ],
+            "fail_say": "The masters of {name:taros} weigh the surety, and send it back."
+          }
+        }
+      },
+      "kalhir": {
+        "name": "Kalhir",
+        "kind": "of the Ancients",
+        "sign": "KALHIR",
+        "tone": "cool",
+        "at": [
+          4,
+          48
+        ],
+        "if": "told_kalhir or republic",
+        "rumour": true,
+        "rumour_text": "a tale",
+        "roads": {
+          "doors": {
+            "seasons": 3,
+            "ground": "scarp"
+          }
+        },
+        "tasks": {
+          "descend": {
+            "name": "Descend",
+            "text": "Go down into {name:kalhir}, where the stone that is not stone goes deep. It opens under a high sky, to one who can ask.",
+            "if": "flux >= 5 and tide >= 2",
+            "if_text": "{Name:kalhir} is shut. It opens under a high sky, and only to a great startalker (flux 5).",
+            "seasons": 2,
+            "chance": "0.3 + 0.05 * flux",
+            "hurt": 3,
+            "deadly": 0.25,
+            "say": "{who} comes up out of {name:kalhir} after two seasons, older by more than that, and tells the council what the moon is, who made it, and what the things that walk it are for.",
+            "do": [
+              {
+                "set": "awake",
+                "stock": {
+                  "lore": 10,
+                  "notice": 10
+                }
+              }
+            ],
+            "fail_say": "The deep parts of {name:kalhir} are not where they were when {who} went in.",
+            "fall_text": "{Name:kalhir} closes. {who} is inside it."
+          }
+        }
+      },
+      "salt": {
+        "tasks": {
+          "clear": {
+            "once": false
+          }
+        }
+      },
+      "wreck": {
+        "tasks": {
+          "restore": {
+            "name": "Restore",
+            "text": "Set three cores in the starsail's dead heart. They are the one thing the sky does not wear.",
+            "if": "cores >= 3 and craft >= 2 and not nest",
+            "if_text": "It wants three cores out of fallen wardens, a smith (craft 2), and the hull clear.",
+            "seasons": 2,
+            "say": "The {name:ship} wakes. Every lamp in it comes on at once, and stays on.",
+            "do": [
+              {
+                "stock": {
+                  "cores": -3,
+                  "notice": 15
+                },
+                "set": "restored"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "events": [
+      {
+        "id": "erebus",
+        "if": "turn >= 2",
+        "chance": 0.6,
+        "role": "story",
+        "text": "A star falls the wrong way: slow, burning, and it does not go out. It comes down beyond the scarp. By morning there are strangers at the gate in cloth no one has seen, eleven of them, and one word painted on what they carry: {name:ship}.",
+        "do": [
+          {
+            "set": "erebus",
+            "stock": {
+              "notice": 6
+            }
+          },
+          {
+            "say": "The starsail itself lies on the flats, two seasons out. Whatever is in it will not be there long."
+          }
+        ],
+        "choices": [
+          {
+            "text": "Open the gate. Take the {name:perds} in, and what they carry.",
+            "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it. One of them, {name:vey}, asks for a spear and a place on the wall.",
+            "do": [
+              {
+                "people": 2,
+                "work": {
+                  "lamp": 1
+                },
+                "stock": {
+                  "lore": 3
+                },
+                "set": "perds"
+              },
+              {
+                "hero": "vey"
+              }
+            ]
+          },
+          {
+            "text": "Feed them, hear them out, and send them along the {name:gird} to {name:rigs}.",
+            "say": "They talk half the night. The singers keep what they can of it.",
+            "do": [
+              {
+                "stock": {
+                  "food": -4,
+                  "lore": 4
+                }
+              }
+            ]
+          },
+          {
+            "text": "Bar the gate. What follows falling stars will follow them.",
+            "say": "They go round by the scarp road. No one in {name:fer} sleeps well.",
+            "do": [
+              {
+                "stock": {
+                  "notice": -4
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "lamp_fails",
+        "once": false,
+        "if": "lamp",
+        "chance": "wear",
+        "role": "warning",
+        "text": "The Lamp over the gate gutters, sings one high note, and is a dead thing of glass.",
+        "do": [
+          {
+            "work": {
+              "lamp": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "pump_fails",
+        "once": false,
+        "if": "pump",
+        "chance": "wear",
+        "role": "warning",
+        "text": "The Pump runs backward for a morning, then seizes for good.",
+        "do": [
+          {
+            "work": {
+              "pump": -1
+            }
+          }
+        ]
+      },
+      {
+        "id": "visitors",
+        "if": "turn >= 7 and notice >= 20",
+        "chance": 0.4,
+        "role": "story",
+        "text": "Three figures in sealed suits walk in off the flats at noon and stop a spear's throw from the gate. One holds up empty hands. They want to stand on the wall for a night and measure the sky.",
+        "choices": [
+          {
+            "text": "Let them up.",
+            "say": "They measure until dawn and say little. One leaves a bar of clean metal on the wall, the way one leaves bread at a shrine.",
+            "do": [
+              {
+                "stock": {
+                  "lore": 5,
+                  "metal": 5,
+                  "notice": 4
+                }
+              },
+              {
+                "rise": "guests"
+              }
+            ]
+          },
+          {
+            "text": "Sell them food and no more.",
+            "if": "food >= 12",
+            "say": "They pay in wire and go back the way they came.",
+            "do": [
+              {
+                "stock": {
+                  "food": -6,
+                  "metal": 7
+                }
+              }
+            ]
+          },
+          {
+            "text": "Spears on the wall. They are not of the {name:whorls}.",
+            "say": "They back away without turning round. Whatever they wanted to learn, they learn it somewhere else.",
+            "do": [
+              {
+                "stock": {
+                  "notice": -2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "singer",
+        "if": "lodge",
+        "chance": 0.35,
+        "role": "story",
+        "text": "A blind singer from {name:taros} asks for a place by the lodge fire. She has the count of the {name:whorls} as it was sung before the last {name:near}. She sings of nine doors in the scarp, and what was put behind them.",
+        "do": [
+          {
+            "stock": {
+              "lore": 4
+            }
+          },
+          {
+            "set": "told"
+          }
+        ]
+      },
+      {
+        "id": "riders",
+        "once": false,
+        "if": "not deep",
+        "chance": 0.2,
+        "text": "Scarab-riders from {name:rigs} unload at the gate.",
+        "choices": [
+          {
+            "text": "Six food for five metal.",
+            "if": "food >= 14",
+            "do": [
+              {
+                "stock": {
+                  "food": -6,
+                  "metal": 5
+                }
+              }
+            ]
+          },
+          {
+            "text": "Five stone for six food.",
+            "if": "stone >= 5",
+            "do": [
+              {
+                "stock": {
+                  "stone": -5,
+                  "food": 6
+                }
+              }
+            ]
+          },
+          {
+            "text": "Nothing today.",
+            "do": []
+          }
+        ]
+      },
+      {
+        "id": "bearing",
+        "once": false,
+        "if": "ember",
+        "chance": 0.25,
+        "role": "success",
+        "text": "The palms bear twice. The children are sick of fruit.",
+        "do": [
+          {
+            "stock": {
+              "food": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "curtains",
+        "once": false,
+        "if": "storm",
+        "chance": 0.6,
+        "role": "warning",
+        "text": "The sky stands in curtains of green fire. Iron sings on its pegs, and every dead device in the scrap wakes for an hour.",
+        "do": [
+          {
+            "if": "ring_hands",
+            "then": [
+              {
+                "say": "The startalkers stand in it till dawn, and learn.",
+                "stock": {
+                  "lore": 2
+                }
+              }
+            ]
+          },
+          {
+            "rise": "storm"
+          }
+        ]
+      },
+      {
+        "id": "omen",
+        "if": "left <= 8",
+        "role": "story",
+        "text": "{name:er_minor} no longer sets. The oldest woman in {name:fer}, who was a child at the last {name:near}, has her bed carried to the wall to watch it come.",
+        "do": [
+          {
+            "stock": {
+              "notice": 6
+            }
+          }
+        ]
+      },
+      {
+        "id": "nearing",
+        "if": "left <= 3",
+        "role": "combat",
+        "text": "The {name:near}. Two suns in one sky and no night at all. Out on the flats, everything that lives or walks is moving the same way: toward the last lit place.",
+        "do": [
+          {
+            "threat": "nearing"
+          }
+        ]
+      },
+      {
+        "id": "kalhir_tale",
+        "if": "turn >= 30",
+        "chance": 0.15,
+        "role": "story",
+        "text": "On a clear Deep night the high stones of {name:kalhir} stand against {name:gord}, far down the scarp, and they are not where the oldest song puts them. The singers argue till dawn about which is wrong, the song or the stones.",
+        "do": [
+          {
+            "set": "told_kalhir"
+          }
+        ]
+      },
+      {
+        "id": "second_age",
+        "if": "polis",
+        "role": "story",
+        "text": "The law is cut in stone in the square of {name:fer}. Children are born who will never know a time when it was not there."
+      },
+      {
+        "id": "third_age",
+        "if": "republic",
+        "role": "story",
+        "text": "The first council of {name:fer} sits. It argues for nine days about the order of speaking, and on the tenth it is a council."
+      },
+      {
+        "id": "stair_again",
+        "once": false,
+        "if": "cleared",
+        "chance": 0.1,
+        "role": "warning",
+        "text": "There is iron dust on the wind off {name:salt} again. What was burned out of it has come back.",
+        "do": [
+          {
+            "clear": "cleared"
+          }
+        ]
+      },
+      {
+        "id": "generation",
+        "once": false,
+        "if": "turn > 0 and turn % 22 == 0",
+        "role": "story",
+        "text": "A generation has gone by. Those who speak for {name:fer} now were children when the last speakers took the wall."
+      }
+    ],
+    "threats": {
+      "shamblers": {
+        "strength": "4 + notice / 6 + tide + 2 * nest + turn / 4"
+      },
+      "scavengers": {
+        "strength": "4 + tide + turn / 8"
+      },
+      "bent": {
+        "strength": "5 + people / 2 + turn / 3"
+      },
+      "nearing": {
+        "strength": "40 + notice / 3"
+      },
+      "warden": {
+        "strength": "10 + notice / 6 + turn / 3",
+        "on_held": [
+          {
+            "stock": {
+              "metal": 6,
+              "lore": 3,
+              "notice": -6
+            }
+          },
+          {
+            "stock": {
+              "cores": 1
+            },
+            "say": "In its chest, still warm, still turning: a core."
+          }
+        ]
+      },
+      "drakes": {
+        "name": "Sail-drakes",
+        "if": "turn >= 30 and notice >= 30",
+        "chance": 0.12,
+        "warn": 2,
+        "strength": "8 + notice / 6 + turn / 3",
+        "text": "Sail-drakes are riding the high wind over the {name:gird}, wide as the square, and they have seen the herds.",
+        "held_text": "The drakes stoop twice at the wall, find it bristling, and slide away down the wind.",
+        "lost_text": "The drakes come down on {name:fer} out of the second sun.",
+        "on_lost": [
+          {
+            "stock": {
+              "food": "-food / 3"
+            },
+            "people": -1
+          }
+        ]
+      }
+    },
+    "endings": [
+      {
+        "id": "departure",
+        "name": "The Departure",
+        "if": "restored",
+        "score": 80,
+        "won_text": "outro_departure",
+        "text": "The {name:near} breaks on the wall, and the wall holds long enough. Behind it the {name:ship} is lit from end to end."
+      },
+      {
+        "id": "awakening",
+        "name": "The Awakening",
+        "if": "awake",
+        "score": 80,
+        "won_text": "outro_awakening",
+        "text": "The {name:near} comes, and {name:fer} knows what it is that comes, and why, and says the word that was left for it to say."
+      },
+      {
+        "id": "league",
+        "name": "The League",
+        "if": "pacts >= 2",
+        "score": 60,
+        "won_text": "outro_league",
+        "text": "The {name:near} breaks on three walls at once, and finds the same spears on each."
+      },
+      {
+        "id": "hold",
+        "name": "The Hold",
+        "won_text": "outro_win",
+        "text": "The eighty-eighth season ends. {Name:fer} has stood from one {name:near} to the next."
+      }
+    ],
+    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 10 * delved + 10 * cleared + 15 * (polis + republic) + 5 * cores + 10 * pacts + 4 * (arsenal + council + aqueduct)"
   }
 }
