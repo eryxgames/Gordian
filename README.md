@@ -17,7 +17,7 @@ You speak for a hold on Gordian Moon. Iron works there; anything cleverer than i
 for long. Set the households to their works, build, learn, read the sky - and watch what the
 hold draws to itself, because the more there is of it, the more notice it gets.
 
-**Status: early (0.7.0).** One hold, Fer of the Fers, in two tellings:
+**Status: early (0.8.0).** One hold, Fer of the Fers, in two tellings:
 
 - **The Last Generation** - twenty-four seasons, the six years before the Nearing. One wall to hold.
 - **The Great Year** - eighty-eight seasons, from one Nearing to the next: three ages of knowing
@@ -56,6 +56,16 @@ python clio.py ../Gordian              # play
 python clio.py ../Gordian --check      # look the game's files over
 python -m engine.realm ../Gordian 12   # a steward plays each telling twelve times: how often Fer stands
 ```
+
+**Two views.** In the **screen** view the map of the march, the stores and the sky stay at the
+top of the window, and the season's news and your orders scroll under them. In the **text** view
+everything is told in words, with no map. `view` goes from one to the other (`view text`, `view
+screen`). The screen wants a terminal about 30 rows by 115 columns to show all of it; in a small
+window, or where the output is not a terminal, the map is written above the words instead.
+
+**Orders.** `orders` (or `o`) opens everything you can do as a menu: end the season, build,
+learn, set hands to the works, send each hero somewhere or have him do a working, look things
+over, change the view, save. Move with the arrow keys and Enter. Everything can be typed as well:
 
 At the prompt: `end` (or `e`) ends the season; `build` and `find` alone list what can be built
 and learned; `put 2 quarry` sets hands to a work; `works`, `sky`, `news`; `save`, `load`,

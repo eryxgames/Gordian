@@ -1,7 +1,7 @@
 {
   "fer": {
     "panels": {
-      "lines": 23,
+      "lines": 21,
       "colour": "amber",
       "border": "heavy",
       "width": 112,
@@ -1621,7 +1621,7 @@
       "start_year": 1
     },
     "panels": {
-      "lines": 24,
+      "lines": 22,
       "colour": "amber",
       "border": "heavy",
       "width": 112,
