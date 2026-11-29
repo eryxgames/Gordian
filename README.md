@@ -17,7 +17,7 @@ You speak for a hold on Gordian Moon. Iron works there; anything cleverer than i
 for long. Set the households to their works, build, learn, read the sky - and watch what the
 hold draws to itself, because the more there is of it, the more notice it gets.
 
-**Status: early (0.8.0).** One hold, Fer of the Fers, in two tellings:
+**Status: early (0.9.0).** One hold, Fer of the Fers, in two tellings:
 
 - **The Last Generation** - twenty-four seasons, the six years before the Nearing. One wall to hold.
 - **The Great Year** - eighty-eight seasons, from one Nearing to the next: three ages of knowing
@@ -25,11 +25,19 @@ hold draws to itself, because the more there is of it, the more notice it gets.
   Hold**), bound to Rigs and Taros (**the League**), down in the ruin of Kalhir (**the
   Awakening**), or away in the starsail made whole (**the Departure**).
 
-Fer has its march - places joined by roads - and heroes to send along them: some are there at the
-start, others step out of the households when something goes well. Fer keeps five at a time; a
-hero can be lost, and then another can come. What comes down the Salt Stair walks the same roads,
-and can be met on them. At home a hero does one working a season: a startalker wards the gate or
-hushes the hold, a smith makes spears and mail for the others to carry. No fights played out yet.
+Fer begins with households and no heroes. Heroes step out of the households when something is
+done well, and what was done says who comes: a wall brings a warden, a first cut a delver, a
+finding a startalker. Fer keeps five at a time; they grow by what they do, and they can be lost.
+
+There is a march to send them into. The Erebus is taken deck by deck - the hold, the crew deck,
+the engine room, the bridge with its voice, the vault under everything. The Nine Doors open one
+at a time, each harder, each with something behind it. Rigs has a ring to ride in and yards full
+of rumour.
+
+And there is what gathers. The lair on the Salt Stair grows every season it is left alone. What
+comes down from it does not only test the wall: it takes the quarry, the diggings, the wreck, and
+stays until it is driven out. Dread rises with it, sign by sign, and at the end of the signs
+something walks out of the west that the songs do have a name for.
 
 ## Play
 
@@ -65,7 +73,11 @@ window, or where the output is not a terminal, the map is written above the word
 
 **Orders.** `orders` (or `o`) opens everything you can do as a menu: end the season, build,
 learn, set hands to the works, send each hero somewhere or have him do a working, look things
-over, change the view, save. Move with the arrow keys and Enter. Everything can be typed as well:
+over, change the view, save. Move with the arrow keys and Enter; the menu lies over the map.
+`hands` is the works as sliders (left and right move a household), with what the season will
+bring as they stand; `hands feed`, `hands guard` and `hands even` set them all. `hero gram` is a
+hero's own page: level, each strength and how near it is to growing, what he has done.
+Everything can be typed as well:
 
 At the prompt: `end` (or `e`) ends the season; `build` and `find` alone list what can be built
 and learned; `put 2 quarry` sets hands to a work; `works`, `sky`, `news`; `save`, `load`,

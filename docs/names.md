@@ -79,26 +79,49 @@ under a high flux - as every device from outside does.
 
 ## Heroes
 
-In the first Gordian a hero could step out of the population after a defence that held. Here each
-hero's `rise` in `realms.json` says what brings him, and each has his strengths from the start
-(they grow by one with each level). Fer keeps five heroes; when one is lost another can come, and
-while the roster is full the same occasions better a household instead (wall-hands,
-count-keepers, a fuller store). Ilka, Sen, Vey, Ka, Hor, Nak, Gram: **set** (the names). Oan,
-Tesh, Bry, Dru: **offered**. Who each is, and every number: in the slice, open to change.
+Fer begins with none. Each hero's `rise` in `realms.json` says what brings him out of the
+households, and while there is no hero at all the first fitting success always does. Each has
+strengths from the start; a strength grows by one with every third use of it (a fight, a delve,
+a trade), and a hero's title changes as his deeds mount. Fer keeps five heroes; when one is lost
+another can come, and while the roster is full the same occasions better a household instead.
+Ilka, Sen, Vey, Ka, Hor, Nak, Gram: **set** (the names). Oan, Tesh, Bry, Dru: **offered**. Who
+each is, the titles, and every number: in the game, open to change.
 
-| Hero | Kind | Strengths | Comes |
+| Hero | Titles | Strengths | Comes |
 | --- | --- | --- | --- |
-| Ilka | Rider | might 3, herd 1; rides a scarab | with the hold from the start |
-| Sen | Startalker | might 1, flux 2, song 1 | with the hold from the start |
-| Vey | Starsailor | might 2, craft 1; rides a tide-strider; carries a sidearm | if the castaways of the starsail are taken in |
-| Gram | Warden | might 4 | when a warden breaks on the wall; or, by chance, after any defence that held (likelier with walls) |
-| Ka | Startalker | flux 3; "the ring-child" until the name is earned | when the startalkers' ring is built; or, by chance, in a flux storm once there is a singers' lodge |
-| Nak | Delver | might 2, flux 1 | by chance: the Nine Doors delved, the diggings dowsed, the stone or metal store full |
-| Hor | Rider | might 3, word 1; rides a scarab | by chance: a trade at Rigs, a threat stopped on the road |
-| Oan | Singer | song 2, flux 1 | by chance, when a finding is learned |
-| Tesh | Envoy | word 2, might 1 | by chance: the visitors let up onto the wall, a trade at Rigs |
-| Bry | Herder | herd 2, might 2; rides a tide-strider | by chance, when the households grow in an Ember |
-| Dru | Smith | craft 2, might 2 | by chance: the forge built, the metal store full |
+| Gram | Warden, Gate-warden, Wall-captain | might 4 | a defence that held; a wall or a watch post built; a warden broken on the wall |
+| Nak | Delver, Deep-delver, Doorbreaker | might 2, flux 1 | the quarry or the diggings built; a store filled; found behind one of the Nine Doors |
+| Bry | Herder, Drover, Beastmaster | herd 2, might 2; a tide-strider | the vent-palms built; the households growing in an Ember |
+| Sen | Startalker, Skyspeaker, Stormcaller | might 1, flux 2, song 1 | a finding learned; a flux storm; the singers' lodge built |
+| Ilka | Rider, Outrider, Road-captain | might 3, herd 1; a scarab | a trade with the Rigs riders; the households growing; hulk-houses built |
+| Vey | Starsailor | might 2, craft 1; a tide-strider, a sidearm | if the castaways of the starsail are taken in |
+| Ka | Startalker, Skyspeaker, Stormcaller | flux 3; "the ring-child" until the name is earned | the startalkers' ring built; a flux storm once there is a lodge |
+| Dru | Smith, Ironwright, Relic-smith | craft 2, might 2 | the forge built; the metal store full |
+| Hor | Rider, Outrider, Road-captain | might 3, word 1; a scarab | beaten in the ring at Rigs; a trade there; a threat stopped on the road |
+| Oan | Singer, Count-keeper, Loremaster | song 2, flux 1 | one of the first findings |
+| Tesh | Envoy, Speaker, Oathbinder | word 2, might 1 | visitors let up onto the wall; a trade at Rigs |
+
+## What there is to do in the march
+
+| Place | A hero can |
+| --- | --- |
+| the Vent-palms | hunt (food); gentle a tide-strider (a herder) |
+| the Quarry | prospect for a seam (room for 20 more stone); patrol the scarp road (less notice, less dread) |
+| the Diggings | dowse (a startalker: metal); dig deep (metal, old writing, sometimes a blade) |
+| Rigs | trade; bargain for a scarab; hear the rumours (the Nine Doors); ride in the ring (Hor) |
+| the Salt Stair | scout it; raid it (the lair is 3 the less); burn it out, once it is raided down to 4 |
+| the Nine Doors | open the next door: nine of them, each harder; rods behind the third, the map of Kalhir and Rihlak behind the sixth, the stair behind the ninth |
+| the Erebus | the cargo hold (might) - the crew deck (word) and the engine room (craft) - the bridge (flux), where the beacon is silenced or left to call - the core vault |
+| any place something holds | stand there, and fight it for the place |
+
+## What gathers
+
+| Name | What | Standing |
+| --- | --- | --- |
+| the lair | the Salt Stair's number: it grows each season, faster in the Deep and under a high flux; everything that comes down from it is as strong as it is | in the game |
+| takers | shamblers that come for the quarry, the diggings or the wreck and stay: the work there brings nothing until they are driven out | in the game |
+| Dread | what gathers whatever Fer does: it rises each season, with notice and with the lair; six signs mark it | in the game |
+| the Tread | what walks out of the west, from the Nine Doors, when the signs have run: older than the wardens, after whoever speaks to the sky. It comes back | in the game (offered: its name and what it is) |
 
 What the strengths do, for heroes at home: **might** and **flux** stand on the wall (flux the more
 the higher the sky's flux) and meet what walks the roads; **song** brings lore; **word** keeps Fer

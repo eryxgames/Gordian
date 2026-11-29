@@ -1,7 +1,7 @@
 {
   "fer": {
     "panels": {
-      "lines": 21,
+      "lines": 22,
       "colour": "amber",
       "border": "heavy",
       "width": 112,
@@ -48,7 +48,7 @@
               "rows": [
                 {
                   "title": "STORES",
-                  "size": 7,
+                  "size": 8,
                   "widgets": [
                     {
                       "gauge": "food",
@@ -56,7 +56,7 @@
                     },
                     {
                       "gauge": "stone",
-                      "max": 40
+                      "max": "stone_room"
                     },
                     {
                       "gauge": "metal",
@@ -70,6 +70,12 @@
                       "gauge": "notice",
                       "max": 100,
                       "warn": 0.4,
+                      "hot": 0.6
+                    },
+                    {
+                      "gauge": "dread",
+                      "max": 100,
+                      "warn": 0.3,
                       "hot": 0.6
                     }
                   ]
@@ -172,7 +178,7 @@
     "intro": [
       "The {name:fers} have kept this break in the scarp of the {name:scarplands} for longer than the songs count. Iron holds here. Anything cleverer than iron does not: the sky sees to that.",
       "Sixty years ago the second sun came near and the sky burned for two years. The old ones call it the {name:near}. It is six years off again.",
-      "You speak for {name:fer}. Set the households to their works, give one order to build and one to learn each season, send its heroes along the roads, and watch what the hold draws to itself: the more there is of {name:fer}, the more notice it gets."
+      "You speak for {name:fer}. Set the households to their works, give one order to build and one to learn each season, and watch what the hold draws to itself. It has no heroes yet: they come out of the households when something is done well, and what was done says who comes."
     ],
     "calendar": {
       "seasons": [
@@ -224,7 +230,7 @@
       "stone": {
         "name": "Stone",
         "start": 6,
-        "max": 40
+        "max": "40 + 20 * seam"
       },
       "metal": {
         "name": "Metal",
@@ -243,6 +249,19 @@
         "max": 100,
         "show_max": false,
         "rate": "0.15 * people + 0.25 * works + (2 - stillroom) * (lamp + pump) + 2 * storm + diggings - 2.5 - 0.3 * word"
+      },
+      "dread": {
+        "name": "Dread",
+        "start": 4,
+        "max": 100,
+        "show_max": false,
+        "rate": "0.5 + 0.5 * deep + notice / 60 + lair_salt / 20"
+      },
+      "opened": {
+        "name": "Doors opened",
+        "start": 0,
+        "max": 9,
+        "show": false
       }
     },
     "values": {
@@ -253,7 +272,8 @@
       },
       "relics": "lamp + pump",
       "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1) * clamp(1 - 0.15 * craft, 0.4, 1) * (0.5 if soothe else 1)",
-      "food_room": "30 + 20 * pits"
+      "food_room": "30 + 20 * pits",
+      "stone_room": "40 + 20 * seam"
     },
     "people": {
       "name": "households",
@@ -503,7 +523,45 @@
           13,
           16
         ],
-        "sign": "VENT-PALMS"
+        "sign": "VENT-PALMS",
+        "work": "palms",
+        "tasks": {
+          "hunt": {
+            "name": "Hunt",
+            "text": "Run down flat-runners where they come to the warm ground.",
+            "once": false,
+            "if": "might >= 2 or herd >= 1",
+            "if_text": "It wants a hunter (might 2) or a herder.",
+            "trains": "herd",
+            "say": "{Who} comes in off the flats with a string of flat-runners.",
+            "do": [
+              {
+                "stock": {
+                  "food": "3 + herd"
+                }
+              }
+            ]
+          },
+          "gentle": {
+            "name": "Gentle a strider",
+            "text": "Wait at the palms for a tide-strider, and be there when it stops being afraid.",
+            "if": "herd >= 2",
+            "if_text": "Only a herder has the patience (herd 2).",
+            "once": false,
+            "seasons": 1,
+            "chance": "0.3 + 0.1 * herd",
+            "trains": "herd",
+            "say": "It lets {who} put a hand on its neck. After that it is {who}'s.",
+            "do": [
+              {
+                "mount": {
+                  "who": "strider"
+                }
+              }
+            ],
+            "fail_say": "The strider watches {who} for a season from just out of reach."
+          }
+        }
       },
       "cut": {
         "name": "the Quarry",
@@ -518,7 +576,44 @@
           50,
           10
         ],
-        "sign": "QUARRY"
+        "sign": "QUARRY",
+        "work": "quarry",
+        "tasks": {
+          "prospect": {
+            "name": "Prospect",
+            "text": "Walk the scarp face for a better seam: room for twenty more stone.",
+            "if": "not seam",
+            "if_text": "The seam is found.",
+            "chance": "0.4 + 0.1 * might + 0.1 * flux",
+            "trains": "might",
+            "say": "{Who} finds where the scarp runs clean: a seam the cutters can follow for years.",
+            "do": [
+              {
+                "set": "seam",
+                "stock": {
+                  "stone": 4
+                }
+              }
+            ],
+            "fail_say": "{Who} comes down off the face with nothing but a sense of where not to cut."
+          },
+          "patrol": {
+            "name": "Patrol",
+            "text": "Ride the scarp road and be seen on it. What watches the hold watches less boldly.",
+            "once": false,
+            "seasons": 1,
+            "trains": "might",
+            "say": "{Who} rides the scarp road end to end. Things that had come close draw off.",
+            "do": [
+              {
+                "stock": {
+                  "notice": -2,
+                  "dread": -1
+                }
+              }
+            ]
+          }
+        }
       },
       "scrap": {
         "name": "the Diggings",
@@ -545,14 +640,62 @@
                   "notice": 1
                 }
               }
-            ]
+            ],
+            "trains": "flux"
+          },
+          "dig": {
+            "name": "Dig deep",
+            "text": "Go under the old hulls, where the diggers will not. There is worked metal down there, and sometimes more.",
+            "if": "might >= 2 and diggings >= 1",
+            "if_text": "It wants a strong arm (might 2), and diggings to go under.",
+            "once": false,
+            "seasons": 1,
+            "hurt": 1,
+            "chance": "0.5 + 0.1 * might",
+            "trains": "might",
+            "say": "{Who} comes up out of the scrap grey to the eyes.",
+            "do": [
+              {
+                "random": [
+                  [
+                    {
+                      "stock": {
+                        "metal": 5
+                      }
+                    }
+                  ],
+                  [
+                    {
+                      "stock": {
+                        "metal": 3,
+                        "lore": 2
+                      },
+                      "say": "And with a plate of writing nobody can read, which the singers take away."
+                    }
+                  ],
+                  [
+                    {
+                      "stock": {
+                        "metal": 2
+                      },
+                      "gear": {
+                        "spear": 1
+                      },
+                      "say": "And with a blade of the old make that only wants a shaft."
+                    }
+                  ]
+                ]
+              }
+            ],
+            "fail_say": "The hull shifts. {Who} is dug out by the others, and carried home."
           }
         },
         "at": [
           56,
           84
         ],
-        "sign": "DIGGINGS"
+        "sign": "DIGGINGS",
+        "work": "diggings"
       },
       "rigs": {
         "name": "Rigs",
@@ -578,7 +721,8 @@
                   "metal": "5 + word"
                 }
               }
-            ]
+            ],
+            "trains": "word"
           },
           "scarab": {
             "name": "Bargain",
@@ -599,6 +743,44 @@
                 }
               }
             ]
+          },
+          "rumours": {
+            "name": "Hear the rumours",
+            "text": "Sit a night in the yards and let the convoy riders talk.",
+            "if": "not told",
+            "if_text": "The yards have told what they know.",
+            "trains": "word",
+            "say": "The riders talk of nine doors in the scarp west of {name:fer}, and of what the {name:fers} put behind them before the last {name:near}.",
+            "do": [
+              {
+                "set": "told",
+                "stock": {
+                  "lore": 2
+                }
+              }
+            ]
+          },
+          "contest": {
+            "name": "Ride in the ring",
+            "text": "The yards hold a ring for riders. Win in it and {name:rigs} remembers the name.",
+            "if": "might >= 3 and not hor",
+            "if_text": "It wants a proven arm (might 3), and a rider of the yards to beat.",
+            "once": false,
+            "hurt": 1,
+            "chance": "clamp((might - 1) / 5, 0.2, 0.85)",
+            "trains": "might",
+            "say": "{Who} puts the yards' best rider in the dust, twice.",
+            "do": [
+              {
+                "stock": {
+                  "notice": 1
+                }
+              },
+              {
+                "rise": "contest"
+              }
+            ],
+            "fail_say": "The yards' best rider puts {who} in the dust, and helps {who} up."
           }
         },
         "at": [
@@ -618,58 +800,163 @@
           }
         },
         "tasks": {
-          "salvage": {
-            "name": "Salvage",
-            "text": "Strip the starsail before something else does.",
-            "if": "not nest",
-            "if_text": "There are lights in the hull that are not fires. It is a lair now.",
-            "chance": "0.45 + 0.1 * might + 0.1 * flux",
+          "hold": {
+            "name": "The cargo hold",
+            "text": "The hold is split open to the flats: plate, wire, crated machines. A strong back does it.",
+            "if": "not held_wreck",
+            "if_text": "Something holds the hull. Drive it out first: send a hero to stand there.",
+            "chance": "0.5 + 0.1 * might",
             "hurt": 2,
-            "say": "Out of {name:wreck}: plate, wire, and a machine that lifts water by itself.",
+            "deadly": 0.1,
+            "trains": "might",
+            "say": "Out of the hold of the {name:ship}: plate, wire, and a machine that lifts water by itself.",
             "do": [
               {
                 "stock": {
                   "metal": 8,
-                  "notice": 4
+                  "notice": 3
                 },
                 "work": {
                   "pump": 1
                 },
-                "set": "stripped"
+                "set": "s_hold"
               }
             ],
-            "fail_say": "Plate and wire come back from {name:wreck}, and a hero on a litter. Something was already there.",
+            "fail_say": "The hold shifts on its keel. {Who} gets out with a cartload and a broken arm.",
             "fail": [
               {
                 "stock": {
-                  "metal": 4,
-                  "notice": 2
+                  "metal": 3
                 }
               }
-            ],
-            "deadly": 0.15,
-            "fall_text": "Plate and wire come back from {name:wreck}. {who} does not. Something was already there."
+            ]
           },
-          "clear": {
-            "name": "Clear",
-            "text": "Burn out what nests in the hull.",
-            "if": "nest",
-            "if_text": "Nothing nests there.",
-            "once": false,
-            "hurt": 2,
-            "chance": "clamp((might + flux * (1 + tide) / 2 - 2) / 4, 0.1, 0.9)",
-            "say": "The hull of {name:wreck} is dark again, and only dark.",
+          "crew": {
+            "name": "The crew deck",
+            "text": "Above the hold, sealed doors and bunks. If anyone else lived, they are there, and afraid.",
+            "if": "s_hold and not held_wreck and (word >= 1 or perds)",
+            "if_text": "Past the hold, with the hull clear - and it wants someone who can talk a frightened stranger out (word 1), or the castaways' trust.",
+            "chance": "0.5 + 0.15 * word + 0.3 * perds",
+            "trains": "word",
+            "say": "Behind the last sealed door: four of the crew, alive on nothing for a season. They come out into the light of {name:gord} and one of them laughs.",
             "do": [
               {
-                "clear": "nest",
+                "people": 1,
                 "stock": {
-                  "metal": 4,
-                  "notice": -4
+                  "lore": 3
+                },
+                "gear": {
+                  "sidearm": 1
+                },
+                "set": "s_crew"
+              }
+            ],
+            "fail_say": "Someone is in there. They will not open to {who}'s voice."
+          },
+          "engine": {
+            "name": "The engine room",
+            "text": "Aft, where it is still warm. A smith could bring something out of it whole.",
+            "if": "s_hold and not held_wreck and craft >= 1",
+            "if_text": "Past the hold, with the hull clear - and it wants the craft to take a machine apart alive (craft 1).",
+            "chance": "0.4 + 0.15 * craft",
+            "hurt": 2,
+            "deadly": 0.1,
+            "trains": "craft",
+            "say": "{Who} brings the engine room's heart out on a litter, still turning, and a crate of cells that hold a charge.",
+            "do": [
+              {
+                "stock": {
+                  "metal": 6,
+                  "notice": 3
+                },
+                "gear": {
+                  "rod": 1
+                },
+                "set": "s_engine"
+              }
+            ],
+            "fail_say": "Something in the engine room lets go. {Who} is carried out."
+          },
+          "bridge": {
+            "name": "The bridge",
+            "text": "Forward, a room of dead glass - and one voice, still speaking to nobody. A startalker could answer it.",
+            "if": "s_crew and not held_wreck and flux >= 2",
+            "if_text": "Past the crew deck, with the hull clear - and it wants a startalker (flux 2).",
+            "chance": "0.5 + 0.1 * flux",
+            "trains": "flux",
+            "say": "The ship's own voice answers {who}. It gives its count: where the {name:ship} was bound, what it carried, and what reached up from the moon and took it out of the sky.",
+            "do": [
+              {
+                "stock": {
+                  "lore": 8,
+                  "dread": 3
+                },
+                "set": "s_bridge"
+              }
+            ],
+            "fail_say": "The voice on the bridge goes on speaking, and does not hear {who}."
+          },
+          "silence": {
+            "name": "Silence the beacon",
+            "text": "The {name:ship} is still calling. Stop it, and the hold is harder to find.",
+            "if": "s_bridge and not beacon and not held_wreck",
+            "if_text": "It is done from the bridge, once the ship has answered - and only one way.",
+            "say": "{Who} tells the {name:ship} it may stop now. The flats are very quiet after.",
+            "do": [
+              {
+                "set": [
+                  "beacon",
+                  "quiet"
+                ],
+                "stock": {
+                  "notice": -8,
+                  "dread": -4
+                }
+              }
+            ]
+          },
+          "call": {
+            "name": "Let the beacon call",
+            "text": "The {name:ship} is still calling. Leave it, and someone may come. Something will hear.",
+            "if": "s_bridge and not beacon and not held_wreck",
+            "if_text": "It is done from the bridge, once the ship has answered - and only one way.",
+            "say": "{Who} tells the {name:ship} to go on calling, and louder.",
+            "do": [
+              {
+                "set": [
+                  "beacon",
+                  "calling"
+                ],
+                "stock": {
+                  "notice": 6
+                }
+              }
+            ]
+          },
+          "vault": {
+            "name": "The core vault",
+            "text": "Under everything, behind a door that was never meant to open from outside.",
+            "if": "s_engine and s_bridge and not held_wreck and might + craft + flux >= 7",
+            "if_text": "It wants the engine room and the bridge first, the hull clear, and one who is strong, skilled and sky-wise at once (might, craft and flux 7 together).",
+            "seasons": 1,
+            "chance": 0.7,
+            "hurt": 2,
+            "deadly": 0.15,
+            "trains": [
+              "craft",
+              "flux"
+            ],
+            "say": "The vault opens for {who}. In it, in a cradle, the thing the {name:ship} flew by: dark now, and waiting for something to turn in it.",
+            "do": [
+              {
+                "set": "vault",
+                "stock": {
+                  "lore": 6,
+                  "metal": 6
                 }
               }
             ],
-            "fail_say": "What nests in {name:wreck} is not moved.",
-            "deadly": 0.15
+            "fail_say": "The vault door takes {who}'s measure and stays shut."
           }
         },
         "at": [
@@ -693,24 +980,75 @@
           }
         },
         "tasks": {
-          "clear": {
-            "name": "Clear",
-            "text": "Go up {name:salt} and burn the shamblers out.",
+          "scout": {
+            "name": "Scout",
+            "text": "Count them from the ridge, and come away unseen.",
+            "once": false,
+            "trains": "might",
+            "say": "{Who} lies a night on the ridge over {name:salt} and counts. The hold sleeps a little better for knowing.",
+            "do": [
+              {
+                "stock": {
+                  "lore": 1,
+                  "dread": -2
+                }
+              }
+            ]
+          },
+          "raid": {
+            "name": "Raid",
+            "text": "Go up among them at the turn of the season and burn what can be burned. They are fewer after.",
+            "if": "lair_salt >= 1",
+            "if_text": "There is nothing there to raid.",
+            "once": false,
             "hurt": 2,
-            "chance": "clamp((might + flux * (1 + tide) / 2 - 3) / 4, 0.05, 0.9)",
+            "deadly": 0.12,
+            "chance": "clamp((might + flux * (1 + tide) / 2 + 2 - lair_salt / 2) / 5, 0.1, 0.9)",
+            "trains": "might",
+            "say": "{Who} comes down {name:salt} at dawn with fire behind. There are fewer of them now.",
+            "do": [
+              {
+                "lair": {
+                  "salt": -3
+                }
+              },
+              {
+                "stock": {
+                  "metal": 2,
+                  "dread": -3
+                }
+              }
+            ],
+            "fail_say": "{name:salt} was awake. {Who} is carried home.",
+            "fall_text": "{Name:salt} keeps {who}."
+          },
+          "clear": {
+            "name": "Burn it out",
+            "text": "Go up {name:salt} to the top and leave nothing. It will be seasons before they come back.",
+            "if": "lair_salt >= 1 and lair_salt <= 4",
+            "if_text": "There are too many: raid them down first (to 4 or fewer).",
+            "once": false,
+            "hurt": 2,
+            "deadly": 0.2,
+            "chance": "clamp((might + flux * (1 + tide) / 2 - 1) / 5, 0.05, 0.9)",
+            "trains": "might",
             "say": "{Name:salt} is quiet. The nests burn for three nights, and the iron in them sings.",
             "do": [
               {
-                "set": "cleared",
+                "lair": {
+                  "salt": -99
+                }
+              },
+              {
                 "stock": {
                   "notice": -6,
-                  "metal": 3
+                  "metal": 3,
+                  "dread": -8
                 }
               }
             ],
             "fail_say": "The Stair is theirs yet. It was not a place to stand and fight.",
-            "deadly": 0.2,
-            "fall_text": "{name:salt} keeps {who}."
+            "fall_text": "{Name:salt} keeps {who}."
           }
         },
         "at": [
@@ -718,7 +1056,14 @@
           4
         ],
         "tone": "hot",
-        "sign": "SALT STAIR"
+        "sign": "SALT STAIR",
+        "lair": {
+          "start": 2,
+          "grows": "0.3 + 0.3 * deep + 0.1 * tide",
+          "max": 14,
+          "grow_text": "There are more of them on {name:salt} than there were. At night the iron in the hold leans that way.",
+          "every": 3
+        }
       },
       "doors": {
         "name": "the Nine Doors",
@@ -732,23 +1077,31 @@
         },
         "tasks": {
           "delve": {
-            "name": "Delve",
-            "text": "Go down between the Doors with a startalker's sense for what is buried.",
-            "if": "flux >= 1",
-            "if_text": "Only a startalker finds the way between the Doors.",
+            "name": "Open the next door",
+            "text": "Nine doors, one behind another. Each is harder than the last, and each has something behind it.",
+            "if": "opened < 9",
+            "if_text": "All nine stand open.",
+            "once": false,
             "seasons": 1,
-            "chance": "0.5 + 0.1 * flux + 0.1 * tide",
-            "say": "Behind the fourth door: tablets of a stone that is not stone, warm to the hand. The singers will be years at them.",
+            "hurt": 2,
+            "chance": "clamp(0.6 + 0.08 * flux + 0.05 * might + 0.05 * tide - 0.07 * opened, 0.1, 0.95)",
+            "deadly": "0.03 * opened",
+            "trains": "flux",
+            "say": "{Who} opens another of the Nine Doors.",
             "do": [
               {
                 "stock": {
-                  "lore": 8,
-                  "notice": 2
-                },
-                "set": "delved"
+                  "opened": 1,
+                  "lore": "2 + opened / 2",
+                  "notice": 1
+                }
+              },
+              {
+                "rise": "door"
               }
             ],
-            "fail_say": "The Doors have moved since the songs were made. Nothing is brought back but the count of them."
+            "fail_say": "The door does not open, and what is in front of it has moved since the songs were made. {Who} is carried home.",
+            "fall_text": "A door of the nine closes. {Who} is on the far side of it."
           }
         },
         "at": [
@@ -776,24 +1129,6 @@
       }
     },
     "heroes": {
-      "ilka": {
-        "name": "Ilka",
-        "title": "Rider",
-        "start": true,
-        "might": 3,
-        "mount": "scarab",
-        "text": "Rides the scarp roads for {name:fer} and knows every break in them.",
-        "herd": 1
-      },
-      "sen": {
-        "name": "Sen",
-        "title": "Startalker",
-        "start": true,
-        "might": 1,
-        "flux": 2,
-        "text": "Leans on the sky: finds what is buried, turns what comes. Stronger the higher the flux.",
-        "song": 1
-      },
       "vey": {
         "name": "Vey",
         "title": "Starsailor",
@@ -829,7 +1164,7 @@
           },
           {
             "on": "held",
-            "chance": "0.2 + 0.1 * wall",
+            "chance": "1 if heroes == 0 else 0.2 + 0.1 * wall",
             "say": "When the wall is counted in the morning, one of the households has not left it: {name:gram}. Nobody tells {name:gram} to.",
             "else_say": "When the wall is counted in the morning, one household has not left it. They are wall-hands now.",
             "else": [
@@ -844,6 +1179,168 @@
                 ]
               }
             ]
+          },
+          {
+            "on": "built",
+            "of": [
+              "wall",
+              "post"
+            ],
+            "chance": "1 if heroes == 0 else 0.1",
+            "say": "The one who set the last plate stays up on it with a spear: {name:gram}. {Name:fer} has a warden."
+          }
+        ],
+        "titles": [
+          "Warden",
+          "Gate-warden",
+          "Wall-captain"
+        ]
+      },
+      "nak": {
+        "name": "Nak",
+        "title": "Delver",
+        "might": 2,
+        "flux": 1,
+        "text": "Asks what lies under things, and goes to see.",
+        "rise": [
+          {
+            "on": "door",
+            "chance": 0.35,
+            "say": "And behind the door someone, alive, who answers to {name:nak}."
+          },
+          {
+            "on": "built",
+            "of": [
+              "diggings",
+              "quarry"
+            ],
+            "chance": "1 if heroes == 0 else 0.15",
+            "say": "The first cut is {name:nak}'s, who asks what lies under it, and goes on asking. {Name:fer} has a delver."
+          },
+          {
+            "on": "task",
+            "of": "dowse",
+            "chance": 0.2,
+            "say": "One of the diggers follows the startalker's hands all day, and by dusk is finding wire alone: {name:nak}."
+          },
+          {
+            "on": "full",
+            "of": [
+              "stone",
+              "metal"
+            ],
+            "chance": "1 if heroes == 0 else 0.15",
+            "say": "The stores are full, and the one who filled them asks what lies under the scarp. {Name:nak} is a delver from that day.",
+            "else_say": "The stores are full, and the diggers have time to cut the scarp deeper.",
+            "else": [
+              {
+                "stock": {
+                  "stone": 4
+                }
+              }
+            ]
+          }
+        ],
+        "titles": [
+          "Delver",
+          "Deep-delver",
+          "Doorbreaker"
+        ]
+      },
+      "bry": {
+        "name": "Bry",
+        "title": "Herder",
+        "herd": 2,
+        "might": 2,
+        "mount": "strider",
+        "text": "Gentles what the flats send. Food comes of having a herder at home.",
+        "rise": [
+          {
+            "on": "built",
+            "of": "palms",
+            "chance": "1 if heroes == 0 else 0.2",
+            "say": "Something comes to the new palms at dusk to drink, and {name:bry} is sitting there when it does. {Name:fer} has a herder."
+          },
+          {
+            "on": "grown",
+            "if": "ember",
+            "chance": 0.4,
+            "say": "With the new roof comes a tide-strider nobody caught: it followed {name:bry} in off the flats.",
+            "else_say": "With the new roof come two fat flat-runners somebody gentled. The pots are full.",
+            "else": [
+              {
+                "stock": {
+                  "food": 4
+                }
+              }
+            ]
+          }
+        ],
+        "titles": [
+          "Herder",
+          "Drover",
+          "Beastmaster"
+        ]
+      },
+      "sen": {
+        "name": "Sen",
+        "title": "Startalker",
+        "might": 1,
+        "flux": 2,
+        "text": "Leans on the sky: finds what is buried, turns what comes. Stronger the higher the flux.",
+        "song": 1,
+        "titles": [
+          "Startalker",
+          "Skyspeaker",
+          "Stormcaller"
+        ],
+        "rise": [
+          {
+            "on": "found",
+            "chance": "1 if heroes == 0 else 0.1",
+            "say": "The finding has a voice in it that one of the households hears and the rest do not: {name:sen}. {Name:fer} has a startalker."
+          },
+          {
+            "on": "storm",
+            "chance": "1 if heroes == 0 else 0.2",
+            "say": "In the storm {name:sen} stands out in it bare-headed, listening, and comes in knowing what the sky will do next."
+          },
+          {
+            "on": "built",
+            "of": "lodge",
+            "chance": "1 if heroes == 0 else 0.05",
+            "say": "At the lodge's first fire one of the singers stops singing and starts answering: {name:sen}."
+          }
+        ]
+      },
+      "ilka": {
+        "name": "Ilka",
+        "title": "Rider",
+        "might": 3,
+        "mount": "scarab",
+        "text": "Rides the scarp roads for {name:fer} and knows every break in them.",
+        "herd": 1,
+        "titles": [
+          "Rider",
+          "Outrider",
+          "Road-captain"
+        ],
+        "rise": [
+          {
+            "on": "trade",
+            "chance": "1 if heroes == 0 else 0.2",
+            "say": "One of {name:fer}'s own rides back with the {name:rigs} scarabs to see the road, and comes home knowing it: {name:ilka}."
+          },
+          {
+            "on": "grown",
+            "chance": "1 if heroes == 0 else 0.1",
+            "say": "The new household's eldest has ridden since she could sit: {name:ilka}. {Name:fer} has a rider."
+          },
+          {
+            "on": "built",
+            "of": "hulks",
+            "chance": "1 if heroes == 0 else 0.05",
+            "say": "Under the new hull plate somebody stables a scarab. It is {name:ilka}'s, and so, from now, are the roads."
           }
         ]
       },
@@ -875,44 +1372,37 @@
             "chance": 0.3,
             "say": "In the storm a child nobody claims stands in the gate, speaking to the iron. The singers keep her: the ring-child."
           }
+        ],
+        "titles": [
+          "Startalker",
+          "Skyspeaker",
+          "Stormcaller"
         ]
       },
-      "nak": {
-        "name": "Nak",
-        "title": "Delver",
+      "dru": {
+        "name": "Dru",
+        "title": "Smith",
+        "craft": 2,
         "might": 2,
-        "flux": 1,
-        "text": "Asks what lies under things, and goes to see.",
+        "text": "Makes iron do what it is told, and old devices last. A smith at home is worth a watch on the wall.",
         "rise": [
           {
-            "on": "task",
-            "of": "delve",
-            "chance": 0.5,
-            "say": "And behind the fifth door someone, alive, who answers to {name:nak}."
-          },
-          {
-            "on": "task",
-            "of": "dowse",
-            "chance": 0.2,
-            "say": "One of the diggers follows the startalker's hands all day, and by dusk is finding wire alone: {name:nak}."
+            "on": "built",
+            "of": "forge",
+            "chance": 0.6,
+            "say": "The first bloom out of the forge is {name:dru}'s, and so is the second."
           },
           {
             "on": "full",
-            "of": [
-              "stone",
-              "metal"
-            ],
-            "chance": 0.15,
-            "say": "The stores are full, and the one who filled them asks what lies under the scarp. {Name:nak} is a delver from that day.",
-            "else_say": "The stores are full, and the diggers have time to cut the scarp deeper.",
-            "else": [
-              {
-                "stock": {
-                  "stone": 4
-                }
-              }
-            ]
+            "of": "metal",
+            "chance": 0.2,
+            "say": "With metal to spare, {name:dru} starts making things nobody asked for, and they work."
           }
+        ],
+        "titles": [
+          "Smith",
+          "Ironwright",
+          "Relic-smith"
         ]
       },
       "hor": {
@@ -922,6 +1412,10 @@
         "mount": "scarab",
         "text": "Rode convoy for the {name:rigs} yards until the yards stopped paying.",
         "rise": [
+          {
+            "on": "contest",
+            "say": "{name:hor} is beaten at the {name:rigs} ring, laughs, and asks who {name:fer}'s riders ride for."
+          },
           {
             "on": "task",
             "of": "trade",
@@ -942,7 +1436,12 @@
             "say": "Word of the stand on the road gets round. A rider from {name:rigs} turns up at the gate asking who leads: {name:hor}."
           }
         ],
-        "word": 1
+        "word": 1,
+        "titles": [
+          "Rider",
+          "Outrider",
+          "Road-captain"
+        ]
       },
       "oan": {
         "name": "Oan",
@@ -968,8 +1467,13 @@
                 ]
               }
             ],
-            "if": "tablets + canals + mycel + ironwork + skyreading + startalk + stillroom <= 2"
+            "if": "tablets + canals + mycel + ironwork + skyreading + startalk + stillroom <= 2 and heroes >= 1"
           }
+        ],
+        "titles": [
+          "Singer",
+          "Count-keeper",
+          "Loremaster"
         ]
       },
       "tesh": {
@@ -990,51 +1494,11 @@
             "chance": 0.15,
             "say": "Somebody in the yards drove the bargain the hero could not: {name:tesh}, of {name:fer}, as it turns out."
           }
-        ]
-      },
-      "bry": {
-        "name": "Bry",
-        "title": "Herder",
-        "herd": 2,
-        "might": 2,
-        "mount": "strider",
-        "text": "Gentles what the flats send. Food comes of having a herder at home.",
-        "rise": [
-          {
-            "on": "grown",
-            "if": "ember",
-            "chance": 0.4,
-            "say": "With the new roof comes a tide-strider nobody caught: it followed {name:bry} in off the flats.",
-            "else_say": "With the new roof come two fat flat-runners somebody gentled. The pots are full.",
-            "else": [
-              {
-                "stock": {
-                  "food": 4
-                }
-              }
-            ]
-          }
-        ]
-      },
-      "dru": {
-        "name": "Dru",
-        "title": "Smith",
-        "craft": 2,
-        "might": 2,
-        "text": "Makes iron do what it is told, and old devices last. A smith at home is worth a watch on the wall.",
-        "rise": [
-          {
-            "on": "built",
-            "of": "forge",
-            "chance": 0.6,
-            "say": "The first bloom out of the forge is {name:dru}'s, and so is the second."
-          },
-          {
-            "on": "full",
-            "of": "metal",
-            "chance": 0.2,
-            "say": "With metal to spare, {name:dru} starts making things nobody asked for, and they work."
-          }
+        ],
+        "titles": [
+          "Envoy",
+          "Speaker",
+          "Oathbinder"
         ]
       }
     },
@@ -1047,14 +1511,15 @@
         "if_text": "It wants a surer voice: flux 2.",
         "lasts": 1,
         "text": "The iron of the gate is asked to hold. Watch +2 this season, more the higher the flux. It is noticed.",
-        "say": "{who} speaks to the gate, and the gate listens until the season turns.",
+        "say": "{Who} speaks to the gate, and the gate listens until the season turns.",
         "do": [
           {
             "stock": {
               "notice": 1
             }
           }
-        ]
+        ],
+        "trains": "flux"
       },
       "hush": {
         "name": "Hush the hold",
@@ -1063,7 +1528,7 @@
         "if": "flux >= 2",
         "if_text": "It wants a surer voice: flux 2.",
         "text": "The hold's own hum is laid under the sky's. Notice falls, more the higher the flux. It holds two seasons and cannot be said again till then.",
-        "say": "{who} walks the wall saying one low thing over and over. From the flats, {name:fer} is a little harder to find.",
+        "say": "{Who} walks the wall saying one low thing over and over. From the flats, {name:fer} is a little harder to find.",
         "lasts": 2,
         "do": [
           {
@@ -1071,7 +1536,8 @@
               "notice": "-(1 + tide)"
             }
           }
-        ]
+        ],
+        "trains": "flux"
       },
       "soothe": {
         "name": "Soothe the relics",
@@ -1081,7 +1547,8 @@
         "if_text": "It wants a startalker, and a relic to sit with.",
         "lasts": 2,
         "text": "A night beside the old devices, talking the sky off them. They wear half as fast for two seasons.",
-        "say": "{who} sits the night with the old devices. In the morning they run sweeter."
+        "say": "{Who} sits the night with the old devices. In the morning they run sweeter.",
+        "trains": "flux"
       },
       "wake": {
         "name": "Wake the Lamp",
@@ -1094,7 +1561,7 @@
         },
         "chance": "0.4 + 0.1 * tide",
         "text": "A dead relic is told what it was. It may remember. Likelier the higher the flux.",
-        "say": "{who} holds the dead glass and tells it what it was. It remembers.",
+        "say": "{Who} holds the dead glass and tells it what it was. It remembers.",
         "do": [
           {
             "work": {
@@ -1105,7 +1572,8 @@
             }
           }
         ],
-        "fail_say": "{who} holds the dead glass a long time. It stays glass."
+        "fail_say": "{Who} holds the dead glass a long time. It stays glass.",
+        "trains": "flux"
       },
       "curtain": {
         "name": "Call the curtain down",
@@ -1116,7 +1584,7 @@
         "tires": 2,
         "deed": true,
         "text": "The sky's fire is called to ground on what walks toward {name:fer}. All of it is the weaker; all the moon sees it done.",
-        "say": "{who} stands on the wall and says the long word. The curtain comes down on the flats like a hand.",
+        "say": "{Who} stands on the wall and says the long word. The curtain comes down on the flats like a hand.",
         "do": [
           {
             "weaken": "flux + 2 * tide"
@@ -1126,7 +1594,8 @@
               "notice": 8
             }
           }
-        ]
+        ],
+        "trains": "flux"
       },
       "spearhead": {
         "name": "Make a spear",
@@ -1138,14 +1607,15 @@
           "metal": 3
         },
         "text": "A bloom-iron spear: might +1 for whoever carries it.",
-        "say": "{who} draws a spearhead out of bloom iron.",
+        "say": "{Who} draws a spearhead out of bloom iron.",
         "do": [
           {
             "gear": {
               "spear": 1
             }
           }
-        ]
+        ],
+        "trains": "craft"
       },
       "ringmail": {
         "name": "Make ring-mail",
@@ -1157,14 +1627,15 @@
           "metal": 5
         },
         "text": "A coat of rings: might +2 for whoever carries it.",
-        "say": "{who} closes the last ring of a coat that took the season.",
+        "say": "{Who} closes the last ring of a coat that took the season.",
         "do": [
           {
             "gear": {
               "mail": 1
             }
           }
-        ]
+        ],
+        "trains": "craft"
       },
       "talkrod": {
         "name": "Make a talking-rod",
@@ -1177,14 +1648,15 @@
           "lore": 3
         },
         "text": "Scrap wire wound the way the startalkers say: flux +1 for whoever carries it.",
-        "say": "{who} winds the wire the way the startalkers say, and it hums when the sky does.",
+        "say": "{Who} winds the wire the way the startalkers say, and it hums when the sky does.",
         "do": [
           {
             "gear": {
               "rod": 1
             }
           }
-        ]
+        ],
+        "trains": "craft"
       }
     },
     "gear": {
@@ -1208,7 +1680,7 @@
         "might": 2,
         "wear": "0.07 + 0.04 * tide",
         "text": "A starsailor's weapon. Might +2 while it lasts, and it will not last.",
-        "break_text": "{who}'s sidearm gives one dry click and is a weight of metal. The sky does not let such things last."
+        "break_text": "{Who}'s sidearm gives one dry click and is a weight of metal. The sky does not let such things last."
       }
     },
     "events": [
@@ -1386,6 +1858,9 @@
                   "food": -6,
                   "metal": 5
                 }
+              },
+              {
+                "rise": "trade"
               }
             ]
           },
@@ -1398,6 +1873,9 @@
                   "stone": -5,
                   "food": 6
                 }
+              },
+              {
+                "rise": "trade"
               }
             ]
           },
@@ -1443,6 +1921,11 @@
           },
           {
             "rise": "storm"
+          },
+          {
+            "stock": {
+              "dread": 1
+            }
           }
         ]
       },
@@ -1469,21 +1952,159 @@
             "threat": "nearing"
           }
         ]
+      },
+      {
+        "id": "doors_3",
+        "if": "opened >= 3",
+        "role": "story",
+        "text": "Behind the third door: a room of rods in racks, wound wire, cold. One still hums when the sky does.",
+        "do": [
+          {
+            "gear": {
+              "rod": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "doors_6",
+        "if": "opened >= 6",
+        "role": "story",
+        "text": "Behind the sixth door the walls are a map of the moon in bands, pole to pole, and two marks on opposite sides of it that the singers have only one pair of names for: {name:kalhir_word} and {name:rihlak_word}.",
+        "do": [
+          {
+            "stock": {
+              "lore": 6
+            },
+            "set": "told_kalhir"
+          }
+        ]
+      },
+      {
+        "id": "doors_9",
+        "if": "opened >= 9",
+        "role": "story",
+        "text": "Behind the ninth door there is no room. There is a stair, going down, of a stone that is not stone, warm to the hand. The {name:fers} did not put this here. They built nine doors in front of it.",
+        "do": [
+          {
+            "stock": {
+              "lore": 10,
+              "dread": 6
+            },
+            "set": "delved"
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "if": "calling and turn >= 6",
+        "chance": 0.25,
+        "role": "story",
+        "text": "Something answers the {name:ship}. A light crosses the sky against the turn of it, slows over the flats, and sets down a day's ride out: small, sealed, and not a wreck.",
+        "choices": [
+          {
+            "text": "Ride out to them with bread.",
+            "say": "They take the crew of the {name:ship} who wish to go, and leave what a hold can use: clean metal, and a way of reading the sky.",
+            "do": [
+              {
+                "stock": {
+                  "metal": 10,
+                  "lore": 8,
+                  "notice": 6
+                }
+              },
+              {
+                "rise": "guests"
+              }
+            ]
+          },
+          {
+            "text": "Watch from the wall.",
+            "say": "They wait three days, take up the beacon's count from the air, and go.",
+            "do": [
+              {
+                "stock": {
+                  "notice": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dread_1",
+        "if": "dread >= 12",
+        "role": "warning",
+        "text": "The flat-runners have gone from the warm ground. Nobody saw them go."
+      },
+      {
+        "id": "dread_2",
+        "if": "dread >= 22",
+        "role": "warning",
+        "text": "Every nail in {name:fer} points the same way this morning. By noon they have turned back. The children make a game of it; the old ones do not."
+      },
+      {
+        "id": "dread_3",
+        "if": "dread >= 32",
+        "role": "warning",
+        "text": "There is a tread on the scarp at night: slow, even, never nearer and never further. The watch has stopped calling it out.",
+        "do": [
+          {
+            "threat": "tread"
+          }
+        ]
+      },
+      {
+        "id": "dread_4",
+        "if": "dread >= 45",
+        "role": "warning",
+        "text": "The dead devices in the scrap wake together at midnight, speak one word in a voice like a dropped plate, and are dead again. The singers have the word. They will not sing it."
+      },
+      {
+        "id": "dread_5",
+        "if": "dread >= 60",
+        "role": "warning",
+        "text": "From the wall the flats are moving. Not toward {name:fer}: around it, slowly, the way water goes round a stone before it covers it."
+      },
+      {
+        "id": "dread_6",
+        "if": "dread >= 80",
+        "role": "combat",
+        "text": "Nothing has come to the wall for a season. Everything that could is out there, in sight, standing still, waiting for the sky."
+      },
+      {
+        "id": "tread_again",
+        "once": false,
+        "if": "dread >= 45 and turn % 5 == 0",
+        "chance": 0.5,
+        "role": "warning",
+        "text": "The tread is on the scarp again.",
+        "do": [
+          {
+            "threat": "tread"
+          }
+        ]
       }
     ],
     "threats": {
       "shamblers": {
         "name": "Mag-shamblers",
-        "if": "notice >= 8 and (deep or tide >= 2) and not cleared",
-        "chance": "0.2 + notice / 200",
-        "strength": "4 + notice / 6 + tide + 2 * nest",
+        "if": "lair_salt >= 2 and (deep or tide >= 2 or dread >= 30)",
+        "chance": "0.12 + lair_salt / 25 + dread / 300",
+        "strength": "2 + lair_salt + tide + dread / 15",
         "text": "Shamblers have come down {name:salt}: slow, wide, crusted in iron filings. They are making for {name:fer}'s stores.",
         "held_text": "The shamblers lean on the wall for a night, find it stands, and drift off north.",
         "lost_text": "The shamblers come through the fence as if it were reeds.",
         "on_held": [
           {
             "stock": {
-              "notice": -3
+              "notice": -3,
+              "dread": -2
+            }
+          },
+          {
+            "lair": {
+              "salt": -1
             }
           }
         ],
@@ -1509,30 +2130,124 @@
         "on_met": [
           {
             "stock": {
-              "notice": -2
+              "notice": -2,
+              "dread": -2
+            }
+          },
+          {
+            "lair": {
+              "salt": -1
             }
           }
         ],
         "deadly": 0.15,
-        "fall_text": "When the shamblers have passed, {who} is not on the road."
+        "fall_text": "When the shamblers have passed, {who} is not on the road.",
+        "wants": "after the stores",
+        "trains": "might"
       },
       "scavengers": {
         "name": "Mag-shamblers",
-        "if": "erebus and not stripped and not nest and not cleared",
-        "chance": 0.3,
+        "if": "erebus and not vault and not held_wreck and lair_salt >= 1",
+        "chance": "0.15 + lair_salt / 30",
         "from": "salt",
         "to": "wreck",
-        "strength": "4 + tide",
+        "strength": "2 + lair_salt / 2 + tide",
         "field": "might + flux * (1 + tide) / 2",
         "text": "Mag-shamblers leave {name:salt} for the wreck of {name:wreck}.",
-        "met_text": "The shamblers find {name:wreck} kept, and go back up the Stair.",
-        "reached_text": "There are lights in the hull of {name:wreck} that are not fires.",
+        "met_text": "The shamblers find the {name:ship} kept, and go back up the Stair.",
+        "reached_text": "There are lights in the hull of the {name:ship} that are not fires. Nothing more comes out of it until they are driven off.",
         "on_reached": [
           {
-            "set": "nest"
+            "stock": {
+              "dread": 2
+            }
           }
         ],
-        "deadly": 0.1
+        "deadly": 0.1,
+        "holds": true,
+        "wants": "after the wreck",
+        "trains": "might",
+        "on_retaken": [
+          {
+            "stock": {
+              "dread": -2
+            }
+          }
+        ]
+      },
+      "takers_cut": {
+        "name": "Mag-shamblers",
+        "if": "lair_salt >= 4 and quarry >= 1 and not held_cut",
+        "chance": "0.04 + lair_salt / 60 + dread / 400",
+        "from": "salt",
+        "to": "cut",
+        "holds": true,
+        "strength": "1 + lair_salt / 2 + tide",
+        "field": "might + flux * (1 + tide) / 2",
+        "deadly": 0.1,
+        "trains": "might",
+        "wants": "after the quarry",
+        "text": "Mag-shamblers are coming down {name:salt} toward the quarry. They mean to stay.",
+        "met_text": "The shamblers are turned at the quarry, and go back up the Stair.",
+        "reached_text": "The shamblers have the quarry. The households who worked it are back inside the wall, with nothing to do.",
+        "on_reached": [
+          {
+            "stock": {
+              "dread": 3
+            }
+          }
+        ],
+        "on_retaken": [
+          {
+            "stock": {
+              "dread": -3
+            }
+          }
+        ],
+        "on_met": [
+          {
+            "lair": {
+              "salt": -1
+            }
+          }
+        ]
+      },
+      "takers_scrap": {
+        "name": "Mag-shamblers",
+        "if": "lair_salt >= 4 and diggings >= 1 and not held_scrap",
+        "chance": "0.04 + lair_salt / 60 + dread / 400",
+        "from": "salt",
+        "to": "scrap",
+        "holds": true,
+        "strength": "1 + lair_salt / 2 + tide",
+        "field": "might + flux * (1 + tide) / 2",
+        "deadly": 0.1,
+        "trains": "might",
+        "wants": "after the diggings",
+        "text": "Mag-shamblers are coming down {name:salt} toward the diggings. They mean to stay.",
+        "met_text": "The shamblers are turned at the diggings, and go back up the Stair.",
+        "reached_text": "The shamblers have the diggings. The households who worked it are back inside the wall, with nothing to do.",
+        "on_reached": [
+          {
+            "stock": {
+              "dread": 3
+            }
+          }
+        ],
+        "on_retaken": [
+          {
+            "stock": {
+              "dread": -3
+            }
+          }
+        ],
+        "on_met": [
+          {
+            "lair": {
+              "salt": -1
+            }
+          }
+        ]
       },
       "bent": {
         "name": "The Bent",
@@ -1550,7 +2265,8 @@
               "metal": "-metal / 3"
             }
           }
-        ]
+        ],
+        "wants": "after the store-pits"
       },
       "warden": {
         "name": "A warden",
@@ -1568,6 +2284,11 @@
               "lore": 3,
               "notice": -6
             }
+          },
+          {
+            "stock": {
+              "dread": -4
+            }
           }
         ],
         "on_lost": [
@@ -1578,13 +2299,14 @@
             },
             "people": -1
           }
-        ]
+        ],
+        "wants": "after the machines"
       },
       "nearing": {
         "name": "The Nearing",
         "called": true,
         "warn": 2,
-        "strength": "13 + notice / 4",
+        "strength": "9 + notice / 6 + dread / 3",
         "text": "They will reach the wall as the {name:near} peaks.",
         "held_text": "They break on {name:fer} like weather. For two nights the wall is a shore. Then the sky begins, very slowly, to let go.",
         "lost_text": "The wall goes in three places at once.",
@@ -1599,14 +2321,58 @@
             "lose": "The wall goes, and the hold with it. What is left of the Fers takes the Gird road east, under two suns."
           }
         ]
+      },
+      "tread": {
+        "name": "The Tread",
+        "called": true,
+        "from": "doors",
+        "strength": "7 + dread / 5 + opened / 2",
+        "field": "might + flux * (1 + tide) / 2",
+        "deadly": 0.25,
+        "hurt": 3,
+        "wants": "after whoever speaks to the sky",
+        "trains": "might",
+        "text": "The tread on the scarp has stopped circling. It is coming along the road from {name:doors}, at a walk, and it is not a warden: it is older, and it has a shape the songs do have a name for.",
+        "held_text": "The Tread stands before the gate one whole night, as if reading it. At dawn it turns and goes back west along the road, at the same walk.",
+        "lost_text": "The Tread walks through the gate of {name:fer} as through a curtain.",
+        "met_text": "{Who} stands in the road before the Tread, and it stops. For a long time neither moves. Then it turns.",
+        "on_held": [
+          {
+            "stock": {
+              "dread": -10,
+              "lore": 4
+            }
+          }
+        ],
+        "on_met": [
+          {
+            "stock": {
+              "dread": -12,
+              "lore": 6
+            }
+          }
+        ],
+        "on_lost": [
+          {
+            "work": {
+              "lamp": -1,
+              "pump": -1
+            },
+            "people": -1,
+            "stock": {
+              "dread": 6
+            }
+          }
+        ]
       }
     },
     "fail_if": "people < 3",
     "fail_text": "Too few are left to keep a wall. The last households of {name:fer} load what they can carry and take the {name:gird} road east.",
     "empty_text": "No one is left in {name:fer}.",
-    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 10 * delved + 10 * cleared",
+    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 4 * opened + 10 * delved + 6 * (lair_salt < 1) + 5 * vault",
     "end_text": "The twenty-fourth season ends. {name:fer} has stood through the {name:near}.",
-    "roster": 5
+    "roster": 5,
+    "words": {}
   },
   "great": {
     "like": "fer",
@@ -1614,14 +2380,14 @@
     "intro": [
       "The sky has only just let go. The last {name:near} took two holds of the {name:fers} and most of a third; {name:fer} is what a few households made of the pieces, in this break in the scarp of the {name:scarplands}.",
       "It will be sixty years - twenty-two of the moon's, eighty-eight seasons - before the second sun comes near again. Nobody here now will see it young. What they build, their children's children will stand on.",
-      "You speak for {name:fer}, and for whoever speaks for it after you. Set the households to their works, build, learn, send the heroes along the roads. Three ages of knowing lie ahead, and more than one way to meet the {name:near}: behind a wall, in a league of holds, down in what the Ancients left, or gone from the moon altogether."
+      "You speak for {name:fer}, and for whoever speaks for it after you. Set the households to their works, build, learn. Heroes will come out of the households when something is done well. Three ages of knowing lie ahead, and more than one way to meet the {name:near}: behind a wall, in a league of holds, down in what the Ancients left, or gone from the moon altogether."
     ],
     "calendar": {
       "length": 88,
       "start_year": 1
     },
     "panels": {
-      "lines": 22,
+      "lines": 23,
       "colour": "amber",
       "border": "heavy",
       "width": 112,
@@ -1671,7 +2437,7 @@
               "rows": [
                 {
                   "title": "STORES",
-                  "size": 7,
+                  "size": 8,
                   "widgets": [
                     {
                       "gauge": "food",
@@ -1679,7 +2445,7 @@
                     },
                     {
                       "gauge": "stone",
-                      "max": 40
+                      "max": "stone_room"
                     },
                     {
                       "gauge": "metal",
@@ -1693,6 +2459,12 @@
                       "gauge": "notice",
                       "max": 100,
                       "warn": 0.4,
+                      "hot": 0.6
+                    },
+                    {
+                      "gauge": "dread",
+                      "max": 100,
+                      "warn": 0.3,
                       "hot": 0.6
                     }
                   ]
@@ -1802,6 +2574,9 @@
       },
       "notice": {
         "rate": "0.15 * people + 0.25 * works + (2 - stillroom) * (lamp + pump) + 2 * storm + diggings - 2.5 - 0.3 * word + 0.5 * (polis + republic) - 0.5 * council - 0.3 * pacts - notice / 12"
+      },
+      "dread": {
+        "rate": "0.15 + 0.25 * deep + notice / 250 + lair_salt / 60"
       }
     },
     "values": {
@@ -1984,7 +2759,7 @@
             "chance": "0.3 + 0.05 * flux",
             "hurt": 3,
             "deadly": 0.25,
-            "say": "{who} comes up out of {name:kalhir} after two seasons, older by more than that, and tells the council what the moon is, who made it, and what the things that walk it are for.",
+            "say": "{Who} comes up out of {name:kalhir} after two seasons, older by more than that, and tells the council what the moon is, who made it, and what the things that walk it are for.",
             "do": [
               {
                 "set": "awake",
@@ -1995,14 +2770,8 @@
               }
             ],
             "fail_say": "The deep parts of {name:kalhir} are not where they were when {who} went in.",
-            "fall_text": "{Name:kalhir} closes. {who} is inside it."
-          }
-        }
-      },
-      "salt": {
-        "tasks": {
-          "clear": {
-            "once": false
+            "fall_text": "{Name:kalhir} closes. {Who} is inside it.",
+            "trains": "flux"
           }
         }
       },
@@ -2011,8 +2780,8 @@
           "restore": {
             "name": "Restore",
             "text": "Set three cores in the starsail's dead heart. They are the one thing the sky does not wear.",
-            "if": "cores >= 3 and craft >= 2 and not nest",
-            "if_text": "It wants three cores out of fallen wardens, a smith (craft 2), and the hull clear.",
+            "if": "vault and cores >= 3 and craft >= 2 and not held_wreck",
+            "if_text": "It wants the core vault open, three cores out of fallen wardens, a smith (craft 2), and the hull clear.",
             "seasons": 2,
             "say": "The {name:ship} wakes. Every lamp in it comes on at once, and stays on.",
             "do": [
@@ -2023,8 +2792,14 @@
                 },
                 "set": "restored"
               }
-            ]
+            ],
+            "trains": "craft"
           }
+        }
+      },
+      "salt": {
+        "lair": {
+          "max": 20
         }
       }
     },
@@ -2203,6 +2978,9 @@
                   "food": -6,
                   "metal": 5
                 }
+              },
+              {
+                "rise": "trade"
               }
             ]
           },
@@ -2215,6 +2993,9 @@
                   "stone": -5,
                   "food": 6
                 }
+              },
+              {
+                "rise": "trade"
               }
             ]
           },
@@ -2260,6 +3041,11 @@
           },
           {
             "rise": "storm"
+          },
+          {
+            "stock": {
+              "dread": 1
+            }
           }
         ]
       },
@@ -2288,6 +3074,138 @@
         ]
       },
       {
+        "id": "doors_3",
+        "if": "opened >= 3",
+        "role": "story",
+        "text": "Behind the third door: a room of rods in racks, wound wire, cold. One still hums when the sky does.",
+        "do": [
+          {
+            "gear": {
+              "rod": 1
+            }
+          }
+        ]
+      },
+      {
+        "id": "doors_6",
+        "if": "opened >= 6",
+        "role": "story",
+        "text": "Behind the sixth door the walls are a map of the moon in bands, pole to pole, and two marks on opposite sides of it that the singers have only one pair of names for: {name:kalhir_word} and {name:rihlak_word}.",
+        "do": [
+          {
+            "stock": {
+              "lore": 6
+            },
+            "set": "told_kalhir"
+          }
+        ]
+      },
+      {
+        "id": "doors_9",
+        "if": "opened >= 9",
+        "role": "story",
+        "text": "Behind the ninth door there is no room. There is a stair, going down, of a stone that is not stone, warm to the hand. The {name:fers} did not put this here. They built nine doors in front of it.",
+        "do": [
+          {
+            "stock": {
+              "lore": 10,
+              "dread": 6
+            },
+            "set": "delved"
+          }
+        ]
+      },
+      {
+        "id": "answer",
+        "if": "calling and turn >= 6",
+        "chance": 0.25,
+        "role": "story",
+        "text": "Something answers the {name:ship}. A light crosses the sky against the turn of it, slows over the flats, and sets down a day's ride out: small, sealed, and not a wreck.",
+        "choices": [
+          {
+            "text": "Ride out to them with bread.",
+            "say": "They take the crew of the {name:ship} who wish to go, and leave what a hold can use: clean metal, and a way of reading the sky.",
+            "do": [
+              {
+                "stock": {
+                  "metal": 10,
+                  "lore": 8,
+                  "notice": 6
+                }
+              },
+              {
+                "rise": "guests"
+              }
+            ]
+          },
+          {
+            "text": "Watch from the wall.",
+            "say": "They wait three days, take up the beacon's count from the air, and go.",
+            "do": [
+              {
+                "stock": {
+                  "notice": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dread_1",
+        "if": "dread >= 12",
+        "role": "warning",
+        "text": "The flat-runners have gone from the warm ground. Nobody saw them go."
+      },
+      {
+        "id": "dread_2",
+        "if": "dread >= 22",
+        "role": "warning",
+        "text": "Every nail in {name:fer} points the same way this morning. By noon they have turned back. The children make a game of it; the old ones do not."
+      },
+      {
+        "id": "dread_3",
+        "if": "dread >= 32",
+        "role": "warning",
+        "text": "There is a tread on the scarp at night: slow, even, never nearer and never further. The watch has stopped calling it out.",
+        "do": [
+          {
+            "threat": "tread"
+          }
+        ]
+      },
+      {
+        "id": "dread_4",
+        "if": "dread >= 45",
+        "role": "warning",
+        "text": "The dead devices in the scrap wake together at midnight, speak one word in a voice like a dropped plate, and are dead again. The singers have the word. They will not sing it."
+      },
+      {
+        "id": "dread_5",
+        "if": "dread >= 60",
+        "role": "warning",
+        "text": "From the wall the flats are moving. Not toward {name:fer}: around it, slowly, the way water goes round a stone before it covers it."
+      },
+      {
+        "id": "dread_6",
+        "if": "dread >= 80",
+        "role": "combat",
+        "text": "Nothing has come to the wall for a season. Everything that could is out there, in sight, standing still, waiting for the sky."
+      },
+      {
+        "id": "tread_again",
+        "once": false,
+        "if": "dread >= 45 and turn % 5 == 0",
+        "chance": 0.5,
+        "role": "warning",
+        "text": "The tread is on the scarp again.",
+        "do": [
+          {
+            "threat": "tread"
+          }
+        ]
+      },
+      {
         "id": "kalhir_tale",
         "if": "turn >= 30",
         "chance": 0.15,
@@ -2312,19 +3230,6 @@
         "text": "The first council of {name:fer} sits. It argues for nine days about the order of speaking, and on the tenth it is a council."
       },
       {
-        "id": "stair_again",
-        "once": false,
-        "if": "cleared",
-        "chance": 0.1,
-        "role": "warning",
-        "text": "There is iron dust on the wind off {name:salt} again. What was burned out of it has come back.",
-        "do": [
-          {
-            "clear": "cleared"
-          }
-        ]
-      },
-      {
         "id": "generation",
         "once": false,
         "if": "turn > 0 and turn % 22 == 0",
@@ -2334,16 +3239,16 @@
     ],
     "threats": {
       "shamblers": {
-        "strength": "4 + notice / 6 + tide + 2 * nest + turn / 4"
+        "strength": "2 + lair_salt + tide + dread / 15 + turn / 5"
       },
       "scavengers": {
-        "strength": "4 + tide + turn / 8"
+        "strength": "2 + lair_salt / 2 + tide + turn / 8"
       },
       "bent": {
         "strength": "5 + people / 2 + turn / 3"
       },
       "nearing": {
-        "strength": "40 + notice / 3"
+        "strength": "30 + notice / 4 + dread / 4"
       },
       "warden": {
         "strength": "10 + notice / 6 + turn / 3",
@@ -2353,6 +3258,11 @@
               "metal": 6,
               "lore": 3,
               "notice": -6
+            }
+          },
+          {
+            "stock": {
+              "dread": -4
             }
           },
           {
@@ -2378,6 +3288,41 @@
               "food": "-food / 3"
             },
             "people": -1
+          }
+        ]
+      },
+      "takers_cut": {
+        "strength": "1 + lair_salt / 2 + tide + turn / 8"
+      },
+      "takers_scrap": {
+        "strength": "1 + lair_salt / 2 + tide + turn / 8"
+      },
+      "tread": {
+        "strength": "7 + dread / 5 + opened / 2 + turn / 5",
+        "on_held": [
+          {
+            "stock": {
+              "dread": -10,
+              "lore": 4
+            }
+          },
+          {
+            "stock": {
+              "cores": 1
+            }
+          }
+        ],
+        "on_met": [
+          {
+            "stock": {
+              "dread": -12,
+              "lore": 6
+            }
+          },
+          {
+            "stock": {
+              "cores": 1
+            }
           }
         ]
       }
@@ -2414,6 +3359,6 @@
         "text": "The eighty-eighth season ends. {Name:fer} has stood from one {name:near} to the next."
       }
     ],
-    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 10 * delved + 10 * cleared + 15 * (polis + republic) + 5 * cores + 10 * pacts + 4 * (arsenal + council + aqueduct)"
+    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 4 * opened + 10 * delved + 6 * (lair_salt < 1) + 5 * vault + 15 * (polis + republic) + 5 * cores + 10 * pacts + 4 * (arsenal + council + aqueduct)"
   }
 }
