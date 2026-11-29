@@ -1,5 +1,5 @@
 {
   "repo": "https://github.com/eryxgames/CLIo",
   "ref": "main",
-  "needs": "def grow_lairs"
+  "needs": "def moves_of"
 }

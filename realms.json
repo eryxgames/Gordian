@@ -2143,7 +2143,13 @@
         "deadly": 0.15,
         "fall_text": "When the shamblers have passed, {who} is not on the road.",
         "wants": "after the stores",
-        "trains": "might"
+        "trains": "might",
+        "moves": {
+          "charge": 4,
+          "brace": 1,
+          "feint": 0.5
+        },
+        "habit": "Shamblers come straight on. They know no other way; now and then one simply stops."
       },
       "scavengers": {
         "name": "Mag-shamblers",
@@ -2173,7 +2179,13 @@
               "dread": -2
             }
           }
-        ]
+        ],
+        "moves": {
+          "charge": 4,
+          "brace": 1,
+          "feint": 0.5
+        },
+        "habit": "Shamblers come straight on. They know no other way; now and then one simply stops."
       },
       "takers_cut": {
         "name": "Mag-shamblers",
@@ -2210,7 +2222,13 @@
               "salt": -1
             }
           }
-        ]
+        ],
+        "moves": {
+          "charge": 4,
+          "brace": 1,
+          "feint": 0.5
+        },
+        "habit": "Shamblers come straight on. They know no other way; now and then one simply stops."
       },
       "takers_scrap": {
         "name": "Mag-shamblers",
@@ -2247,7 +2265,13 @@
               "salt": -1
             }
           }
-        ]
+        ],
+        "moves": {
+          "charge": 4,
+          "brace": 1,
+          "feint": 0.5
+        },
+        "habit": "Shamblers come straight on. They know no other way; now and then one simply stops."
       },
       "bent": {
         "name": "The Bent",
@@ -2266,7 +2290,13 @@
             }
           }
         ],
-        "wants": "after the store-pits"
+        "wants": "after the store-pits",
+        "moves": {
+          "feint": 3,
+          "charge": 1,
+          "brace": 1
+        },
+        "habit": "The Bent were people once, and fight like people: they circle, and look for the gap."
       },
       "warden": {
         "name": "A warden",
@@ -2300,7 +2330,12 @@
             "people": -1
           }
         ],
-        "wants": "after the machines"
+        "wants": "after the machines",
+        "moves": {
+          "brace": 3,
+          "charge": 2
+        },
+        "habit": "A warden waits for you to come to it. When it moves, it moves once."
       },
       "nearing": {
         "name": "The Nearing",
@@ -2320,7 +2355,13 @@
           {
             "lose": "The wall goes, and the hold with it. What is left of the Fers takes the Gird road east, under two suns."
           }
-        ]
+        ],
+        "moves": {
+          "charge": 2,
+          "feint": 1,
+          "brace": 1
+        },
+        "habit": "Everything that walks is in it. Mostly it comes on."
       },
       "tread": {
         "name": "The Tread",
@@ -2363,7 +2404,13 @@
               "dread": 6
             }
           }
-        ]
+        ],
+        "moves": {
+          "brace": 2,
+          "feint": 2,
+          "charge": 1
+        },
+        "habit": "Nobody alive has seen what the Tread does."
       }
     },
     "fail_if": "people < 3",
@@ -2372,7 +2419,53 @@
     "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 4 * opened + 10 * delved + 6 * (lair_salt < 1) + 5 * vault",
     "end_text": "The twenty-fourth season ends. {name:fer} has stood through the {name:near}.",
     "roster": 5,
-    "words": {}
+    "words": {},
+    "skirmish": {
+      "rounds": 3,
+      "lead": "Take the wall yourself: a stand each round",
+      "leave": "Leave it to the captains",
+      "moves": {
+        "charge": {
+          "name": "comes straight on"
+        },
+        "feint": {
+          "name": "circles, looking for the gap"
+        },
+        "brace": {
+          "name": "stands, and waits for you"
+        }
+      },
+      "stands": {
+        "hold": {
+          "name": "Lock shields",
+          "text": "Answers a rush. A feint goes round it.",
+          "won": "They break on the shields.",
+          "lost": "They were never coming where the shields stood.",
+          "even": "Shields up, and nothing to meet."
+        },
+        "press": {
+          "name": "Go in",
+          "text": "Answers one that waits. A rush catches it open.",
+          "won": "Caught standing, they give ground.",
+          "lost": "The rush meets the charge halfway, and wins.",
+          "even": "Iron on iron, and no ground either way."
+        },
+        "flank": {
+          "name": "Take them from the scarp",
+          "text": "Answers a feint. One that waits sees it coming.",
+          "won": "What was circling is itself circled.",
+          "lost": "They were waiting for exactly that.",
+          "even": "A long way round for nothing."
+        }
+      },
+      "art": {
+        "name": "Startalk",
+        "text": "Speak to the sky over them. More under a high flux. It is noticed.",
+        "if": "flux >= 2",
+        "edge": "1 + tide / 2",
+        "won": "The air goes thick as water round them, and every blade they carry turns in the hand."
+      }
+    }
   },
   "great": {
     "like": "fer",
@@ -3289,7 +3382,12 @@
             },
             "people": -1
           }
-        ]
+        ],
+        "moves": {
+          "feint": 3,
+          "charge": 2
+        },
+        "habit": "Drakes circle high and stoop when they see an opening."
       },
       "takers_cut": {
         "strength": "1 + lair_salt / 2 + tide + turn / 8"

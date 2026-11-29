@@ -17,7 +17,7 @@ You speak for a hold on Gordian Moon. Iron works there; anything cleverer than i
 for long. Set the households to their works, build, learn, read the sky - and watch what the
 hold draws to itself, because the more there is of it, the more notice it gets.
 
-**Status: early (0.9.0).** One hold, Fer of the Fers, in two tellings:
+**Status: early (0.10.0).** One hold, Fer of the Fers, in two tellings:
 
 - **The Last Generation** - twenty-four seasons, the six years before the Nearing. One wall to hold.
 - **The Great Year** - eighty-eight seasons, from one Nearing to the next: three ages of knowing
@@ -77,6 +77,12 @@ over, change the view, save. Move with the arrow keys and Enter; the menu lies o
 `hands` is the works as sliders (left and right move a household), with what the season will
 bring as they stand; `hands feed`, `hands guard` and `hands even` set them all. `hero gram` is a
 hero's own page: level, each strength and how near it is to growing, what he has done.
+**Fights.** When something reaches the wall, or a hero meets it on the road, you can lead the
+fight: three rounds, and each round it shows what it is about to do - come straight on, circle
+for the gap, or stand and wait. Lock shields answers a rush, going in answers one that waits,
+taking them from the scarp answers a feint; each can be used once, so the question is when. A
+startalker has a fourth answer. Or leave it to the captains; `fights` turns the rounds off.
+
 Everything can be typed as well:
 
 At the prompt: `end` (or `e`) ends the season; `build` and `find` alone list what can be built
