@@ -268,7 +268,7 @@
       "watch": {
         "name": "Watch",
         "show": true,
-        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide)"
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + 2 * drill + muster * idle + shipword * 2 * relics"
       },
       "relics": "lamp + pump",
       "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1) * clamp(1 - 0.15 * craft, 0.4, 1) * (0.5 if soothe else 1)",
@@ -544,18 +544,18 @@
           },
           "gentle": {
             "name": "Gentle a strider",
-            "text": "Wait at the palms for a tide-strider, and be there when it stops being afraid.",
+            "text": "Wait at the palms for a tide-strider, and be there when it stops being afraid. It is led home for whoever will ride it.",
             "if": "herd >= 2",
             "if_text": "Only a herder has the patience (herd 2).",
             "once": false,
             "seasons": 1,
             "chance": "0.3 + 0.1 * herd",
             "trains": "herd",
-            "say": "It lets {who} put a hand on its neck. After that it is {who}'s.",
+            "say": "It lets {who} put a hand on its neck, and follows {who} home to the gate.",
             "do": [
               {
-                "mount": {
-                  "who": "strider"
+                "stable": {
+                  "strider": 1
                 }
               }
             ],
@@ -892,6 +892,9 @@
                   "dread": 3
                 },
                 "set": "s_bridge"
+              },
+              {
+                "teach": "shipword"
               }
             ],
             "fail_say": "The voice on the bridge goes on speaking, and does not hear {who}."
@@ -1084,8 +1087,8 @@
             "once": false,
             "seasons": 1,
             "hurt": 2,
-            "chance": "clamp(0.6 + 0.08 * flux + 0.05 * might + 0.05 * tide - 0.07 * opened, 0.1, 0.95)",
-            "deadly": "0.03 * opened",
+            "chance": "clamp(0.6 + 0.08 * flux + 0.05 * might + 0.05 * tide - 0.07 * opened + 0.15 * doorword, 0.1, 0.95)",
+            "deadly": "0.03 * opened * (0.5 if doorword else 1)",
             "trains": "flux",
             "say": "{Who} opens another of the Nine Doors.",
             "do": [
@@ -1098,6 +1101,14 @@
               },
               {
                 "rise": "door"
+              },
+              {
+                "if": "opened >= 3",
+                "then": [
+                  {
+                    "teach": "doorword"
+                  }
+                ]
               }
             ],
             "fail_say": "The door does not open, and what is in front of it has moved since the songs were made. {Who} is carried home.",
@@ -1119,13 +1130,15 @@
         "ground": [
           "scarp",
           "scrap"
-        ]
+        ],
+        "text": "Halves the roads over scarp and scrap."
       },
       "strider": {
         "name": "Tide-strider",
         "ground": [
           "flat"
-        ]
+        ],
+        "text": "Halves the roads over the flats."
       }
     },
     "heroes": {
@@ -1136,7 +1149,10 @@
         "mount": "strider",
         "text": "Second hand of {name:wreck}. Learned to ride before learning the word for it.",
         "craft": 1,
-        "gear": "sidearm"
+        "gear": "sidearm",
+        "knows": [
+          "drill"
+        ]
       },
       "gram": {
         "name": "Gram",
@@ -1194,7 +1210,10 @@
           "Warden",
           "Gate-warden",
           "Wall-captain"
-        ]
+        ],
+        "learns": {
+          "2": "muster"
+        }
       },
       "nak": {
         "name": "Nak",
@@ -1280,7 +1299,10 @@
           "Herder",
           "Drover",
           "Beastmaster"
-        ]
+        ],
+        "learns": {
+          "2": "herdcall"
+        }
       },
       "sen": {
         "name": "Sen",
@@ -1342,7 +1364,10 @@
             "chance": "1 if heroes == 0 else 0.05",
             "say": "Under the new hull plate somebody stables a scarab. It is {name:ilka}'s, and so, from now, are the roads."
           }
-        ]
+        ],
+        "learns": {
+          "2": "bounds"
+        }
       },
       "ka": {
         "name": "Ka",
@@ -1403,7 +1428,10 @@
           "Smith",
           "Ironwright",
           "Relic-smith"
-        ]
+        ],
+        "learns": {
+          "2": "scarpplate"
+        }
       },
       "hor": {
         "name": "Hor",
@@ -1441,7 +1469,10 @@
           "Rider",
           "Outrider",
           "Road-captain"
-        ]
+        ],
+        "learns": {
+          "2": "bounds"
+        }
       },
       "oan": {
         "name": "Oan",
@@ -1474,7 +1505,10 @@
           "Singer",
           "Count-keeper",
           "Loremaster"
-        ]
+        ],
+        "learns": {
+          "2": "dirge"
+        }
       },
       "tesh": {
         "name": "Tesh",
@@ -1499,7 +1533,10 @@
           "Envoy",
           "Speaker",
           "Oathbinder"
-        ]
+        ],
+        "learns": {
+          "2": "terms"
+        }
       }
     },
     "workings": {
@@ -1657,6 +1694,169 @@
           }
         ],
         "trains": "craft"
+      },
+      "shipword": {
+        "name": "The ship-word",
+        "verb": "talk",
+        "kind": "learned startalk",
+        "learned": true,
+        "lessons": 2,
+        "learn": "flux >= 2",
+        "learn_text": "{Who} has not the voice for it yet (flux 2).",
+        "if": "relics >= 1",
+        "if_text": "It wants one of the old devices awake to hear it.",
+        "lasts": 2,
+        "trains": "flux",
+        "text": "The word the {name:ship}'s own voice answers to. For two seasons the old devices keep watch with the hold: Watch +2 for each.",
+        "say": "{Who} says the ship-word over the old devices, and they turn, a little, toward the flats.",
+        "learn_say": "The voice on the bridge says one word twice, slowly, as to a child. {Who} has it: the ship-word."
+      },
+      "doorword": {
+        "name": "The door-word",
+        "verb": "talk",
+        "kind": "learned startalk",
+        "learned": true,
+        "anywhere": true,
+        "learn": "flux >= 1",
+        "learn_text": "{Who} cannot hear it to say it (flux 1).",
+        "lasts": 1,
+        "trains": "flux",
+        "text": "Said at a door of the nine, it asks what stands before the door to stand aside. This season the next door is likelier, and kinder to whoever fails at it.",
+        "say": "{Who} says the door-word. Something in the dark ahead moves over, the way a sleeper does.",
+        "learn_say": "Behind the third door the word is cut into the wall, one sign to a pace. {Who} walks it until it can be said: the door-word."
+      },
+      "drill": {
+        "name": "Boarding drill",
+        "verb": "call",
+        "kind": "learned drill",
+        "learned": true,
+        "lessons": 2,
+        "learn": "might >= 3",
+        "learn_text": "{Who} would not be heeded on the wall yet (might 3).",
+        "lasts": 2,
+        "trains": "might",
+        "text": "How a starsail's crew holds a corridor, taught to households on a wall. Watch +2 for two seasons.",
+        "say": "{Who} walks the wall until every household on it can lock, step and turn on one word."
+      },
+      "muster": {
+        "name": "Muster the households",
+        "verb": "call",
+        "kind": "warden's",
+        "learned": true,
+        "taught": false,
+        "taught_text": "A muster answers the one who has stood the gate, nobody else.",
+        "lasts": 1,
+        "trains": "might",
+        "text": "Every household with idle hands stands the wall this season: Watch +1 for each idle.",
+        "say": "{Who} beats the gate-iron, and whoever is not at a work comes to the wall with what they have.",
+        "learn_say": "The households come when {who} beats the gate-iron now. {Who} can muster them."
+      },
+      "bounds": {
+        "name": "Ride the bounds",
+        "verb": "ride",
+        "kind": "rider's",
+        "learned": true,
+        "taught": false,
+        "taught_text": "The bounds are learned in the saddle, a season at a time.",
+        "trains": "might",
+        "text": "Out before light and back after it, round all of the hold's ground. Notice falls by 2 and dread by 1.",
+        "say": "{Who} rides the bounds. What was watching from the flats is somewhere else by evening.",
+        "do": [
+          {
+            "stock": {
+              "notice": -2,
+              "dread": -1
+            }
+          }
+        ],
+        "learn_say": "{Who} knows every fold of the hold's ground now, and can ride the bounds of it in a day."
+      },
+      "herdcall": {
+        "name": "Call a strider in",
+        "verb": "call",
+        "kind": "herder's",
+        "learned": true,
+        "taught": false,
+        "taught_text": "The striders come to one voice. It cannot be lent.",
+        "chance": "0.4 + 0.1 * herd",
+        "trains": "herd",
+        "text": "From the wall, the call the striders use among themselves. One may come, and stay for whoever will ride it. Likelier the better the herder.",
+        "say": "A tide-strider comes in to {who}'s call and stands at the gate, waiting for somebody.",
+        "do": [
+          {
+            "stable": {
+              "strider": 1
+            }
+          }
+        ],
+        "fail_say": "{Who} calls from the wall until dark. The striders lift their heads, and stay where they are.",
+        "learn_say": "The striders answer {who} from further off each season. {Who} can call one in to the gate."
+      },
+      "scarpplate": {
+        "name": "Make scarp-plate",
+        "verb": "make",
+        "kind": "smith's",
+        "learned": true,
+        "taught": false,
+        "taught_text": "The plate is the smith's own way with the iron.",
+        "if": "forge >= 1",
+        "if_text": "It wants the forge.",
+        "cost": {
+          "metal": 7
+        },
+        "trains": "craft",
+        "text": "Plates of bloom iron on a coat of rings: might +3 for whoever carries it.",
+        "say": "{Who} hangs the finished plate by the forge door. It rings when the wind is in the scarp.",
+        "do": [
+          {
+            "gear": {
+              "plate": 1
+            }
+          }
+        ],
+        "learn_say": "{Who} has found how to draw the bloom iron into plate."
+      },
+      "dirge": {
+        "name": "Sing the count",
+        "verb": "sing",
+        "kind": "singer's",
+        "learned": true,
+        "taught": false,
+        "taught_text": "The count is the singer's who keeps it.",
+        "lasts": 2,
+        "trains": "song",
+        "text": "Every name the hold has lost, sung through from the first. Dread falls, more the better the singer. It is not sung again for two seasons.",
+        "say": "{Who} sings the count from the first name to the last, and {name:fer} sleeps that night.",
+        "do": [
+          {
+            "stock": {
+              "dread": "-(2 + song)"
+            }
+          }
+        ],
+        "learn_say": "{Who} has the whole count by heart now, every name of it."
+      },
+      "terms": {
+        "name": "Send terms",
+        "verb": "offer",
+        "kind": "envoy's",
+        "learned": true,
+        "taught": false,
+        "taught_text": "The terms are taken on the envoy's name.",
+        "if": "food >= 12",
+        "if_text": "It wants food to offer: 12.",
+        "trains": "word",
+        "text": "Food for metal with {name:rigs}, settled by a runner and {who}'s name, without the road.",
+        "say": "The runner comes back from {name:rigs} with metal, and the terms as {who} set them.",
+        "do": [
+          {
+            "stock": {
+              "food": -5,
+              "metal": "4 + word"
+            }
+          }
+        ],
+        "learn_say": "{name:rigs} takes {who}'s word at a distance now."
       }
     },
     "gear": {
@@ -1681,6 +1881,11 @@
         "wear": "0.07 + 0.04 * tide",
         "text": "A starsailor's weapon. Might +2 while it lasts, and it will not last.",
         "break_text": "{Who}'s sidearm gives one dry click and is a weight of metal. The sky does not let such things last."
+      },
+      "plate": {
+        "name": "Scarp-plate",
+        "might": 3,
+        "text": "Bloom-iron plate over rings. Might +3."
       }
     },
     "events": [
@@ -2465,6 +2670,18 @@
         "edge": "1 + tide / 2",
         "won": "The air goes thick as water round them, and every blade they carry turns in the hand."
       }
+    },
+    "following": {
+      "name": "spear",
+      "names": "spears",
+      "most": "clamp(level - 1, 0, 3)",
+      "each": {
+        "might": 1
+      },
+      "risk": 0.5,
+      "text": "Households who leave the works to walk with a hero: might +1 for each, wherever the hero goes. They join and leave at {name:fer}.",
+      "if_text": "Nobody would follow {who} yet. A deed or two first.",
+      "lost_text": "One of the spears who walked with {who} is not among those who come home."
     }
   },
   "great": {

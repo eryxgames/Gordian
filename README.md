@@ -93,6 +93,10 @@ place to do a thing, `send sen quarry` to stand there, `recall sen` home. `name 
 a hero a name of yours; one of them has none until it is earned. `workings` lists what the heroes
 can do at home (`talk sen ward`, `make dru spear`); `gear` lists what is in store, and `give spear
 ilka` hands it out.
+Some workings must be learned: found (on the Erebus, behind the Nine Doors), come to with a
+hero's second title, or taught by one hero to another (`teach vey drill gram`). `follow gram 2`
+sends two households from the works to walk with a hero as his spears; a strider gentled or
+called in waits at the gate, and `give strider gram` gives it.
 
 ## The world, in short
 

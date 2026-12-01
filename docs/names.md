@@ -77,6 +77,31 @@ numbers all open to change).
 Also gear: the **sidearm** Vey comes with (might +2), which fails within a few seasons, sooner
 under a high flux - as every device from outside does.
 
+### Workings that are learned
+
+A hero does these only once he knows them (`"learned": true`). His page (`hero gram`) lists what
+he knows. All names **offered**.
+
+| Working | Comes to a hero | Does |
+| --- | --- | --- |
+| The ship-word | answering the voice on the Erebus's bridge; or taught, two seasons, flux 2 | the old devices keep watch: +2 each, two seasons |
+| The door-word | behind the third of the Nine Doors; or taught, one season, flux 1 | said at a door: the next is likelier this season, and less deadly |
+| Boarding drill | Vey knows it; taught, two seasons, might 3 | watch +2 for two seasons |
+| Muster the households | Gram, as Gate-warden | watch +1 this season for each idle household |
+| Ride the bounds | Ilka and Hor, as Outrider | notice -2, dread -1 |
+| Call a strider in | Bry, as Drover | may bring a tide-strider to the gate for another hero to ride |
+| Make scarp-plate | Dru, as Ironwright; 7 metal | scarp-plate: might +3 |
+| Sing the count | Oan, as Count-keeper | dread falls; two seasons before it is sung again |
+| Send terms | Tesh, as Speaker; 12 food in store | 5 food for metal with Rigs, without the road |
+
+The first three are passed from hero to hero (`teach vey drill gram`, both at one place); the
+others are a kind's own and cannot be taught.
+
+**Spears** (`following` in `realms.json`): households who leave the works to walk with a hero,
+one for each level above the first, three at most. Might +1 each. When the hero is carried home
+hurt, one of them may be lost. **The stable**: a strider gentled at the Vent-palms, or called
+in, waits at the gate for whoever takes it (`give strider gram`).
+
 ## Heroes
 
 Fer begins with none. Each hero's `rise` in `realms.json` says what brings him out of the
