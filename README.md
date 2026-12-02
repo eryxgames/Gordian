@@ -98,6 +98,10 @@ hero's second title, or taught by one hero to another (`teach vey drill gram`). 
 sends two households from the works to walk with a hero as his spears; a strider gentled or
 called in waits at the gate, and `give strider gram` gives it.
 
+A fight you lead is fought on a field: three lanes, your line along them, a reserve to send
+each round, heroes as captains, and an enemy that masses, feints or stands (`fights stands` for
+the older way, `fights auto` to leave fights to the captains).
+
 Enter alone opens the orders; Left or Esc on their first page closes them. When the game ends,
 each hero gets a line of song for what that hero did (`songs` says them as they stand).
 

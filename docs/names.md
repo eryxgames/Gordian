@@ -108,6 +108,22 @@ still-mantle (might +2, flux +2); the eighth, a listening crown (flux +3, word +
 sky seen from underneath (lore, and dread falls). **The Beastmaster** (Bry's third title) can take
 a **scarp-stalker**, a mount that halves every road, and set **beasts at the gate** (watch +3).
 
+**What else walks** (all **offered**, on the owner's names):
+
+| Thing | Comes | The twist |
+| --- | --- | --- |
+| The Lair-moth | when the Salt Stair's lair is 7, or after it is burned out | the nests were laid by it; it makes for the Lamp (stronger while the Lamp burns); beaten, the Stair is quiet for good |
+| The Marrow Chimes | found under the Diggings | they ring things into being (the chime-born). Still them (craft 2): no more wardens, and the Lamp goes out with them. Or listen, then ring them a new figure (flux 4): what they make next guards the gate (watch +3) |
+| The Interruptor | once a door of the nine is open and there are startalkers | walks to the Vent-palms and stands; no startalk answers while it does, and only might can pull it down |
+| Blinders, the Blinder | in the Deep; the Blinder at dread 30 | on the field nothing of them is seen: no lane shows where they come, but for what the Lamp picks out |
+| Meksurg | after the crew deck is opened | the ship's surgeon, its mind rotted; comes for the four it kept alive. In its case, when it is stopped, a fifth |
+| Grexs | when the store-pits are full (food 28) | the more food, the more grex; held, it is food |
+| Bugrats | from the Erebus's hold, once it is opened | a second lair, growing; they eat metal. Smoke the hold; a smith can seal it |
+
+**The field** (`battle` in `realms.json`): a fight the player leads is fought over three lanes
+(the gate, the long wall, the scarp side; away from Fer the road, the high ground, the low
+ground). `fights stands` goes back to a stand each round; `fights auto` leaves it to the captains.
+
 **The songs** (`songs` in `realms.json`): when the game ends, each hero is given one line, chosen
 by what that hero did: stood in the road, was carried home too often, taught, tried everything,
 or was simply there. Eighteen lines, the grand ones first; all **offered**. `songs` at the prompt

@@ -268,7 +268,7 @@
       "watch": {
         "name": "Watch",
         "show": true,
-        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + 2 * drill + muster * idle + shipword * 2 * relics + 3 * beasts"
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + 2 * drill + muster * idle + shipword * 2 * relics + 3 * beasts + 3 * tuned"
       },
       "relics": "lamp + pump",
       "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1) * clamp(1 - 0.15 * craft, 0.4, 1) * (0.5 if soothe else 1)",
@@ -688,6 +688,70 @@
               }
             ],
             "fail_say": "The hull shifts. {Who} is dug out by the others, and carried home."
+          },
+          "listen": {
+            "name": "Listen to the Chimes",
+            "text": "Sit a night under the oldest hull, where the ringing is.",
+            "if": "chimes and flux >= 1",
+            "if_text": "It wants the Chimes found, and one who can hear the sky (flux 1).",
+            "trains": "flux",
+            "say": "{Who} sits a night under the hull. The Marrow Chimes are not an alarm and not a clock. They are a recipe: each figure they ring, something, somewhere, is put together to it.",
+            "do": [
+              {
+                "set": "chimes_known",
+                "stock": {
+                  "lore": 4,
+                  "dread": 2
+                }
+              }
+            ]
+          },
+          "still": {
+            "name": "Still the Marrow Chimes",
+            "text": "Wedge the rods, cut what hangs them. Nothing more would be made. Nobody knows what else is listening.",
+            "if": "chimes and not stilled and not tuned and craft >= 2",
+            "if_text": "It wants the Chimes found and still ringing, and a smith's hands (craft 2).",
+            "chance": "0.4 + 0.1 * craft",
+            "hurt": 2,
+            "deadly": 0.1,
+            "trains": "craft",
+            "say": "{Who} stills the Marrow Chimes. In {name:fer}, at the same moment, the lamp over the gate goes out: it had been listening too.",
+            "do": [
+              {
+                "set": "stilled",
+                "stock": {
+                  "dread": -6,
+                  "metal": 6,
+                  "notice": -8
+                },
+                "work": {
+                  "lamp": -1
+                }
+              }
+            ],
+            "fail_say": "The Chimes ring one figure very loud. {Who} is carried home, deaf for a season."
+          },
+          "retune": {
+            "name": "Ring them a new figure",
+            "text": "A startalker who has listened could give the Chimes something else to make.",
+            "if": "chimes_known and not stilled and not tuned and flux >= 4",
+            "if_text": "It wants one who has listened to them, and a strong voice (flux 4).",
+            "chance": "0.3 + 0.08 * flux",
+            "hurt": 2,
+            "deadly": 0.15,
+            "trains": "flux",
+            "say": "{Who} sings the Chimes a figure of {who}'s own. The next thing they make walks to the gate of {name:fer} and stands there, facing out.",
+            "do": [
+              {
+                "set": "tuned",
+                "stock": {
+                  "dread": -4,
+                  "lore": 6,
+                  "notice": 4
+                }
+              }
+            ],
+            "fail_say": "The Chimes take up {who}'s figure, change one note, and ring it back. {Who} does not remember the walk home."
           }
         },
         "at": [
@@ -963,6 +1027,55 @@
               }
             ],
             "fail_say": "The vault door takes {who}'s measure and stays shut."
+          },
+          "smoke": {
+            "name": "Smoke the hold",
+            "text": "Green palm on a slow fire, under the split in the hull. Fewer bugrats after.",
+            "if": "s_hold and lair_wreck >= 1 and not held_wreck",
+            "if_text": "It wants bugrats in the hold, and the hull clear.",
+            "once": false,
+            "chance": "0.6 + 0.1 * herd + 0.05 * might",
+            "trains": "herd",
+            "say": "{Who} smokes the hold of the {name:ship}. What comes out is swept up by the basket.",
+            "do": [
+              {
+                "lair": {
+                  "wreck": -4
+                }
+              },
+              {
+                "stock": {
+                  "food": 1
+                }
+              }
+            ],
+            "fail_say": "The wind turns. {Who} smokes a great deal of open flat."
+          },
+          "seal": {
+            "name": "Seal the hold",
+            "text": "Weld the split in the hull shut, with the brood inside. It ends them here.",
+            "if": "s_hold and not sealed and lair_wreck <= 3 and craft >= 2 and not held_wreck",
+            "if_text": "It wants a smith (craft 2), the hull clear, and few enough bugrats to work among (smoke them down to 3).",
+            "chance": "0.5 + 0.1 * craft",
+            "hurt": 1,
+            "trains": "craft",
+            "say": "{Who} welds the hold of the {name:ship} shut. For a season there is a sound inside it like rain.",
+            "do": [
+              {
+                "set": "sealed"
+              },
+              {
+                "lair": {
+                  "wreck": -99
+                }
+              },
+              {
+                "stock": {
+                  "dread": -3
+                }
+              }
+            ],
+            "fail_say": "The weld will not take on iron half eaten. {Who} comes away bitten."
           }
         },
         "at": [
@@ -970,7 +1083,14 @@
           50
         ],
         "tone": "hot",
-        "sign": "EREBUS"
+        "sign": "EREBUS",
+        "lair": {
+          "start": 0,
+          "grows": "0.6 if s_hold and not sealed else 0",
+          "max": 12,
+          "every": 3,
+          "grow_text": "There are more bugrats about the {name:ship}, and this brood has wings the last had not."
+        }
       },
       "salt": {
         "name": "the Salt Stair",
@@ -1051,6 +1171,9 @@
                   "metal": 3,
                   "dread": -8
                 }
+              },
+              {
+                "set": "burned"
               }
             ],
             "fail_say": "The Stair is theirs yet. It was not a place to stand and fight.",
@@ -1065,7 +1188,7 @@
         "sign": "SALT STAIR",
         "lair": {
           "start": 2,
-          "grows": "0.3 + 0.3 * deep + 0.1 * tide",
+          "grows": "0 if moth_dead else (0.3 + 0.3 * deep + 0.1 * tide)",
           "max": 14,
           "grow_text": "There are more of them on {name:salt} than there were. At night the iron in the hold leans that way.",
           "every": 3
@@ -1703,8 +1826,8 @@
         "name": "Ward the gate",
         "verb": "talk",
         "kind": "lesser startalk",
-        "if": "flux >= 2",
-        "if_text": "It wants a surer voice: flux 2.",
+        "if": "(flux >= 2) and not interrupted",
+        "if_text": "It wants a surer voice: flux 2. And never while the Interruptor stands.",
         "lasts": 1,
         "text": "The iron of the gate is asked to hold. Watch +2 this season, more the higher the flux. It is noticed.",
         "say": "{Who} speaks to the gate, and the gate listens until the season turns.",
@@ -1721,8 +1844,8 @@
         "name": "Hush the hold",
         "verb": "talk",
         "kind": "lesser startalk",
-        "if": "flux >= 2",
-        "if_text": "It wants a surer voice: flux 2.",
+        "if": "(flux >= 2) and not interrupted",
+        "if_text": "It wants a surer voice: flux 2. And never while the Interruptor stands.",
         "text": "The hold's own hum is laid under the sky's. Notice falls, more the higher the flux. It holds two seasons and cannot be said again till then.",
         "say": "{Who} walks the wall saying one low thing over and over. From the flats, {name:fer} is a little harder to find.",
         "lasts": 2,
@@ -1739,8 +1862,8 @@
         "name": "Soothe the relics",
         "verb": "talk",
         "kind": "lesser startalk",
-        "if": "flux >= 1 and relics >= 1",
-        "if_text": "It wants a startalker, and a relic to sit with.",
+        "if": "(flux >= 1 and relics >= 1) and not interrupted",
+        "if_text": "It wants a startalker, and a relic to sit with. And never while the Interruptor stands.",
         "lasts": 2,
         "text": "A night beside the old devices, talking the sky off them. They wear half as fast for two seasons.",
         "say": "{Who} sits the night with the old devices. In the morning they run sweeter.",
@@ -1750,8 +1873,8 @@
         "name": "Wake the Lamp",
         "verb": "talk",
         "kind": "greater startalk",
-        "if": "flux >= 4 and perds and lamp < 1",
-        "if_text": "It wants flux 4, and a dead lamp over the gate.",
+        "if": "(flux >= 4 and perds and lamp < 1) and not interrupted",
+        "if_text": "It wants flux 4, and a dead lamp over the gate. And never while the Interruptor stands.",
         "cost": {
           "metal": 3
         },
@@ -1775,8 +1898,8 @@
         "name": "Call the curtain down",
         "verb": "talk",
         "kind": "great startalk",
-        "if": "flux >= 6 and tide >= 2",
-        "if_text": "Only the strongest can, flux 6, and only under a high sky.",
+        "if": "(flux >= 6 and tide >= 2) and not interrupted",
+        "if_text": "Only the strongest can, flux 6, and only under a high sky. And never while the Interruptor stands.",
         "tires": 2,
         "deed": true,
         "text": "The sky's fire is called to ground on what walks toward {name:fer}. All of it is the weaker; all the moon sees it done.",
@@ -1862,8 +1985,8 @@
         "lessons": 2,
         "learn": "flux >= 2",
         "learn_text": "{Who} has not the voice for it yet (flux 2).",
-        "if": "relics >= 1",
-        "if_text": "It wants one of the old devices awake to hear it.",
+        "if": "(relics >= 1) and not interrupted",
+        "if_text": "It wants one of the old devices awake to hear it. And never while the Interruptor stands.",
         "lasts": 2,
         "trains": "flux",
         "text": "The word the {name:ship}'s own voice answers to. For two seasons the old devices keep watch with the hold: Watch +2 for each.",
@@ -1882,7 +2005,9 @@
         "trains": "flux",
         "text": "Said at a door of the nine, it asks what stands before the door to stand aside. This season the next door is likelier, and kinder to whoever fails at it.",
         "say": "{Who} says the door-word. Something in the dark ahead moves over, the way a sleeper does.",
-        "learn_say": "Behind the third door the word is cut into the wall, one sign to a pace. {Who} walks it until it can be said: the door-word."
+        "learn_say": "Behind the third door the word is cut into the wall, one sign to a pace. {Who} walks it until it can be said: the door-word.",
+        "if": "not interrupted",
+        "if_text": "And never while the Interruptor stands."
       },
       "drill": {
         "name": "Boarding drill",
@@ -2547,6 +2672,117 @@
             "threat": "tread"
           }
         ]
+      },
+      {
+        "id": "moth",
+        "if": "(lair_salt >= 7 or burned) and turn >= 6",
+        "role": "warning",
+        "text": "Over {name:salt} at dusk something opens like a hand: wings the colour of the Stair, as wide as the hold. The nests were never the lair. They were laid by it. It turns, slowly, toward the brightest thing on the flats.",
+        "do": [
+          {
+            "set": "moth_seen",
+            "stock": {
+              "dread": 5
+            }
+          },
+          {
+            "threat": "moth"
+          }
+        ]
+      },
+      {
+        "id": "moth_again",
+        "once": false,
+        "if": "moth_seen and not moth_dead and turn % 6 == 0",
+        "chance": 0.5,
+        "role": "warning",
+        "text": "The Lair-moth is over the flats again.",
+        "do": [
+          {
+            "threat": "moth"
+          }
+        ]
+      },
+      {
+        "id": "chimes",
+        "if": "diggings >= 1 and turn >= 6",
+        "chance": 0.3,
+        "role": "warning",
+        "text": "The diggers will not go under the oldest hull any more. Down there is a rack of long pale rods, hung like a rib-cage, and they are ringing, though nothing strikes them. The singers have a name for it: the Marrow Chimes.",
+        "do": [
+          {
+            "set": "chimes",
+            "stock": {
+              "dread": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "chimes_make",
+        "once": false,
+        "if": "chimes and not stilled and not tuned and turn % 4 == 0",
+        "chance": 0.5,
+        "role": "warning",
+        "text": "The Chimes ring a long figure, twice. By morning a new track leads away from {name:scrap}.",
+        "do": [
+          {
+            "threat": "chimeborn"
+          }
+        ]
+      },
+      {
+        "id": "interruptor",
+        "if": "turn >= 8 and startalk and opened >= 1",
+        "chance": 0.3,
+        "role": "warning",
+        "text": "A door of the nine stood open too long. Something has come out that is not the Tread.",
+        "do": [
+          {
+            "threat": "interruptor"
+          }
+        ]
+      },
+      {
+        "id": "blinder",
+        "if": "dread >= 30 and turn >= 12",
+        "role": "warning",
+        "text": "The blinders have stopped coming. The herders say that is worse.",
+        "do": [
+          {
+            "threat": "blinder"
+          }
+        ]
+      },
+      {
+        "id": "meksurg",
+        "if": "s_crew and turn >= 6",
+        "chance": 0.3,
+        "role": "warning",
+        "text": "The four from the crew deck will not go near the {name:ship} again. Asked why, one of them says a name. Meksurg. It kept them alive in there. Nobody had asked it to stop.",
+        "do": [
+          {
+            "stock": {
+              "dread": 3
+            }
+          },
+          {
+            "threat": "meksurg"
+          }
+        ]
+      },
+      {
+        "id": "bugrats",
+        "if": "lair_wreck >= 2",
+        "role": "warning",
+        "text": "What came out of the cargo hold with the plate was eggs. Bugrats, the castaways call them: ship's vermin, and here each brood is a little unlike the last. They eat iron.",
+        "do": [
+          {
+            "stock": {
+              "dread": 2
+            }
+          }
+        ]
       }
     ],
     "threats": {
@@ -2766,7 +3002,7 @@
       },
       "warden": {
         "name": "A warden",
-        "if": "relics >= 1 and notice >= 25",
+        "if": "(relics >= 1 and notice >= 25) and not stilled",
         "chance": 0.3,
         "warn": 2,
         "strength": "10 + notice / 6",
@@ -2877,6 +3113,359 @@
           "charge": 1
         },
         "habit": "Nobody alive has seen what the Tread does."
+      },
+      "moth": {
+        "name": "The Lair-moth",
+        "called": true,
+        "from": "salt",
+        "strength": "9 + lair_salt / 2 + 4 * lamp",
+        "field": "might + flux * (1 + tide) / 2",
+        "deadly": 0.2,
+        "hurt": 3,
+        "wants": "after the brightest thing on the flats",
+        "trains": "might",
+        "text": "The Lair-moth has left {name:salt}. It does not fly so much as lean on the air, and the shamblers walk under it like a tide under a moon.",
+        "held_text": "The Lair-moth beats itself against the wall of {name:fer} until dawn, and at dawn it is only a great many grey scales, blowing along the flats.",
+        "lost_text": "The Lair-moth settles on {name:fer} like a hand closing. When it lifts, the lights are out.",
+        "met_text": "{Who} meets the Lair-moth on open ground, with fire. It burns the way paper burns, and it takes all night.",
+        "on_held": [
+          {
+            "lair": {
+              "salt": -99
+            }
+          },
+          {
+            "set": "moth_dead",
+            "stock": {
+              "dread": -10,
+              "lore": 5
+            }
+          }
+        ],
+        "on_met": [
+          {
+            "lair": {
+              "salt": -99
+            }
+          },
+          {
+            "set": "moth_dead",
+            "stock": {
+              "dread": -12,
+              "lore": 6
+            }
+          }
+        ],
+        "on_lost": [
+          {
+            "work": {
+              "lamp": -1
+            },
+            "people": -1,
+            "stock": {
+              "dread": 6
+            }
+          }
+        ],
+        "moves": {
+          "feint": 3,
+          "charge": 1,
+          "brace": 1
+        },
+        "habit": "The Lair-moth goes to whatever is brightest, and comes at it from the dark side."
+      },
+      "chimeborn": {
+        "name": "A chime-born",
+        "called": true,
+        "from": "scrap",
+        "strength": "5 + turn / 4",
+        "field": "might + flux * (1 + tide) / 2",
+        "deadly": 0.1,
+        "hurt": 2,
+        "wants": "after nothing anybody can name",
+        "trains": "might",
+        "text": "Something new walks up out of {name:scrap}. It has the joints of a warden and the gait of nothing at all, as if put together to a tune.",
+        "held_text": "The chime-born comes apart against the wall into pieces that do not fit one another.",
+        "lost_text": "The chime-born walks the length of {name:fer}, touching things, and takes some away.",
+        "met_text": "{Who} breaks the chime-born on the road. The pieces go on trying to ring.",
+        "on_held": [
+          {
+            "stock": {
+              "metal": 3
+            }
+          }
+        ],
+        "on_met": [
+          {
+            "stock": {
+              "metal": 4,
+              "lore": 1
+            }
+          }
+        ],
+        "on_lost": [
+          {
+            "stock": {
+              "metal": "-metal / 3",
+              "dread": 2
+            }
+          }
+        ],
+        "moves": {
+          "brace": 2,
+          "charge": 2,
+          "feint": 1
+        },
+        "habit": "No two of the chime-born do the same thing. This one, nobody has seen before."
+      },
+      "interruptor": {
+        "name": "The Interruptor",
+        "called": true,
+        "from": "doors",
+        "to": "grove",
+        "holds": true,
+        "strength": "6 + turn / 4",
+        "field": "might",
+        "deadly": 0.15,
+        "hurt": 2,
+        "wants": "after the sky's voice",
+        "trains": "might",
+        "text": "A tall thing of rods has come out by {name:doors} and is walking to {name:grove}. Where it passes, the startalkers stop in the middle of a word and cannot find the rest.",
+        "reached_text": "The Interruptor stands among the vent-palms and does nothing. No startalk answers in all the march while it stands there.",
+        "met_text": "{Who} pulls the Interruptor down by hand, rod by rod. No word helped. It was only tall.",
+        "on_reached": [
+          {
+            "set": "interrupted",
+            "stock": {
+              "dread": 3
+            }
+          }
+        ],
+        "on_retaken": [
+          {
+            "clear": "interrupted",
+            "stock": {
+              "dread": -4,
+              "lore": 4
+            },
+            "gear": {
+              "rod": 1
+            }
+          }
+        ],
+        "on_met": [
+          {
+            "stock": {
+              "lore": 3
+            },
+            "gear": {
+              "rod": 1
+            }
+          }
+        ],
+        "moves": {
+          "brace": 4,
+          "charge": 1
+        },
+        "habit": "The Interruptor stands. Startalk is nothing against it: only hands."
+      },
+      "blinders": {
+        "name": "Blinders",
+        "if": "deep and turn >= 6",
+        "chance": 0.15,
+        "warn": 1,
+        "strength": "4 + turn / 5",
+        "blinds": true,
+        "text": "The far watch-fire went out, and then the near one. Blinders: nobody has seen one, which is the whole trouble.",
+        "held_text": "In the morning there are tracks all round the wall, and none inside it.",
+        "lost_text": "The watch is found at dawn sitting where it stood, unharmed, every one facing the wrong way. The store-pits are open.",
+        "blind_text": "Blinders. The line can see its own hands and nothing past them.",
+        "on_held": [
+          {
+            "stock": {
+              "lore": 2,
+              "dread": -2
+            }
+          }
+        ],
+        "on_lost": [
+          {
+            "stock": {
+              "food": -6,
+              "dread": 3
+            }
+          }
+        ],
+        "wants": "after the store-pits",
+        "moves": {
+          "feint": 2,
+          "charge": 2,
+          "brace": 1
+        },
+        "habit": "Nobody can say what blinders do. Nobody has watched."
+      },
+      "blinder": {
+        "name": "The Blinder",
+        "called": true,
+        "warn": 2,
+        "strength": "8 + dread / 6",
+        "blinds": true,
+        "text": "The stars over the scarp are going out from the west, a few at a time. The Blinder is what the blinders run before.",
+        "held_text": "At first light there is a thing on the flats the size of a hulk-house, already going soft. Nobody can agree what it looked like.",
+        "lost_text": "For one night nobody in {name:fer} sees anything at all. In the morning there are fewer.",
+        "blind_text": "The Blinder. There is no field to see: only the sound of the line breathing.",
+        "on_held": [
+          {
+            "stock": {
+              "dread": -8,
+              "lore": 5
+            }
+          }
+        ],
+        "on_lost": [
+          {
+            "work": {
+              "lamp": -1
+            },
+            "people": -1,
+            "stock": {
+              "dread": 5
+            }
+          }
+        ],
+        "wants": "after every light",
+        "moves": {
+          "feint": 3,
+          "charge": 2
+        },
+        "habit": "Nothing is known of the Blinder. That is what it is."
+      },
+      "meksurg": {
+        "name": "Meksurg",
+        "called": true,
+        "from": "wreck",
+        "strength": "7 + turn / 6",
+        "field": "might + craft",
+        "deadly": 0.2,
+        "hurt": 3,
+        "wants": "after its patients",
+        "trains": "might",
+        "text": "Meksurg has left the {name:ship}: the surgeon of it, a machine, its mind gone to rot in the flux. It is coming for the four it kept alive. It has not finished with them.",
+        "held_text": "Meksurg is stopped at the gate, still reciting. When its case is opened there is a fifth of the crew inside, kept, breathing.",
+        "lost_text": "Meksurg walks into {name:fer} with great gentleness, and takes its patients home.",
+        "met_text": "{Who} stops Meksurg on the flats. In its case, when it is opened: one more of the crew, kept, breathing.",
+        "on_held": [
+          {
+            "people": 1,
+            "stock": {
+              "lore": 4,
+              "dread": -3
+            }
+          },
+          {
+            "rise": "rescued"
+          }
+        ],
+        "on_met": [
+          {
+            "people": 1,
+            "stock": {
+              "lore": 4,
+              "dread": -3
+            }
+          },
+          {
+            "rise": "rescued"
+          }
+        ],
+        "on_lost": [
+          {
+            "people": -1,
+            "stock": {
+              "dread": 5
+            }
+          }
+        ],
+        "moves": {
+          "feint": 3,
+          "brace": 1,
+          "charge": 1
+        },
+        "habit": "Meksurg cuts where the body is weakest. It was built to find the place."
+      },
+      "grexs": {
+        "name": "Grexs",
+        "if": "food >= 28 and turn >= 4 and not deep",
+        "chance": 0.15,
+        "warn": 1,
+        "strength": "2 + food / 8",
+        "text": "The flats to the south are shining. Grexs: a slow bright slick that smells food through stone, and the fuller the pits, the more of it there is.",
+        "held_text": "The grexs dry on the wall to a crust. Salted, it keeps. Nobody asks twice what it is.",
+        "lost_text": "The grexs go over the wall like weather and down into the store-pits, and are a long time leaving.",
+        "on_held": [
+          {
+            "stock": {
+              "food": 3,
+              "lore": 1
+            }
+          }
+        ],
+        "on_lost": [
+          {
+            "stock": {
+              "food": "-food / 2",
+              "dread": 2
+            }
+          }
+        ],
+        "wants": "after the store-pits",
+        "moves": {
+          "brace": 3,
+          "feint": 1
+        },
+        "habit": "A grex does not attack. It arrives, all along the wall at once, and leans."
+      },
+      "bugrats": {
+        "name": "Bugrats",
+        "if": "lair_wreck >= 3",
+        "chance": "0.1 + lair_wreck / 30",
+        "from": "wreck",
+        "strength": "1 + lair_wreck",
+        "field": "might",
+        "hurt": 1,
+        "wants": "after iron",
+        "trains": "might",
+        "text": "A carpet of bugrats is moving from the {name:ship} toward {name:fer}. They eat iron, and there is iron here.",
+        "held_text": "The bugrats break on the wall and go round, and take the nails out of the far gate in passing.",
+        "lost_text": "The bugrats go through {name:fer} in an hour. Every blade is thinner after, and the forge-store is filings.",
+        "met_text": "{Who} fires the dry flats ahead of the bugrats. Most of them turn.",
+        "on_held": [
+          {
+            "lair": {
+              "wreck": -1
+            }
+          }
+        ],
+        "on_met": [
+          {
+            "lair": {
+              "wreck": -2
+            }
+          }
+        ],
+        "on_lost": [
+          {
+            "stock": {
+              "metal": "-metal / 2",
+              "dread": 2
+            }
+          }
+        ],
+        "moves": {
+          "charge": 5,
+          "feint": 1
+        },
+        "habit": "Bugrats do not circle and do not wait. There are only more of them."
       }
     },
     "fail_if": "people < 3",
@@ -3021,7 +3610,28 @@
       {
         "say": "Nobody is left who has the tune of {who}'s song. The words are remembered, here and there."
       }
-    ]
+    ],
+    "battle": {
+      "lanes": {
+        "gate": "the gate",
+        "wall": "the long wall",
+        "scarp": "the scarp side"
+      },
+      "lanes_away": {
+        "road": "the road",
+        "high": "the high ground",
+        "low": "the low ground"
+      },
+      "scout": "clamp(0.2 + 0.3 * lamp, 0, 0.9)",
+      "lead": "Take the field yourself: the lanes, round by round",
+      "leave": "Leave it to the captains",
+      "reserve_name": "The reserve",
+      "art": {
+        "name": "Startalk",
+        "if": "flux >= 2 and not interrupted",
+        "text": "Speak to the sky over one lane, once. What comes down it comes thinner. It is noticed."
+      }
+    }
   },
   "great": {
     "like": "fer",
@@ -3903,6 +4513,117 @@
         "if": "turn > 0 and turn % 22 == 0",
         "role": "story",
         "text": "A generation has gone by. Those who speak for {name:fer} now were children when the last speakers took the wall."
+      },
+      {
+        "id": "moth",
+        "if": "(lair_salt >= 7 or burned) and turn >= 6",
+        "role": "warning",
+        "text": "Over {name:salt} at dusk something opens like a hand: wings the colour of the Stair, as wide as the hold. The nests were never the lair. They were laid by it. It turns, slowly, toward the brightest thing on the flats.",
+        "do": [
+          {
+            "set": "moth_seen",
+            "stock": {
+              "dread": 5
+            }
+          },
+          {
+            "threat": "moth"
+          }
+        ]
+      },
+      {
+        "id": "moth_again",
+        "once": false,
+        "if": "moth_seen and not moth_dead and turn % 6 == 0",
+        "chance": 0.5,
+        "role": "warning",
+        "text": "The Lair-moth is over the flats again.",
+        "do": [
+          {
+            "threat": "moth"
+          }
+        ]
+      },
+      {
+        "id": "chimes",
+        "if": "diggings >= 1 and turn >= 6",
+        "chance": 0.3,
+        "role": "warning",
+        "text": "The diggers will not go under the oldest hull any more. Down there is a rack of long pale rods, hung like a rib-cage, and they are ringing, though nothing strikes them. The singers have a name for it: the Marrow Chimes.",
+        "do": [
+          {
+            "set": "chimes",
+            "stock": {
+              "dread": 3
+            }
+          }
+        ]
+      },
+      {
+        "id": "chimes_make",
+        "once": false,
+        "if": "chimes and not stilled and not tuned and turn % 4 == 0",
+        "chance": 0.5,
+        "role": "warning",
+        "text": "The Chimes ring a long figure, twice. By morning a new track leads away from {name:scrap}.",
+        "do": [
+          {
+            "threat": "chimeborn"
+          }
+        ]
+      },
+      {
+        "id": "interruptor",
+        "if": "turn >= 8 and startalk and opened >= 1",
+        "chance": 0.3,
+        "role": "warning",
+        "text": "A door of the nine stood open too long. Something has come out that is not the Tread.",
+        "do": [
+          {
+            "threat": "interruptor"
+          }
+        ]
+      },
+      {
+        "id": "blinder",
+        "if": "dread >= 30 and turn >= 12",
+        "role": "warning",
+        "text": "The blinders have stopped coming. The herders say that is worse.",
+        "do": [
+          {
+            "threat": "blinder"
+          }
+        ]
+      },
+      {
+        "id": "meksurg",
+        "if": "s_crew and turn >= 6",
+        "chance": 0.3,
+        "role": "warning",
+        "text": "The four from the crew deck will not go near the {name:ship} again. Asked why, one of them says a name. Meksurg. It kept them alive in there. Nobody had asked it to stop.",
+        "do": [
+          {
+            "stock": {
+              "dread": 3
+            }
+          },
+          {
+            "threat": "meksurg"
+          }
+        ]
+      },
+      {
+        "id": "bugrats",
+        "if": "lair_wreck >= 2",
+        "role": "warning",
+        "text": "What came out of the cargo hold with the plate was eggs. Bugrats, the castaways call them: ship's vermin, and here each brood is a little unlike the last. They eat iron.",
+        "do": [
+          {
+            "stock": {
+              "dread": 2
+            }
+          }
+        ]
       }
     ],
     "threats": {

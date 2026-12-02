@@ -1,5 +1,5 @@
 {
   "repo": "https://github.com/eryxgames/CLIo",
   "ref": "main",
-  "needs": "def song_env"
+  "needs": "def battle_open"
 }
