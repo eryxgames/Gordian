@@ -59,10 +59,27 @@ def fits(folder, needs):
     return False
 
 
+def newest(repo, ref):
+    """The commit a branch or tag stands at now, asked of GitHub: the site's zip of a branch can be
+    some minutes behind a push, a commit's zip never is. The ref itself where it cannot be asked."""
+    from urllib.request import Request, urlopen
+    host = "https://github.com/"
+    if not repo.startswith(host):
+        return ref
+    try:
+        ask = Request("https://api.github.com/repos/%s/commits/%s" % (repo[len(host):], ref),
+                      headers={"Accept": "application/vnd.github.sha", "User-Agent": "gordian-play"})
+        with urlopen(ask, timeout=15) as r:
+            sha = r.read().decode("ascii", "replace").strip()
+        return sha if len(sha) == 40 and all(c in "0123456789abcdef" for c in sha) else ref
+    except Exception:
+        return ref
+
+
 def by_zip(repo, ref, target):
     """The engine as a zip from the repository's site: no git needed."""
     from urllib.request import urlopen
-    url = os.environ.get("GORDIAN_CLIO_ZIP") or "%s/archive/%s.zip" % (repo, ref)
+    url = os.environ.get("GORDIAN_CLIO_ZIP") or "%s/archive/%s.zip" % (repo, newest(repo, ref))
     with urlopen(url, timeout=60) as r:
         blob = r.read()
     tmp = target + ".part"
@@ -107,9 +124,15 @@ def engine(update=False, given=None):
                 sys.exit("The engine could not be fetched.\n  as a zip: %s\n  by git:   %s\n"
                          "Get CLIo yourself (%s) and run:  python play.py --engine PATH-TO-CLIo"
                          % (zip_error, git_error, repo))
+        if not fits(target, needs):                  # the zip of a branch can lag a push: git has it as it is
+            try:
+                by_git(repo, ref, target)
+            except Exception:
+                pass
         if not fits(target, needs):
             sys.exit("CLIo %s was fetched, but it is older than this game needs (its realms lack '%s').\n"
-                     "Set a newer \"ref\" in engine.json, or use:  python play.py --engine PATH-TO-CLIo" % (ref, needs))
+                     "If CLIo was pushed a moment ago, its download may not have caught up: try again in a few minutes.\n"
+                     "Or set a newer \"ref\" in engine.json, or use:  python play.py --engine PATH-TO-CLIo" % (ref, needs))
     return target
 
 
