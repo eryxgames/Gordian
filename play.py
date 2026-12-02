@@ -29,7 +29,7 @@ def say(text):
 
 
 def wanted():
-    """What engine.json asks for: where CLIo is, which version, and a word its realm.py must have."""
+    """What engine.json asks for: where CLIo is, which version, and a word its realms must have."""
     try:
         with open(os.path.join(HERE, "engine.json"), encoding="utf-8") as f:
             blob = json.load(f)
@@ -45,11 +45,18 @@ def fits(folder, needs):
         return False
     if not needs:
         return True
-    try:
-        with open(os.path.join(folder, "engine", "realm.py"), encoding="utf-8") as f:
-            return needs in f.read()
-    except OSError:
-        return False
+    parts = os.path.join(folder, "engine", "realms")       # CLIo's realms: one file once, a folder of parts now
+    files = [os.path.join(folder, "engine", "realm.py")]
+    if os.path.isdir(parts):
+        files += [os.path.join(parts, name) for name in sorted(os.listdir(parts)) if name.endswith(".py")]
+    for path in files:
+        try:
+            with open(path, encoding="utf-8") as f:
+                if needs in f.read():
+                    return True
+        except OSError:
+            pass
+    return False
 
 
 def by_zip(repo, ref, target):
