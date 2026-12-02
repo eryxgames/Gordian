@@ -98,6 +98,9 @@ hero's second title, or taught by one hero to another (`teach vey drill gram`). 
 sends two households from the works to walk with a hero as his spears; a strider gentled or
 called in waits at the gate, and `give strider gram` gives it.
 
+Enter alone opens the orders; Left or Esc on their first page closes them. When the game ends,
+each hero gets a line of song for what that hero did (`songs` says them as they stand).
+
 ## The world, in short
 
 - **Er** is a real double star in Lyra, 49 light-years from here: HD 176051, a G-type star

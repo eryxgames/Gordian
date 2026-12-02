@@ -268,7 +268,7 @@
       "watch": {
         "name": "Watch",
         "show": true,
-        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + 2 * drill + muster * idle + shipword * 2 * relics"
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + 2 * drill + muster * idle + shipword * 2 * relics + 3 * beasts"
       },
       "relics": "lamp + pump",
       "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1) * clamp(1 - 0.15 * craft, 0.4, 1) * (0.5 if soothe else 1)",
@@ -849,6 +849,9 @@
                   "sidearm": 1
                 },
                 "set": "s_crew"
+              },
+              {
+                "rise": "crew"
               }
             ],
             "fail_say": "Someone is in there. They will not open to {who}'s voice."
@@ -1081,7 +1084,7 @@
         "tasks": {
           "delve": {
             "name": "Open the next door",
-            "text": "Nine doors, one behind another. Each is harder than the last, and each has something behind it.",
+            "text": "Nine doors, one behind another. Each is harder than the last, and each has something behind it: every second door, a thing made to be carried.",
             "if": "opened < 9",
             "if_text": "All nine stand open.",
             "once": false,
@@ -1107,6 +1110,74 @@
                 "then": [
                   {
                     "teach": "doorword"
+                  }
+                ]
+              },
+              {
+                "if": "opened >= 2 and opened < 3",
+                "then": [
+                  {
+                    "gear": {
+                      "hummer": 1
+                    },
+                    "say": "On a ledge behind the second door, a stone the size of a fist, humming one note. {Who} brings it home."
+                  }
+                ]
+              },
+              {
+                "if": "opened >= 4 and opened < 5",
+                "then": [
+                  {
+                    "gear": {
+                      "glaive": 1
+                    },
+                    "say": "Behind the fourth door a blade stands upright in the floor, of the same stone as the doors. It comes away in {who}'s hand."
+                  }
+                ]
+              },
+              {
+                "if": "opened >= 6 and opened < 7",
+                "then": [
+                  {
+                    "gear": {
+                      "mantle": 1
+                    },
+                    "say": "Behind the sixth door something hangs on a peg, as if left this morning. The dust in the room does not settle near it."
+                  }
+                ]
+              },
+              {
+                "if": "opened >= 8 and opened < 9",
+                "then": [
+                  {
+                    "gear": {
+                      "crown": 1
+                    },
+                    "say": "Behind the eighth door, on a seat cut for something taller than a person: a circlet. It is warm."
+                  }
+                ]
+              },
+              {
+                "if": "opened >= 5 and opened < 6",
+                "then": [
+                  {
+                    "stock": {
+                      "metal": 8
+                    },
+                    "say": "The fifth door was a store-room once. There is worked metal in it that has not rusted."
+                  }
+                ]
+              },
+              {
+                "if": "opened >= 9",
+                "then": [
+                  {
+                    "stock": {
+                      "lore": 10,
+                      "dread": -8
+                    },
+                    "set": "ninth",
+                    "say": "The ninth door opens on a room with nothing in it but the sky, seen from underneath. Whoever built the doors built them to keep this in."
                   }
                 ]
               }
@@ -1139,6 +1210,15 @@
           "flat"
         ],
         "text": "Halves the roads over the flats."
+      },
+      "stalker": {
+        "name": "Scarp-stalker",
+        "ground": [
+          "flat",
+          "scarp",
+          "scrap"
+        ],
+        "text": "Halves every road. It chooses its rider, and not twice."
       }
     },
     "heroes": {
@@ -1152,6 +1232,13 @@
         "gear": "sidearm",
         "knows": [
           "drill"
+        ],
+        "rise": [
+          {
+            "on": "rescued",
+            "chance": 0.7,
+            "say": "Behind the leavings of what held the hull, in a locker welded shut from the inside: {name:vey}, alive, and not pleased to have been kept waiting."
+          }
         ]
       },
       "gram": {
@@ -1301,7 +1388,11 @@
           "Beastmaster"
         ],
         "learns": {
-          "2": "herdcall"
+          "2": "herdcall",
+          "3": [
+            "stalkcall",
+            "beasts"
+          ]
         }
       },
       "sen": {
@@ -1537,6 +1628,74 @@
         "learns": {
           "2": "terms"
         }
+      },
+      "sol": {
+        "name": "Sol",
+        "title": "Shipguard",
+        "titles": [
+          "Shipguard",
+          "Wall-sergeant",
+          "Shield of the hold"
+        ],
+        "might": 4,
+        "gear": "sidearm",
+        "knows": [
+          "drill"
+        ],
+        "text": "The {name:ship}'s one soldier. Nobody has yet said that the war is somewhere else.",
+        "rise": [
+          {
+            "on": "rescued",
+            "chance": 0.7,
+            "say": "Behind the leavings of what held the hull, in a locker welded shut from the inside: {name:sol}, alive, and not pleased to have been kept waiting."
+          }
+        ]
+      },
+      "kab": {
+        "name": "Kab",
+        "title": "Shipmaster",
+        "titles": [
+          "Shipmaster",
+          "Pilot of the flats",
+          "Second founder"
+        ],
+        "word": 2,
+        "craft": 1,
+        "might": 1,
+        "knows": [
+          "shipword"
+        ],
+        "text": "Master of a ship that is going nowhere. Still gives the orders of the day, to whoever is nearest.",
+        "rise": [
+          {
+            "on": "rescued",
+            "chance": 0.7,
+            "say": "Behind the leavings of what held the hull, in a locker welded shut from the inside: {name:kab}, alive, and not pleased to have been kept waiting."
+          }
+        ]
+      },
+      "chi": {
+        "name": "Chi",
+        "title": "Ship's cook",
+        "titles": [
+          "Ship's cook",
+          "Quartermaster",
+          "Chief"
+        ],
+        "craft": 1,
+        "herd": 1,
+        "word": 1,
+        "learns": {
+          "2": "larder"
+        },
+        "text": "Fed forty on a starsail. Regards the moon as a larder that bites back.",
+        "rise": [
+          {
+            "on": "crew",
+            "say": "One of the four does not go to the households. {name:chi} goes to the store-pits, looks in, and says a word nobody knows.",
+            "else_say": "The four go to the households, and the pots are better for one of them."
+          }
+        ]
       }
     },
     "workings": {
@@ -1857,6 +2016,63 @@
           }
         ],
         "learn_say": "{name:rigs} takes {who}'s word at a distance now."
+      },
+      "larder": {
+        "name": "Salt it down",
+        "verb": "make",
+        "kind": "cook's",
+        "learned": true,
+        "taught": false,
+        "taught_text": "It is done by taste, and the taste is the cook's.",
+        "if": "food >= 6",
+        "if_text": "It wants something in the pits to work with (food 6).",
+        "lasts": 2,
+        "trains": "craft",
+        "text": "What would have spoiled is made to keep. Food +4, and more the better the hand; not again for two seasons.",
+        "say": "{Who} goes through the store-pits with salt, smoke and bad language. There is more in them after than before.",
+        "do": [
+          {
+            "stock": {
+              "food": "4 + craft + herd"
+            }
+          }
+        ],
+        "learn_say": "The households have stopped asking what is in it. {Who} runs the store-pits now."
+      },
+      "stalkcall": {
+        "name": "Take a scarp-stalker",
+        "verb": "call",
+        "kind": "beastmaster's",
+        "learned": true,
+        "taught": false,
+        "taught_text": "A stalker is not called. It is argued with, and the argument is the beastmaster's.",
+        "chance": "0.15 + 0.08 * herd",
+        "tires": 1,
+        "trains": "herd",
+        "text": "Out on the scarp alone, to bring one of the long hunters in on a rope: a mount that halves every road, for whoever dares take it. It may go badly.",
+        "say": "{Who} comes down off the scarp at dusk, walking, with a scarp-stalker walking behind, and the rope slack between them.",
+        "do": [
+          {
+            "stable": {
+              "stalker": 1
+            }
+          }
+        ],
+        "fail_say": "{Who} comes home at dusk with a length of chewed rope.",
+        "learn_say": "There is no beast on the flats that will not come to {who}. There is one on the scarp that might."
+      },
+      "beasts": {
+        "name": "Beasts at the gate",
+        "verb": "call",
+        "kind": "beastmaster's",
+        "learned": true,
+        "taught": false,
+        "taught_text": "They stand for one voice.",
+        "lasts": 2,
+        "trains": "herd",
+        "text": "The striders and the hounds of the hold, set before the gate and told to stay. Watch +3 for two seasons.",
+        "say": "{Who} sets the beasts before the gate. They stay. Things on the flats see them there and think again.",
+        "learn_say": "The beasts of the hold stand where {who} puts them."
       }
     },
     "gear": {
@@ -1886,6 +2102,29 @@
         "name": "Scarp-plate",
         "might": 3,
         "text": "Bloom-iron plate over rings. Might +3."
+      },
+      "hummer": {
+        "name": "Humming stone",
+        "flux": 1,
+        "song": 1,
+        "text": "From behind the second door. It keeps a note. Flux +1, song +1."
+      },
+      "glaive": {
+        "name": "Door-glaive",
+        "might": 3,
+        "text": "From behind the fourth door: a blade of the stone the doors are made of. Might +3."
+      },
+      "mantle": {
+        "name": "Still-mantle",
+        "might": 2,
+        "flux": 2,
+        "text": "From behind the sixth door. The air stands still round whoever wears it. Might +2, flux +2."
+      },
+      "crown": {
+        "name": "Listening crown",
+        "flux": 3,
+        "word": 1,
+        "text": "From behind the eighth door. It hears the sky before the sky speaks. Flux +3, word +1."
       }
     },
     "events": [
@@ -1909,7 +2148,7 @@
         "choices": [
           {
             "text": "Open the gate. Take the {name:perds} in, and what they carry.",
-            "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it. One of them, {name:vey}, asks for a spear and a place on the wall.",
+            "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it.",
             "do": [
               {
                 "people": 2,
@@ -1922,7 +2161,26 @@
                 "set": "perds"
               },
               {
-                "hero": "vey"
+                "random": [
+                  [
+                    {
+                      "hero": "vey",
+                      "say": "One of them, {name:vey}, asks for a spear and a place on the wall."
+                    }
+                  ],
+                  [
+                    {
+                      "hero": "sol",
+                      "say": "One of them, {name:sol}, has walked the wall twice before anybody thinks to ask who that is."
+                    }
+                  ],
+                  [
+                    {
+                      "hero": "kab",
+                      "say": "One of them, {name:kab}, asks who commands here, and on being told, nods, as one master to another."
+                    }
+                  ]
+                ]
               }
             ]
           },
@@ -2383,6 +2641,9 @@
             "stock": {
               "dread": -2
             }
+          },
+          {
+            "rise": "rescued"
           }
         ],
         "moves": {
@@ -2682,7 +2943,85 @@
       "text": "Households who leave the works to walk with a hero: might +1 for each, wherever the hero goes. They join and leave at {name:fer}.",
       "if_text": "Nobody would follow {who} yet. A deed or two first.",
       "lost_text": "One of the spears who walked with {who} is not among those who come home."
-    }
+    },
+    "songs_name": "What the next generation sings",
+    "fallen_word": "on the count",
+    "songs": [
+      {
+        "of": "chi",
+        "if": "stood and level >= 3",
+        "say": "The {name:ship}'s cook ended as Chief of a hold on a moon. The song is sung at table, with the mouth full, as {who} would have had it."
+      },
+      {
+        "of": "kab",
+        "if": "stood",
+        "say": "{Who} never stopped being master of the {name:ship}. In the song, it flies."
+      },
+      {
+        "of": "sol",
+        "if": "fell",
+        "say": "{Who} was a soldier a long way from the war, and found one. They sing it standing."
+      },
+      {
+        "if": "fell and won >= 2",
+        "say": "{Who} stood in the road until the road was safe, and then a little longer. Gate-posts are named for {who}."
+      },
+      {
+        "if": "fell and deeds < 1",
+        "say": "{Who} went out once. The song is short. They sing it anyway, quickly, between better ones."
+      },
+      {
+        "if": "fell and failed >= 2",
+        "say": "{Who} knocked at every door on the moon, and one of them answered."
+      },
+      {
+        "if": "fell",
+        "say": "{Who} is on the count, and the count is sung through every Deep."
+      },
+      {
+        "if": "stood and won >= 3",
+        "say": "What walks out of the dark learned {who}'s name before it learned to go round. Children are given the name now, to make them brave or to make them eat."
+      },
+      {
+        "if": "stood and taught >= 1 and learned >= 2",
+        "say": "{Who} is sung as a teacher, which {who} would have hated. The verses are long and the young skip them."
+      },
+      {
+        "if": "stood and bled >= 2",
+        "say": "{Who} led spears out and came home with fewer. The song does not say how many. The households do."
+      },
+      {
+        "if": "stood and hurts >= 3",
+        "say": "{Who} was carried home so often that the litter is in the song, and has more verses."
+      },
+      {
+        "if": "stood and workings >= 6",
+        "say": "{Who} spoke to the sky, and the sky, that once, kept its voice down. It is the one song they sing quietly."
+      },
+      {
+        "if": "stood and tasks >= 5",
+        "say": "There is no place on the map {who} did not go and bring something back from. The song is mostly a list. It is a good list."
+      },
+      {
+        "if": "stood and failed > tasks",
+        "say": "{Who} tried everything, and the hold stood regardless. The song is fond, and has a chorus everybody knows."
+      },
+      {
+        "if": "stood and deeds < 1",
+        "say": "{Who} was there the whole time. Somebody has to be. The song says so in one line, and it scans."
+      },
+      {
+        "if": "stood",
+        "say": "{Who} stood with {name:fer} to the end of it, and is sung with it."
+      },
+      {
+        "if": "deeds >= 4",
+        "say": "The hold did not stand. They sing {who} on the {name:gird} road, walking east, to keep in step."
+      },
+      {
+        "say": "Nobody is left who has the tune of {who}'s song. The words are remembered, here and there."
+      }
+    ]
   },
   "great": {
     "like": "fer",
@@ -3134,7 +3473,7 @@
         "choices": [
           {
             "text": "Open the gate. Take the {name:perds} in, and what they carry.",
-            "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it. One of them, {name:vey}, asks for a spear and a place on the wall.",
+            "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it.",
             "do": [
               {
                 "people": 2,
@@ -3147,7 +3486,26 @@
                 "set": "perds"
               },
               {
-                "hero": "vey"
+                "random": [
+                  [
+                    {
+                      "hero": "vey",
+                      "say": "One of them, {name:vey}, asks for a spear and a place on the wall."
+                    }
+                  ],
+                  [
+                    {
+                      "hero": "sol",
+                      "say": "One of them, {name:sol}, has walked the wall twice before anybody thinks to ask who that is."
+                    }
+                  ],
+                  [
+                    {
+                      "hero": "kab",
+                      "say": "One of them, {name:kab}, asks who commands here, and on being told, nods, as one master to another."
+                    }
+                  ]
+                ]
               }
             ]
           },

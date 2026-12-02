@@ -102,6 +102,17 @@ one for each level above the first, three at most. Might +1 each. When the hero 
 hurt, one of them may be lost. **The stable**: a strider gentled at the Vent-palms, or called
 in, waits at the gate for whoever takes it (`give strider gram`).
 
+**Behind the Nine Doors** (all **offered**): the second, a humming stone (flux +1, song +1); the
+third, the door-word; the fourth, a door-glaive (might +3); the fifth, worked metal; the sixth, a
+still-mantle (might +2, flux +2); the eighth, a listening crown (flux +3, word +1); the ninth, the
+sky seen from underneath (lore, and dread falls). **The Beastmaster** (Bry's third title) can take
+a **scarp-stalker**, a mount that halves every road, and set **beasts at the gate** (watch +3).
+
+**The songs** (`songs` in `realms.json`): when the game ends, each hero is given one line, chosen
+by what that hero did: stood in the road, was carried home too often, taught, tried everything,
+or was simply there. Eighteen lines, the grand ones first; all **offered**. `songs` at the prompt
+says them as they would be now.
+
 ## Heroes
 
 Fer begins with none. Each hero's `rise` in `realms.json` says what brings him out of the
@@ -109,7 +120,7 @@ households, and while there is no hero at all the first fitting success always d
 strengths from the start; a strength grows by one with every third use of it (a fight, a delve,
 a trade), and a hero's title changes as his deeds mount. Fer keeps five heroes; when one is lost
 another can come, and while the roster is full the same occasions better a household instead.
-Ilka, Sen, Vey, Ka, Hor, Nak, Gram: **set** (the names). Oan, Tesh, Bry, Dru: **offered**. Who
+Ilka, Sen, Vey, Ka, Hor, Nak, Gram, Sol, Kab, Chi: **set** (the names). Oan, Tesh, Bry, Dru: **offered**. Who
 each is, the titles, and every number: in the game, open to change.
 
 | Hero | Titles | Strengths | Comes |
@@ -119,7 +130,10 @@ each is, the titles, and every number: in the game, open to change.
 | Bry | Herder, Drover, Beastmaster | herd 2, might 2; a tide-strider | the vent-palms built; the households growing in an Ember |
 | Sen | Startalker, Skyspeaker, Stormcaller | might 1, flux 2, song 1 | a finding learned; a flux storm; the singers' lodge built |
 | Ilka | Rider, Outrider, Road-captain | might 3, herd 1; a scarab | a trade with the Rigs riders; the households growing; hulk-houses built |
-| Vey | Starsailor | might 2, craft 1; a tide-strider, a sidearm | if the castaways of the starsail are taken in |
+| Vey | Starsailor | might 2, craft 1; a tide-strider, a sidearm; boarding drill | one of three who may step forward if the castaways are taken in; or found when the Erebus is taken back |
+| Sol | Shipguard, Wall-sergeant, Shield of the hold | might 4; a sidearm; boarding drill | as Vey |
+| Kab | Shipmaster, Pilot of the flats, Second founder | word 2, craft 1, might 1; the ship-word | as Vey |
+| Chi | Ship's cook, Quartermaster, Chief | craft 1, herd 1, word 1; learns "Salt it down" | found alive on the Erebus's crew deck |
 | Ka | Startalker, Skyspeaker, Stormcaller | flux 3; "the ring-child" until the name is earned | the startalkers' ring built; a flux storm once there is a lodge |
 | Dru | Smith, Ironwright, Relic-smith | craft 2, might 2 | the forge built; the metal store full |
 | Hor | Rider, Outrider, Road-captain | might 3, word 1; a scarab | beaten in the ring at Rigs; a trade there; a threat stopped on the road |
