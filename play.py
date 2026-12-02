@@ -59,18 +59,62 @@ def fits(folder, needs):
     return False
 
 
+def clear(path):
+    """A folder gone, whatever is in it. (What git writes is read-only, and Windows will not delete a
+    read-only file until it is made writable; a folder left half there stops the next fetch.)"""
+    import stat
+
+    def again(func, where, _exc):
+        for p in (os.path.dirname(where), where):
+            try:
+                os.chmod(p, stat.S_IRWXU)
+            except OSError:
+                pass
+        func(where)
+    if not os.path.lexists(path):
+        return
+    try:
+        if sys.version_info >= (3, 12):
+            shutil.rmtree(path, onexc=again)
+        else:
+            shutil.rmtree(path, onerror=again)
+    except OSError:
+        pass
+    if os.path.lexists(path):                        # still there (a file in it is open somewhere): out of the way
+        aside = "%s.old-%d" % (path, os.getpid())
+        try:
+            os.rename(path, aside)
+        except OSError:
+            raise OSError("the old engine in %s could not be removed: close what is using it, or delete "
+                          "the .clio folder yourself, and run this again" % path)
+
+
+def fetched(url):
+    """What is at an address. By Python; and where Python does not trust the site's certificate (some
+    Windows set-ups, some proxies), by the system's own curl, which asks the system."""
+    from urllib.request import urlopen
+    try:
+        with urlopen(url, timeout=60) as r:
+            return r.read()
+    except Exception as first:
+        curl = shutil.which("curl")
+        if not curl or not url.startswith("https://"):
+            raise
+        try:
+            return subprocess.check_output([curl, "-fsSL", "--max-time", "120", url], stderr=subprocess.DEVNULL)
+        except Exception:
+            raise first
+
+
 def newest(repo, ref):
     """The commit a branch or tag stands at now, asked of GitHub: the site's zip of a branch can be
     some minutes behind a push, a commit's zip never is. The ref itself where it cannot be asked."""
-    from urllib.request import Request, urlopen
     host = "https://github.com/"
     if not repo.startswith(host):
         return ref
     try:
-        ask = Request("https://api.github.com/repos/%s/commits/%s" % (repo[len(host):], ref),
-                      headers={"Accept": "application/vnd.github.sha", "User-Agent": "gordian-play"})
-        with urlopen(ask, timeout=15) as r:
-            sha = r.read().decode("ascii", "replace").strip()
+        blob = json.loads(fetched("https://api.github.com/repos/%s/commits/%s" % (repo[len(host):], ref)).decode("utf-8"))
+        sha = str(blob.get("sha") or "")
         return sha if len(sha) == 40 and all(c in "0123456789abcdef" for c in sha) else ref
     except Exception:
         return ref
@@ -78,12 +122,10 @@ def newest(repo, ref):
 
 def by_zip(repo, ref, target):
     """The engine as a zip from the repository's site: no git needed."""
-    from urllib.request import urlopen
     url = os.environ.get("GORDIAN_CLIO_ZIP") or "%s/archive/%s.zip" % (repo, newest(repo, ref))
-    with urlopen(url, timeout=60) as r:
-        blob = r.read()
+    blob = fetched(url)
     tmp = target + ".part"
-    shutil.rmtree(tmp, ignore_errors=True)
+    clear(tmp)
     with zipfile.ZipFile(io.BytesIO(blob)) as z:
         top = {n.split("/")[0] for n in z.namelist() if n.strip("/")}
         for n in z.namelist():                       # nothing may land outside the folder
@@ -91,16 +133,19 @@ def by_zip(repo, ref, target):
                 raise ValueError("a strange path in the zip: %s" % n)
         z.extractall(tmp)
     inner = os.path.join(tmp, top.pop()) if len(top) == 1 else tmp
-    shutil.rmtree(target, ignore_errors=True)
+    clear(target)
     shutil.move(inner, target)
-    shutil.rmtree(tmp, ignore_errors=True)
+    clear(tmp)
 
 
 def by_git(repo, ref, target):
     """The engine by git, where the zip could not be had."""
-    shutil.rmtree(target, ignore_errors=True)
-    subprocess.check_call(["git", "clone", "--quiet", "--depth", "1", "--branch", ref, repo, target])
-    shutil.rmtree(os.path.join(target, ".git"), ignore_errors=True)    # a plain folder: not a repository in yours
+    tmp = target + ".part"                          # beside it first: the old one goes only when the new one is here
+    clear(tmp)
+    subprocess.check_call(["git", "clone", "--quiet", "--depth", "1", "--branch", ref, repo, tmp])
+    clear(os.path.join(tmp, ".git"))                # a plain folder: not a repository in yours
+    clear(target)
+    shutil.move(tmp, target)
 
 
 def engine(update=False, given=None):
