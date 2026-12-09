@@ -131,6 +131,13 @@ a **scarp-stalker**, a mount that halves every road, and set **beasts at the gat
 (the gate, the long wall, the scarp side; away from Fer the road, the high ground, the low
 ground). `fights stands` goes back to a stand each round; `fights auto` leaves it to the captains.
 
+**The reckoning** (`reckoning`, `legacy` in `realms.json`): the game ends on cards - the numbers,
+then "What it left behind": a line for each thing the player's doings changed (the Erds' children
+on the wall, the Salt Stair quiet or fuller, the Chimes stilled, retuned or still making, the
+Erebus's hold sealed or gone to the bugrats, the doors, the count in clay, the lamp, the dread),
+then the songs. Nineteen lines in the short game, three more in the Great Year; all **offered**.
+The six great fights have a `herald`: a card before the fight, and battle music.
+
 **The songs** (`songs` in `realms.json`): when the game ends, each hero is given one line, chosen
 by what that hero did: stood in the road, was carried home too often, taught, tried everything,
 or was simply there. Eighteen lines, the grand ones first; all **offered**. `songs` at the prompt

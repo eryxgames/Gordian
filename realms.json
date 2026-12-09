@@ -3078,7 +3078,18 @@
           "feint": 1,
           "brace": 1
         },
-        "habit": "Everything that walks is in it. Mostly it comes on."
+        "habit": "Everything that walks is in it. Mostly it comes on.",
+        "herald": {
+          "title": "The Nearing",
+          "button": "To the wall",
+          "music": {
+            "generate": {
+              "mood": "battle",
+              "seed": "nearing"
+            }
+          },
+          "stake": "Everything that lives or walks is coming to the last lit place. If the wall stands through this, it stands for sixty years."
+        }
       },
       "tread": {
         "name": "The Tread",
@@ -3127,7 +3138,18 @@
           "feint": 2,
           "charge": 1
         },
-        "habit": "Nobody alive has seen what the Tread does."
+        "habit": "Nobody alive has seen what the Tread does.",
+        "herald": {
+          "title": "The Tread",
+          "button": "Stand",
+          "music": {
+            "generate": {
+              "mood": "dark",
+              "seed": "tread"
+            }
+          },
+          "stake": "It comes for whoever speaks to the sky, and it has come back before."
+        }
       },
       "moth": {
         "name": "The Lair-moth",
@@ -3187,7 +3209,18 @@
           "charge": 1,
           "brace": 1
         },
-        "habit": "The Lair-moth goes to whatever is brightest, and comes at it from the dark side."
+        "habit": "The Lair-moth goes to whatever is brightest, and comes at it from the dark side.",
+        "herald": {
+          "title": "The Lair-moth",
+          "button": "Light the fires",
+          "music": {
+            "generate": {
+              "mood": "battle",
+              "seed": "moth"
+            }
+          },
+          "stake": "If it settles on {name:fer}, the lights go out. If it burns here, {name:salt} is quiet for good."
+        }
       },
       "chimeborn": {
         "name": "A chime-born",
@@ -3282,7 +3315,18 @@
           "brace": 4,
           "charge": 1
         },
-        "habit": "The Interruptor stands. Startalk is nothing against it: only hands."
+        "habit": "The Interruptor stands. Startalk is nothing against it: only hands.",
+        "herald": {
+          "title": "The Interruptor",
+          "button": "Pull it down",
+          "music": {
+            "generate": {
+              "mood": "tense",
+              "seed": "interruptor"
+            }
+          },
+          "stake": "No startalk will answer here. This is for hands."
+        }
       },
       "blinders": {
         "name": "Blinders",
@@ -3353,7 +3397,18 @@
           "feint": 3,
           "charge": 2
         },
-        "habit": "Nothing is known of the Blinder. That is what it is."
+        "habit": "Nothing is known of the Blinder. That is what it is.",
+        "herald": {
+          "title": "The Blinder",
+          "button": "Hold the line",
+          "music": {
+            "generate": {
+              "mood": "dark",
+              "seed": "blinder"
+            }
+          },
+          "stake": "Nothing of it will be seen on the field: only what the lamp picks out."
+        }
       },
       "meksurg": {
         "name": "Meksurg",
@@ -3406,7 +3461,18 @@
           "brace": 1,
           "charge": 1
         },
-        "habit": "Meksurg cuts where the body is weakest. It was built to find the place."
+        "habit": "Meksurg cuts where the body is weakest. It was built to find the place.",
+        "herald": {
+          "title": "Meksurg",
+          "button": "Stop it",
+          "music": {
+            "generate": {
+              "mood": "tense",
+              "seed": "meksurg"
+            }
+          },
+          "stake": "It has come for the four it kept alive. There may be another still inside it."
+        }
       },
       "grexs": {
         "name": "Grexs",
@@ -3832,7 +3898,128 @@
           }
         ]
       }
-    }
+    },
+    "reckoning": {
+      "won": "{name:fer} stood",
+      "lost": "{name:fer} fell",
+      "button": "Go on",
+      "rows": [
+        {
+          "name": "Doors of the nine opened",
+          "value": "opened",
+          "of": "9"
+        },
+        {
+          "name": "Lore kept",
+          "value": "lore"
+        },
+        {
+          "name": "Dread, at the end",
+          "value": "dread"
+        },
+        {
+          "name": "The lair on the Stair",
+          "value": "lair_salt"
+        },
+        {
+          "name": "Old devices still awake",
+          "value": "relics"
+        }
+      ]
+    },
+    "legacy_name": "What it left behind",
+    "legacy": [
+      {
+        "if": "erds",
+        "say": "There are children of the {name:erds} on the wall now, born here, who have never worn a mask, and who say 'the drift' as if it were a word for home.",
+        "tone": "good"
+      },
+      {
+        "if": "erebus and not erds",
+        "say": "The castaways were sent from the gate. Somewhere on the flats is a hold that owes {name:fer} nothing.",
+        "tone": "dim"
+      },
+      {
+        "if": "moth_dead",
+        "say": "{Name:salt} is quiet. Flat-runners nest in it.",
+        "tone": "good"
+      },
+      {
+        "if": "moth_seen and not moth_dead",
+        "say": "The Lair-moth is still over the flats on bright nights, and {name:fer} keeps its lamps low.",
+        "tone": "hot"
+      },
+      {
+        "if": "not moth_seen and lair_salt >= 5",
+        "say": "{Name:salt} was left to itself, and it is fuller than it was.",
+        "tone": "warn"
+      },
+      {
+        "if": "stilled",
+        "say": "The Marrow Chimes hang wedged and silent. Nothing new walks out of {name:scrap}, and no old device has spoken since."
+      },
+      {
+        "if": "tuned",
+        "say": "The last thing the Chimes made stands at the gate, facing out. Children hang it with palm on feast days.",
+        "tone": "good"
+      },
+      {
+        "if": "chimes and not stilled and not tuned",
+        "say": "Under the oldest hull the Marrow Chimes are still ringing, and still making.",
+        "tone": "hot"
+      },
+      {
+        "if": "sealed",
+        "say": "The hold of the {name:ship} is welded shut. On still nights there is a sound in it like rain."
+      },
+      {
+        "if": "s_hold and not sealed",
+        "say": "The bugrats have the {name:ship} now, and each brood is stranger than the last.",
+        "tone": "warn"
+      },
+      {
+        "if": "interrupted",
+        "say": "The Interruptor still stands among the vent-palms. Nobody in the march has heard the sky answer in years.",
+        "tone": "hot"
+      },
+      {
+        "if": "ninth",
+        "say": "The ninth door stands open on the sky seen from underneath, and the singers have begun a count of what passes there.",
+        "tone": "good"
+      },
+      {
+        "if": "opened >= 1 and not ninth",
+        "say": "Some of the nine doors stand open. The rest are for somebody's grandchildren."
+      },
+      {
+        "if": "tablets",
+        "say": "The count is in clay now. It will outlast the singers who keep it.",
+        "tone": "good"
+      },
+      {
+        "if": "ring",
+        "say": "{Name:fer} has startalkers of its own, and a ring for them to stand in."
+      },
+      {
+        "if": "relics >= 1",
+        "say": "A lamp still burns over the gate without oil. The next generation will have to decide what it draws."
+      },
+      {
+        "if": "fallen >= 1",
+        "say": "There are names on the count that were alive when this began.",
+        "tone": "dim"
+      },
+      {
+        "if": "dread >= 30",
+        "say": "The dread did not lift with the {name:near}. It is in the lullabies.",
+        "tone": "hot"
+      },
+      {
+        "if": "dread < 10",
+        "say": "People sleep, in {name:fer}.",
+        "tone": "good"
+      }
+    ]
   },
   "great": {
     "like": "fer",
@@ -4954,6 +5141,112 @@
         "text": "The eighty-eighth season ends. {Name:fer} has stood from one {name:near} to the next."
       }
     ],
-    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 4 * opened + 10 * delved + 6 * (lair_salt < 1) + 5 * vault + 15 * (polis + republic) + 5 * cores + 10 * pacts + 4 * (arsenal + council + aqueduct)"
+    "score": "people * 10 + 4 * works + lore + 10 * (tablets + canals + mycel + ironwork + skyreading + startalk + stillroom) + 15 * relics + 8 * heroes - 5 * fallen + 3 * (wallhands + keepers) + 4 * opened + 10 * delved + 6 * (lair_salt < 1) + 5 * vault + 15 * (polis + republic) + 5 * cores + 10 * pacts + 4 * (arsenal + council + aqueduct)",
+    "legacy": [
+      {
+        "if": "erds",
+        "say": "There are children of the {name:erds} on the wall now, born here, who have never worn a mask, and who say 'the drift' as if it were a word for home.",
+        "tone": "good"
+      },
+      {
+        "if": "erebus and not erds",
+        "say": "The castaways were sent from the gate. Somewhere on the flats is a hold that owes {name:fer} nothing.",
+        "tone": "dim"
+      },
+      {
+        "if": "moth_dead",
+        "say": "{Name:salt} is quiet. Flat-runners nest in it.",
+        "tone": "good"
+      },
+      {
+        "if": "moth_seen and not moth_dead",
+        "say": "The Lair-moth is still over the flats on bright nights, and {name:fer} keeps its lamps low.",
+        "tone": "hot"
+      },
+      {
+        "if": "not moth_seen and lair_salt >= 5",
+        "say": "{Name:salt} was left to itself, and it is fuller than it was.",
+        "tone": "warn"
+      },
+      {
+        "if": "stilled",
+        "say": "The Marrow Chimes hang wedged and silent. Nothing new walks out of {name:scrap}, and no old device has spoken since."
+      },
+      {
+        "if": "tuned",
+        "say": "The last thing the Chimes made stands at the gate, facing out. Children hang it with palm on feast days.",
+        "tone": "good"
+      },
+      {
+        "if": "chimes and not stilled and not tuned",
+        "say": "Under the oldest hull the Marrow Chimes are still ringing, and still making.",
+        "tone": "hot"
+      },
+      {
+        "if": "sealed",
+        "say": "The hold of the {name:ship} is welded shut. On still nights there is a sound in it like rain."
+      },
+      {
+        "if": "s_hold and not sealed",
+        "say": "The bugrats have the {name:ship} now, and each brood is stranger than the last.",
+        "tone": "warn"
+      },
+      {
+        "if": "interrupted",
+        "say": "The Interruptor still stands among the vent-palms. Nobody in the march has heard the sky answer in years.",
+        "tone": "hot"
+      },
+      {
+        "if": "ninth",
+        "say": "The ninth door stands open on the sky seen from underneath, and the singers have begun a count of what passes there.",
+        "tone": "good"
+      },
+      {
+        "if": "opened >= 1 and not ninth",
+        "say": "Some of the nine doors stand open. The rest are for somebody's grandchildren."
+      },
+      {
+        "if": "tablets",
+        "say": "The count is in clay now. It will outlast the singers who keep it.",
+        "tone": "good"
+      },
+      {
+        "if": "ring",
+        "say": "{Name:fer} has startalkers of its own, and a ring for them to stand in."
+      },
+      {
+        "if": "relics >= 1",
+        "say": "A lamp still burns over the gate without oil. The next generation will have to decide what it draws."
+      },
+      {
+        "if": "fallen >= 1",
+        "say": "There are names on the count that were alive when this began.",
+        "tone": "dim"
+      },
+      {
+        "if": "dread >= 30",
+        "say": "The dread did not lift with the {name:near}. It is in the lullabies.",
+        "tone": "hot"
+      },
+      {
+        "if": "dread < 10",
+        "say": "People sleep, in {name:fer}.",
+        "tone": "good"
+      },
+      {
+        "if": "pact_rigs and pact_taros",
+        "say": "Three holds answer one horn.",
+        "tone": "good"
+      },
+      {
+        "if": "awake",
+        "say": "{Name:kalhir} is open, and somebody in {name:fer} knows what the moon is.",
+        "tone": "good"
+      },
+      {
+        "if": "restored",
+        "say": "The {name:ship} is gone up through the curtains. The hollow where it lay is a place people walk out to."
+      }
+    ]
   }
 }

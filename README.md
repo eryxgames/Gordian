@@ -109,6 +109,11 @@ Out on a road or at a far place a hero may fall in with someone: a peddler of Ir
 of Riad, a Gor drover with a string of striders. One such meeting a season at most, and never
 in a season when something attacks.
 
+The great fights (the Nearing, the Tread, the Lair-moth, the Blinder, Meksurg, the
+Interruptor) are announced on a screen of their own, with their own music. The game ends on a
+reckoning: how it went in numbers, what your doings left behind in the world, and what is sung
+of each hero.
+
 Each hero has a number: press it in the orders, or type it alone at the prompt, to go straight
 to that hero's orders (`send 2 grove hunt` works too).
 

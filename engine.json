@@ -1,5 +1,5 @@
 {
   "repo": "https://github.com/eryxgames/CLIo",
   "ref": "main",
-  "needs": "def meeting"
+  "needs": "def tally_rows"
 }
