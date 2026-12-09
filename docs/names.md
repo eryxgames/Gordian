@@ -36,8 +36,9 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | Umbers (Umbra); Rime, Floe, Hoar, Nunat, Skerry | the ice people; camps | offered | |
 | Erds | humanoid off-worlders: castaways and their children | set (2026-12-09) | from Erd, "earth"; was Perds |
 | Ogs, Ngines, Meks | other off-world sailors: octopus-like; machines; robots and visibly mechanical androids, which degrade fast here | set (2026-12-09), not in the game | Meksurg is a Mek |
-| Gors | a people beside the Fers, given to the breeding and training of beasts and mounts | set (2026-12-09), not in the game | |
-| Iren | a place of the metal exchange: iron trade, tools and weapons bettered | set (2026-12-09), not in the game | |
+| Gors | a people beside the Fers, given to the breeding and training of beasts and mounts | set (2026-12-09) | in the game as a drover met on the flats: sells a tide-strider for 6 food; a herder may ride a day with the herd (herd +1) |
+| Iren | a place of the metal exchange: iron trade, tools and weapons bettered | set (2026-12-09) | in the game as a peddler met on the way: trades food for iron, sells an Iren blade (might +2), has the news of the road |
+| Riad | a place of teaching | set (2026-12-09) | in the game as a master met on the way, once to each hero: for 4 food, one strength the hero already has grows by one (might for anyone) |
 | Maidey, Sos, Kargo, Beacon | Erd places | offered | what they remember: mayday, SOS, cargo |
 | Erebus | where the cargo hauler came down | set | the cargo hauler of CLIo's *Derelict* has this name |
 | the Gird | the equatorial belt, under Gord | in the slice | girdle |

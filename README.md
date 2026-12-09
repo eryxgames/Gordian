@@ -105,6 +105,13 @@ the older way, `fights auto` to leave fights to the captains).
 A hero sent to hunt, patrol, dowse, scout or smoke the hold keeps at it season after season,
 and grows by it, until given another order (`rest ilka` has a hero leave off).
 
+Out on a road or at a far place a hero may fall in with someone: a peddler of Iren, a master
+of Riad, a Gor drover with a string of striders. One such meeting a season at most, and never
+in a season when something attacks.
+
+Each hero has a number: press it in the orders, or type it alone at the prompt, to go straight
+to that hero's orders (`send 2 grove hunt` works too).
+
 Enter alone opens the orders; Left or Esc on their first page closes them. When the game ends,
 each hero gets a line of song for what that hero did (`songs` says them as they stand).
 

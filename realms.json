@@ -2260,6 +2260,11 @@
         "kha": 3,
         "word": 1,
         "text": "From behind the eighth door: a circlet of {name:khal}, the red metal the old makers used for what was meant to last. It hears the sky before the sky speaks. Kha +3, word +1."
+      },
+      "irenblade": {
+        "name": "Iren blade",
+        "might": 2,
+        "text": "Bloom iron folded in the yards of {name:iren}, where the iron is weighed. Might +2."
       }
     },
     "events": [
@@ -3640,6 +3645,192 @@
         "name": "Startalk",
         "if": "kha >= 2 and not interrupted",
         "text": "Speak to the sky over one lane, once. What comes down it comes thinner. It is noticed."
+      }
+    },
+    "meetings": {
+      "peddler": {
+        "name": "A peddler of Iren",
+        "on": "any",
+        "chance": 0.15,
+        "text": "A peddler out of {name:iren}, where the iron is weighed, has stopped a scarab-cart in {who}'s way and let down its sides: blooms, blades, and a scale.",
+        "choices": [
+          {
+            "text": "Trade food for iron (6 food)",
+            "if": "food >= 8",
+            "say": "The scale is honest. {Who} sends the iron home by the next runner.",
+            "do": [
+              {
+                "stock": {
+                  "food": -6,
+                  "metal": 5
+                }
+              }
+            ]
+          },
+          {
+            "text": "Buy an Iren blade to carry (6 metal)",
+            "if": "metal >= 6",
+            "say": "{Who} tries three and keeps the fourth. Whatever {who} carried before goes home to the store.",
+            "do": [
+              {
+                "stock": {
+                  "metal": -6
+                }
+              },
+              {
+                "equip": "irenblade"
+              }
+            ]
+          },
+          {
+            "text": "Ask the news of the road",
+            "say": "The peddler has been everywhere and believes half of it. {Who} keeps the other half.",
+            "do": [
+              {
+                "stock": {
+                  "lore": 2,
+                  "notice": -1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Go on"
+          }
+        ]
+      },
+      "master": {
+        "name": "A master of Riad",
+        "on": "any",
+        "chance": 0.1,
+        "once_each": true,
+        "text": "By a fire at the wayside sits one of the masters of {name:riad}, where one thing is taught for a lifetime. The master watches {who} for an evening, and then says what is wrong with all of it.",
+        "choices": [
+          {
+            "text": "Learn the hand: might (4 food)",
+            "if": "food >= 10",
+            "say": "For three days {who} is made to stand, and only stand. On the fourth it is clear why.",
+            "do": [
+              {
+                "stock": {
+                  "food": -4
+                }
+              },
+              {
+                "grow": "might"
+              }
+            ]
+          },
+          {
+            "text": "Learn the ear: kha (4 food)",
+            "if": "food >= 10 and kha >= 1",
+            "say": "The master has {who} listen to one stone until it has said everything. It takes two nights.",
+            "do": [
+              {
+                "stock": {
+                  "food": -4
+                }
+              },
+              {
+                "grow": "kha"
+              }
+            ]
+          },
+          {
+            "text": "Learn the rein: herd (4 food)",
+            "if": "food >= 10 and herd >= 1",
+            "say": "The master's own beast is lent to {who}, and takes the lesson out of the master's hands.",
+            "do": [
+              {
+                "stock": {
+                  "food": -4
+                }
+              },
+              {
+                "grow": "herd"
+              }
+            ]
+          },
+          {
+            "text": "Learn the hammer: craft (4 food)",
+            "if": "food >= 10 and craft >= 1",
+            "say": "{Who} is given a nail to make, and makes it forty times.",
+            "do": [
+              {
+                "stock": {
+                  "food": -4
+                }
+              },
+              {
+                "grow": "craft"
+              }
+            ]
+          },
+          {
+            "text": "Learn the tongue: word (4 food)",
+            "if": "food >= 10 and word >= 1",
+            "say": "The master argues the other side of everything {who} says until {who} can too.",
+            "do": [
+              {
+                "stock": {
+                  "food": -4
+                }
+              },
+              {
+                "grow": "word"
+              }
+            ]
+          },
+          {
+            "text": "Thank the master, and go on"
+          }
+        ]
+      },
+      "drover": {
+        "name": "A Gor drover",
+        "on": "road",
+        "ground": [
+          "flat"
+        ],
+        "chance": 0.12,
+        "text": "A drover of the {name:gors} is moving a string of tide-striders along the flats, saying over to them, under the breath, the count of their mothers.",
+        "choices": [
+          {
+            "text": "Bargain for a strider (6 food)",
+            "if": "food >= 12",
+            "say": "It is led to the gate of {name:fer} by a child of the drover's, who will not come inside.",
+            "do": [
+              {
+                "stock": {
+                  "food": -6
+                }
+              },
+              {
+                "stable": {
+                  "strider": 1
+                }
+              }
+            ]
+          },
+          {
+            "text": "Ride a day with the herd (2 food)",
+            "if": "food >= 8 and herd >= 1",
+            "say": "{Who} rides at the tail of the string and is told, beast by beast, whose daughter each one is.",
+            "do": [
+              {
+                "stock": {
+                  "food": -2
+                }
+              },
+              {
+                "grow": "herd"
+              }
+            ]
+          },
+          {
+            "text": "Go on"
+          }
+        ]
       }
     }
   },
