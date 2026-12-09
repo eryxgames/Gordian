@@ -81,7 +81,7 @@
                   ]
                 },
                 {
-                  "title": "FLUX",
+                  "title": "DRIFT",
                   "size": 6,
                   "widgets": [
                     {
@@ -196,7 +196,7 @@
       }
     },
     "tides": {
-      "name": "Flux",
+      "name": "Drift",
       "levels": [
         "Still",
         "Flowing",
@@ -215,8 +215,8 @@
       "rise": 1.5,
       "forecast": "1 + 2 * skyreading",
       "notes": {
-        "High": "High flux: startalk is strong, old devices wear.",
-        "Storm": "Flux storm: the sky stands in curtains. Startalk is at its strongest; devices fail; {name:fer} is seen from far off."
+        "High": "The drift runs high: startalk is strong, old devices wear.",
+        "Storm": "A storm in the drift: the sky stands in curtains. Startalk is at its strongest; devices fail; {name:fer} is seen from far off."
       }
     },
     "stocks": {
@@ -268,7 +268,7 @@
       "watch": {
         "name": "Watch",
         "show": true,
-        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + 2 * drill + muster * idle + shipword * 2 * relics + 3 * beasts + 3 * tuned"
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + kha * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + 2 * drill + muster * idle + shipword * 2 * relics + 3 * beasts + 3 * tuned"
       },
       "relics": "lamp + pump",
       "wear": "(0.06 + 0.07 * tide) * (0.4 if stillroom else 1) * clamp(1 - 0.15 * craft, 0.4, 1) * (0.5 if soothe else 1)",
@@ -413,7 +413,7 @@
           "stone": 6
         },
         "needs": "startalk",
-        "text": "Watch for each hand, more the higher the flux: +1 when still, +4 in a storm."
+        "text": "Watch for each hand, more the higher the drift: +1 when still, +4 in a storm."
       },
       "lamp": {
         "name": "The Lamp",
@@ -467,7 +467,7 @@
         "cost": {
           "lore": 6
         },
-        "text": "The curtains read like weather. The flux is told two seasons further ahead."
+        "text": "The curtains read like weather. The drift is told two seasons further ahead."
       },
       "startalk": {
         "name": "Startalk",
@@ -475,7 +475,7 @@
         "cost": {
           "lore": 10
         },
-        "text": "Hands that can speak to the sky and have it answer: the lesser startalk, of fields and what moves in them. Opens the startalkers' ring."
+        "text": "Hands that can speak to the sky and have it answer: the lesser startalk, of the drift and what moves in it. What a startalker has of it is called kha. Opens the startalkers' ring."
       },
       "stillroom": {
         "name": "The still room",
@@ -586,7 +586,7 @@
             "text": "Walk the scarp face for a better seam: room for twenty more stone.",
             "if": "not seam",
             "if_text": "The seam is found.",
-            "chance": "0.4 + 0.1 * might + 0.1 * flux",
+            "chance": "0.4 + 0.1 * might + 0.1 * kha",
             "trains": "might",
             "say": "{Who} finds where the scarp runs clean: a seam the cutters can follow for years.",
             "do": [
@@ -632,7 +632,7 @@
           "dowse": {
             "name": "Dowse",
             "text": "A startalker walks the scrap and feels for what still holds a charge.",
-            "if": "flux >= 1 and diggings >= 1",
+            "if": "kha >= 1 and diggings >= 1",
             "if_text": "It wants a startalker, and diggings to walk.",
             "once": false,
             "seasons": 1,
@@ -645,7 +645,7 @@
                 }
               }
             ],
-            "trains": "flux",
+            "trains": "kha",
             "keeps": true,
             "deed": 3
           },
@@ -698,9 +698,9 @@
           "listen": {
             "name": "Listen to the Chimes",
             "text": "Sit a night under the oldest hull, where the ringing is.",
-            "if": "chimes and flux >= 1",
-            "if_text": "It wants the Chimes found, and one who can hear the sky (flux 1).",
-            "trains": "flux",
+            "if": "chimes and kha >= 1",
+            "if_text": "It wants the Chimes found, and one who can hear the sky (kha 1).",
+            "trains": "kha",
             "say": "{Who} sits a night under the hull. The Marrow Chimes are not an alarm and not a clock. They are a recipe: each figure they ring, something, somewhere, is put together to it.",
             "do": [
               {
@@ -740,12 +740,12 @@
           "retune": {
             "name": "Ring them a new figure",
             "text": "A startalker who has listened could give the Chimes something else to make.",
-            "if": "chimes_known and not stilled and not tuned and flux >= 4",
-            "if_text": "It wants one who has listened to them, and a strong voice (flux 4).",
-            "chance": "0.3 + 0.08 * flux",
+            "if": "chimes_known and not stilled and not tuned and kha >= 4",
+            "if_text": "It wants one who has listened to them, and a strong voice (kha 4).",
+            "chance": "0.3 + 0.08 * kha",
             "hurt": 2,
             "deadly": 0.15,
-            "trains": "flux",
+            "trains": "kha",
             "say": "{Who} sings the Chimes a figure of {who}'s own. The next thing they make walks to the gate of {name:fer} and stands there, facing out.",
             "do": [
               {
@@ -904,9 +904,9 @@
           "crew": {
             "name": "The crew deck",
             "text": "Above the hold, sealed doors and bunks. If anyone else lived, they are there, and afraid.",
-            "if": "s_hold and not held_wreck and (word >= 1 or perds)",
+            "if": "s_hold and not held_wreck and (word >= 1 or erds)",
             "if_text": "Past the hold, with the hull clear - and it wants someone who can talk a frightened stranger out (word 1), or the castaways' trust.",
-            "chance": "0.5 + 0.15 * word + 0.3 * perds",
+            "chance": "0.5 + 0.15 * word + 0.3 * erds",
             "trains": "word",
             "say": "Behind the last sealed door: four of the crew, alive on nothing for a season. They come out into the light of {name:gord} and one of them laughs.",
             "do": [
@@ -953,10 +953,10 @@
           "bridge": {
             "name": "The bridge",
             "text": "Forward, a room of dead glass - and one voice, still speaking to nobody. A startalker could answer it.",
-            "if": "s_crew and not held_wreck and flux >= 2",
-            "if_text": "Past the crew deck, with the hull clear - and it wants a startalker (flux 2).",
-            "chance": "0.5 + 0.1 * flux",
-            "trains": "flux",
+            "if": "s_crew and not held_wreck and kha >= 2",
+            "if_text": "Past the crew deck, with the hull clear - and it wants a startalker (kha 2).",
+            "chance": "0.5 + 0.1 * kha",
+            "trains": "kha",
             "say": "The ship's own voice answers {who}. It gives its count: where the {name:ship} was bound, what it carried, and what reached up from the moon and took it out of the sky.",
             "do": [
               {
@@ -1012,15 +1012,15 @@
           "vault": {
             "name": "The core vault",
             "text": "Under everything, behind a door that was never meant to open from outside.",
-            "if": "s_engine and s_bridge and not held_wreck and might + craft + flux >= 7",
-            "if_text": "It wants the engine room and the bridge first, the hull clear, and one who is strong, skilled and sky-wise at once (might, craft and flux 7 together).",
+            "if": "s_engine and s_bridge and not held_wreck and might + craft + kha >= 7",
+            "if_text": "It wants the engine room and the bridge first, the hull clear, and one who is strong, skilled and sky-wise at once (might, craft and kha 7 together).",
             "seasons": 1,
             "chance": 0.7,
             "hurt": 2,
             "deadly": 0.15,
             "trains": [
               "craft",
-              "flux"
+              "kha"
             ],
             "say": "The vault opens for {who}. In it, in a cradle, the thing the {name:ship} flew by: dark now, and waiting for something to turn in it.",
             "do": [
@@ -1139,7 +1139,7 @@
             "once": false,
             "hurt": 2,
             "deadly": 0.12,
-            "chance": "clamp((might + flux * (1 + tide) / 2 + 2 - lair_salt / 2) / 5, 0.1, 0.9)",
+            "chance": "clamp((might + kha * (1 + tide) / 2 + 2 - lair_salt / 2) / 5, 0.1, 0.9)",
             "trains": "might",
             "say": "{Who} comes down {name:salt} at dawn with fire behind. There are fewer of them now.",
             "do": [
@@ -1166,7 +1166,7 @@
             "once": false,
             "hurt": 2,
             "deadly": 0.2,
-            "chance": "clamp((might + flux * (1 + tide) / 2 - 1) / 5, 0.05, 0.9)",
+            "chance": "clamp((might + kha * (1 + tide) / 2 - 1) / 5, 0.05, 0.9)",
             "trains": "might",
             "say": "{Name:salt} is quiet. The nests burn for three nights, and the iron in them sings.",
             "do": [
@@ -1223,9 +1223,9 @@
             "once": false,
             "seasons": 1,
             "hurt": 2,
-            "chance": "clamp(0.6 + 0.08 * flux + 0.05 * might + 0.05 * tide - 0.07 * opened + 0.15 * doorword, 0.1, 0.95)",
+            "chance": "clamp(0.6 + 0.08 * kha + 0.05 * might + 0.05 * tide - 0.07 * opened + 0.15 * doorword, 0.1, 0.95)",
             "deadly": "0.03 * opened * (0.5 if doorword else 1)",
-            "trains": "flux",
+            "trains": "kha",
             "say": "{Who} opens another of the Nine Doors.",
             "do": [
               {
@@ -1286,7 +1286,7 @@
                     "gear": {
                       "crown": 1
                     },
-                    "say": "Behind the eighth door, on a seat cut for something taller than a person: a circlet. It is warm."
+                    "say": "Behind the eighth door, on a seat cut for something taller than a person: a circlet of {name:khal}. It is warm."
                   }
                 ]
               },
@@ -1439,7 +1439,7 @@
         "name": "Nak",
         "title": "Delver",
         "might": 2,
-        "flux": 1,
+        "kha": 1,
         "text": "Asks what lies under things, and goes to see.",
         "rise": [
           {
@@ -1532,8 +1532,8 @@
         "name": "Sen",
         "title": "Startalker",
         "might": 1,
-        "flux": 2,
-        "text": "Leans on the sky: finds what is buried, turns what comes. Stronger the higher the flux.",
+        "kha": 2,
+        "text": "Leans on the sky: finds what is buried, turns what comes. Stronger the higher the drift.",
         "song": 1,
         "titles": [
           "Startalker",
@@ -1598,7 +1598,7 @@
         "title": "Startalker",
         "call": "the ring-child",
         "named_at": 2,
-        "flux": 3,
+        "kha": 3,
         "text": "Came out of the startalkers' ring in a storm, speaking to the iron. Has no name yet: names are earned.",
         "named_text": "The ring-child comes back with a name the sky gave: {name:ka}.",
         "rise": [
@@ -1702,7 +1702,7 @@
         "name": "Oan",
         "title": "Singer",
         "song": 2,
-        "flux": 1,
+        "kha": 1,
         "text": "Keeps the count of the {name:whorls} and adds to it. Lore comes of having a singer at home.",
         "rise": [
           {
@@ -1836,10 +1836,10 @@
         "name": "Ward the gate",
         "verb": "talk",
         "kind": "lesser startalk",
-        "if": "(flux >= 2) and not interrupted",
-        "if_text": "It wants a surer voice: flux 2. And never while the Interruptor stands.",
+        "if": "(kha >= 2) and not interrupted",
+        "if_text": "It wants a surer voice: kha 2. And never while the Interruptor stands.",
         "lasts": 1,
-        "text": "The iron of the gate is asked to hold. Watch +2 this season, more the higher the flux. It is noticed.",
+        "text": "The iron of the gate is asked to hold. Watch +2 this season, more the higher the drift. It is noticed.",
         "say": "{Who} speaks to the gate, and the gate listens until the season turns.",
         "do": [
           {
@@ -1848,15 +1848,15 @@
             }
           }
         ],
-        "trains": "flux"
+        "trains": "kha"
       },
       "hush": {
         "name": "Hush the hold",
         "verb": "talk",
         "kind": "lesser startalk",
-        "if": "(flux >= 2) and not interrupted",
-        "if_text": "It wants a surer voice: flux 2. And never while the Interruptor stands.",
-        "text": "The hold's own hum is laid under the sky's. Notice falls, more the higher the flux. It holds two seasons and cannot be said again till then.",
+        "if": "(kha >= 2) and not interrupted",
+        "if_text": "It wants a surer voice: kha 2. And never while the Interruptor stands.",
+        "text": "The hold's own hum is laid under the sky's. Notice falls, more the higher the drift. It holds two seasons and cannot be said again till then.",
         "say": "{Who} walks the wall saying one low thing over and over. From the flats, {name:fer} is a little harder to find.",
         "lasts": 2,
         "do": [
@@ -1866,30 +1866,30 @@
             }
           }
         ],
-        "trains": "flux"
+        "trains": "kha"
       },
       "soothe": {
         "name": "Soothe the relics",
         "verb": "talk",
         "kind": "lesser startalk",
-        "if": "(flux >= 1 and relics >= 1) and not interrupted",
+        "if": "(kha >= 1 and relics >= 1) and not interrupted",
         "if_text": "It wants a startalker, and a relic to sit with. And never while the Interruptor stands.",
         "lasts": 2,
         "text": "A night beside the old devices, talking the sky off them. They wear half as fast for two seasons.",
         "say": "{Who} sits the night with the old devices. In the morning they run sweeter.",
-        "trains": "flux"
+        "trains": "kha"
       },
       "wake": {
         "name": "Wake the Lamp",
         "verb": "talk",
         "kind": "greater startalk",
-        "if": "(flux >= 4 and perds and lamp < 1) and not interrupted",
-        "if_text": "It wants flux 4, and a dead lamp over the gate. And never while the Interruptor stands.",
+        "if": "(kha >= 4 and erds and lamp < 1) and not interrupted",
+        "if_text": "It wants kha 4, and a dead lamp over the gate. And never while the Interruptor stands.",
         "cost": {
           "metal": 3
         },
         "chance": "0.4 + 0.1 * tide",
-        "text": "A dead relic is told what it was. It may remember. Likelier the higher the flux.",
+        "text": "A dead relic is told what it was. It may remember. Likelier the higher the drift.",
         "say": "{Who} holds the dead glass and tells it what it was. It remembers.",
         "do": [
           {
@@ -1902,21 +1902,21 @@
           }
         ],
         "fail_say": "{Who} holds the dead glass a long time. It stays glass.",
-        "trains": "flux"
+        "trains": "kha"
       },
       "curtain": {
         "name": "Call the curtain down",
         "verb": "talk",
         "kind": "great startalk",
-        "if": "(flux >= 6 and tide >= 2) and not interrupted",
-        "if_text": "Only the strongest can, flux 6, and only under a high sky. And never while the Interruptor stands.",
+        "if": "(kha >= 6 and tide >= 2) and not interrupted",
+        "if_text": "Only the strongest can, kha 6, and only under a high sky. And never while the Interruptor stands.",
         "tires": 2,
         "deed": true,
         "text": "The sky's fire is called to ground on what walks toward {name:fer}. All of it is the weaker; all the moon sees it done.",
         "say": "{Who} stands on the wall and says the long word. The curtain comes down on the flats like a hand.",
         "do": [
           {
-            "weaken": "flux + 2 * tide"
+            "weaken": "kha + 2 * tide"
           },
           {
             "stock": {
@@ -1924,7 +1924,7 @@
             }
           }
         ],
-        "trains": "flux"
+        "trains": "kha"
       },
       "spearhead": {
         "name": "Make a spear",
@@ -1976,7 +1976,7 @@
           "metal": 3,
           "lore": 3
         },
-        "text": "Scrap wire wound the way the startalkers say: flux +1 for whoever carries it.",
+        "text": "{Name:khal} wire out of the old hulls, wound the way the startalkers say: kha +1 for whoever carries it.",
         "say": "{Who} winds the wire the way the startalkers say, and it hums when the sky does.",
         "do": [
           {
@@ -1993,12 +1993,12 @@
         "kind": "learned startalk",
         "learned": true,
         "lessons": 2,
-        "learn": "flux >= 2",
-        "learn_text": "{Who} has not the voice for it yet (flux 2).",
+        "learn": "kha >= 2",
+        "learn_text": "{Who} has not the voice for it yet (kha 2).",
         "if": "(relics >= 1) and not interrupted",
         "if_text": "It wants one of the old devices awake to hear it. And never while the Interruptor stands.",
         "lasts": 2,
-        "trains": "flux",
+        "trains": "kha",
         "text": "The word the {name:ship}'s own voice answers to. For two seasons the old devices keep watch with the hold: Watch +2 for each.",
         "say": "{Who} says the ship-word over the old devices, and they turn, a little, toward the flats.",
         "learn_say": "The voice on the bridge says one word twice, slowly, as to a child. {Who} has it: the ship-word."
@@ -2009,10 +2009,10 @@
         "kind": "learned startalk",
         "learned": true,
         "anywhere": true,
-        "learn": "flux >= 1",
-        "learn_text": "{Who} cannot hear it to say it (flux 1).",
+        "learn": "kha >= 1",
+        "learn_text": "{Who} cannot hear it to say it (kha 1).",
         "lasts": 1,
-        "trains": "flux",
+        "trains": "kha",
         "text": "Said at a door of the nine, it asks what stands before the door to stand aside. This season the next door is likelier, and kinder to whoever fails at it.",
         "say": "{Who} says the door-word. Something in the dark ahead moves over, the way a sleeper does.",
         "learn_say": "Behind the third door the word is cut into the wall, one sign to a pace. {Who} walks it until it can be said: the door-word.",
@@ -2223,8 +2223,8 @@
       },
       "rod": {
         "name": "Talking-rod",
-        "flux": 1,
-        "text": "Wound wire that carries the voice. Flux +1."
+        "kha": 1,
+        "text": "Wound {name:khal} wire that carries the voice. Iron sings in a storm; {name:khal} only listens. Kha +1."
       },
       "sidearm": {
         "name": "Sidearm",
@@ -2240,9 +2240,9 @@
       },
       "hummer": {
         "name": "Humming stone",
-        "flux": 1,
+        "kha": 1,
         "song": 1,
-        "text": "From behind the second door. It keeps a note. Flux +1, song +1."
+        "text": "From behind the second door. It keeps a note. Kha +1, song +1."
       },
       "glaive": {
         "name": "Door-glaive",
@@ -2252,14 +2252,14 @@
       "mantle": {
         "name": "Still-mantle",
         "might": 2,
-        "flux": 2,
-        "text": "From behind the sixth door. The air stands still round whoever wears it. Might +2, flux +2."
+        "kha": 2,
+        "text": "From behind the sixth door. The air stands still round whoever wears it. Might +2, kha +2."
       },
       "crown": {
         "name": "Listening crown",
-        "flux": 3,
+        "kha": 3,
         "word": 1,
-        "text": "From behind the eighth door. It hears the sky before the sky speaks. Flux +3, word +1."
+        "text": "From behind the eighth door: a circlet of {name:khal}, the red metal the old makers used for what was meant to last. It hears the sky before the sky speaks. Kha +3, word +1."
       }
     },
     "events": [
@@ -2282,7 +2282,7 @@
         ],
         "choices": [
           {
-            "text": "Open the gate. Take the {name:perds} in, and what they carry.",
+            "text": "Open the gate. Take the {name:erds} in, and what they carry.",
             "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it.",
             "do": [
               {
@@ -2293,7 +2293,7 @@
                 "stock": {
                   "lore": 3
                 },
-                "set": "perds"
+                "set": "erds"
               },
               {
                 "random": [
@@ -2555,7 +2555,7 @@
         "id": "doors_3",
         "if": "opened >= 3",
         "role": "story",
-        "text": "Behind the third door: a room of rods in racks, wound wire, cold. One still hums when the sky does.",
+        "text": "Behind the third door: a room of rods in racks, wound in {name:khal}, cold. One still hums when the sky does.",
         "do": [
           {
             "gear": {
@@ -2834,7 +2834,7 @@
           }
         ],
         "from": "salt",
-        "field": "might + flux * (1 + tide) / 2",
+        "field": "might + kha * (1 + tide) / 2",
         "met_text": "The shamblers are turned on the road, and drift back toward the Stair.",
         "on_met": [
           {
@@ -2867,7 +2867,7 @@
         "from": "salt",
         "to": "wreck",
         "strength": "2 + lair_salt / 2 + tide",
-        "field": "might + flux * (1 + tide) / 2",
+        "field": "might + kha * (1 + tide) / 2",
         "text": "Mag-shamblers leave {name:salt} for the wreck of {name:wreck}.",
         "met_text": "The shamblers find the {name:ship} kept, and go back up the Stair.",
         "reached_text": "There are lights in the hull of the {name:ship} that are not fires. Nothing more comes out of it until they are driven off.",
@@ -2907,7 +2907,7 @@
         "to": "cut",
         "holds": true,
         "strength": "1 + lair_salt / 2 + tide",
-        "field": "might + flux * (1 + tide) / 2",
+        "field": "might + kha * (1 + tide) / 2",
         "deadly": 0.1,
         "trains": "might",
         "wants": "after the quarry",
@@ -2950,7 +2950,7 @@
         "to": "scrap",
         "holds": true,
         "strength": "1 + lair_salt / 2 + tide",
-        "field": "might + flux * (1 + tide) / 2",
+        "field": "might + kha * (1 + tide) / 2",
         "deadly": 0.1,
         "trains": "might",
         "wants": "after the diggings",
@@ -3080,7 +3080,7 @@
         "called": true,
         "from": "doors",
         "strength": "7 + dread / 5 + opened / 2",
-        "field": "might + flux * (1 + tide) / 2",
+        "field": "might + kha * (1 + tide) / 2",
         "deadly": 0.25,
         "hurt": 3,
         "wants": "after whoever speaks to the sky",
@@ -3129,7 +3129,7 @@
         "called": true,
         "from": "salt",
         "strength": "9 + lair_salt / 2 + 4 * lamp",
-        "field": "might + flux * (1 + tide) / 2",
+        "field": "might + kha * (1 + tide) / 2",
         "deadly": 0.2,
         "hurt": 3,
         "wants": "after the brightest thing on the flats",
@@ -3189,7 +3189,7 @@
         "called": true,
         "from": "scrap",
         "strength": "5 + turn / 4",
-        "field": "might + flux * (1 + tide) / 2",
+        "field": "might + kha * (1 + tide) / 2",
         "deadly": 0.1,
         "hurt": 2,
         "wants": "after nothing anybody can name",
@@ -3360,7 +3360,7 @@
         "hurt": 3,
         "wants": "after its patients",
         "trains": "might",
-        "text": "Meksurg has left the {name:ship}: the surgeon of it, a machine, its mind gone to rot in the flux. It is coming for the four it kept alive. It has not finished with them.",
+        "text": "Meksurg has left the {name:ship}: the surgeon of it, a machine, its mind gone to rot in the drift: overfluxed, the castaways say. It is coming for the four it kept alive. It has not finished with them.",
         "held_text": "Meksurg is stopped at the gate, still reciting. When its case is opened there is a fifth of the crew inside, kept, breathing.",
         "lost_text": "Meksurg walks into {name:fer} with great gentleness, and takes its patients home.",
         "met_text": "{Who} stops Meksurg on the flats. In its case, when it is opened: one more of the crew, kept, breathing.",
@@ -3525,8 +3525,8 @@
       },
       "art": {
         "name": "Startalk",
-        "text": "Speak to the sky over them. More under a high flux. It is noticed.",
-        "if": "flux >= 2",
+        "text": "Speak to the sky over them. More under a high drift. It is noticed.",
+        "if": "kha >= 2",
         "edge": "1 + tide / 2",
         "won": "The air goes thick as water round them, and every blade they carry turns in the hand."
       }
@@ -3638,7 +3638,7 @@
       "reserve_name": "The reserve",
       "art": {
         "name": "Startalk",
-        "if": "flux >= 2 and not interrupted",
+        "if": "kha >= 2 and not interrupted",
         "text": "Speak to the sky over one lane, once. What comes down it comes thinner. It is noticed."
       }
     }
@@ -3739,7 +3739,7 @@
                   ]
                 },
                 {
-                  "title": "FLUX",
+                  "title": "DRIFT",
                   "size": 6,
                   "widgets": [
                     {
@@ -3858,7 +3858,7 @@
         "formula": "pact_rigs + pact_taros"
       },
       "watch": {
-        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + flux * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + phalanx * post_hands + 5 * arsenal + 3 * pacts"
+        "formula": "1 + 3 * wall + 2 * post_hands + 1.5 * forge_hands + ring_hands * (1 + tide) + 4 * lamp + might + kha * (1 + tide) / 2 + wallhands + craft * forge + ward * (2 + tide) + phalanx * post_hands + 5 * arsenal + 3 * pacts"
       }
     },
     "works": {
@@ -4022,10 +4022,10 @@
           "descend": {
             "name": "Descend",
             "text": "Go down into {name:kalhir}, where the stone that is not stone goes deep. It opens under a high sky, to one who can ask.",
-            "if": "flux >= 5 and tide >= 2",
-            "if_text": "{Name:kalhir} is shut. It opens under a high sky, and only to a great startalker (flux 5).",
+            "if": "kha >= 5 and tide >= 2",
+            "if_text": "{Name:kalhir} is shut. It opens under a high sky, and only to a great startalker (kha 5).",
             "seasons": 2,
-            "chance": "0.3 + 0.05 * flux",
+            "chance": "0.3 + 0.05 * kha",
             "hurt": 3,
             "deadly": 0.25,
             "say": "{Who} comes up out of {name:kalhir} after two seasons, older by more than that, and tells the council what the moon is, who made it, and what the things that walk it are for.",
@@ -4040,7 +4040,7 @@
             ],
             "fail_say": "The deep parts of {name:kalhir} are not where they were when {who} went in.",
             "fall_text": "{Name:kalhir} closes. {Who} is inside it.",
-            "trains": "flux"
+            "trains": "kha"
           }
         }
       },
@@ -4092,7 +4092,7 @@
         ],
         "choices": [
           {
-            "text": "Open the gate. Take the {name:perds} in, and what they carry.",
+            "text": "Open the gate. Take the {name:erds} in, and what they carry.",
             "say": "Two households of them stay. They hang a lamp over the gate that burns without oil, and the dark stands back from it.",
             "do": [
               {
@@ -4103,7 +4103,7 @@
                 "stock": {
                   "lore": 3
                 },
-                "set": "perds"
+                "set": "erds"
               },
               {
                 "random": [
@@ -4365,7 +4365,7 @@
         "id": "doors_3",
         "if": "opened >= 3",
         "role": "story",
-        "text": "Behind the third door: a room of rods in racks, wound wire, cold. One still hums when the sky does.",
+        "text": "Behind the third door: a room of rods in racks, wound in {name:khal}, cold. One still hums when the sky does.",
         "do": [
           {
             "gear": {

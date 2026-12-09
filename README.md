@@ -116,7 +116,7 @@ each hero gets a line of song for what that hero did (`songs` says them as they 
 - **Gord**, a giant planet, circles Er Prime in 2.8 of our years. **Gordian Moon** circles Gord.
 - A year on the moon has four seasons, by where Er Minor stands: **Ember** (it lights the night),
   **Setting**, **Deep** (true dark), **Rising**.
-- Every 61 years the two suns come close: **the Nearing**. The flux of the sky rises to it, and
+- Every 61 years the two suns come close: **the Nearing**. The drift of the sky rises to it, and
   everything on the moon moves.
 - The moon is very old and may have been built. Devices fail there. Some of what walks it was
   made, long ago, and does not fail.
@@ -129,7 +129,7 @@ the notes of the first version (2024-25), not yet brought into line with the abo
 ```
 play.py  play.sh  play.bat  engine.json            start the game; which CLIo it runs on
 game.json  scenes.json  items.json  texts.json     the game, as CLIo reads it
-realms.json                                        the hold: seasons, flux, stocks, works, findings,
+realms.json                                        the hold: seasons, drift, stocks, works, findings,
                                                    events, threats, sites, heroes - every name and
                                                    number is here. "great" is the Great Year: it is
                                                    "like" "fer", and holds only what differs

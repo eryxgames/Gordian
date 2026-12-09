@@ -14,7 +14,10 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | Gordian Moon | the moon | set | "of Gord" |
 | the Nearing | the suns' closest approach, every 61 years (88 seasons) | in the slice | |
 | Ember, Setting, Deep, Rising | the seasons, by where Er Minor stands | in the slice | |
-| Flux: Still, Flowing, High, Storm | the state of the sky's fields | in the slice | |
+| The drift: Still, Flowing, High, Storm | the state of the sky's fields, in the moon's own word | set (2026-12-09) | was "flux"; flux stays the off-world, technical word (flux-sailing, Flux Magia) |
+| kha | what a startalker has of the art: the strength once called flux | set (2026-12-09) | cf. Kha'Sol, "sun, radiation", in the Lingua Gordiana |
+| khal | a bronze-like red metal, for artifacts and a startalker's tools: it carries the drift without being seized by it, and does not rust | set (2026-12-09) | *aes* in neospeak |
+| overfluxed, underfluxed | jargon of battle engineers and cargo haulers | set (2026-12-09) | Meksurg is overfluxed |
 | the Whorls | the belts of latitude | in the slice (a mention) | the eight whorls of the Spindle in the Myth of Er |
 | a tide, a turn, a month, a year | the calendar, offered: a **tide** is one circuit of the moon round Gord (3.55 days); a **turn** is two tides, Gord once across the sky; a **month** is 22 tides (78 days); a **year** is 13 months = 286 tides, which is Gord's own year (286.2) to within a day; a Great Year is 22 years. Four seasons of three months, and a thirteenth month that belongs to none | offered (the numbers follow from Gord's 1016-day year and the 3.55-day moon; the 3.55 was a free choice) | 13 x 22 tides a year, 22 years a Great Year |
 | the Spindle | the world's axis | offered | the Spindle of Necessity |
@@ -31,8 +34,11 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | Vents (Ventus); Calda, Fuma, Foro, Castra, Therm | the rift people; holds | offered | wind, and the hot vents |
 | Kryss (Krystalloi); Prys, Faset, Lumen, Beryl, Shard | the crystal people; holds | offered | |
 | Umbers (Umbra); Rime, Floe, Hoar, Nunat, Skerry | the ice people; camps | offered | |
-| Perds (Perditus) | castaways and their children | in the slice | the lost |
-| Maidey, Sos, Kargo, Beacon | Perd places | offered | what they remember: mayday, SOS, cargo |
+| Erds | humanoid off-worlders: castaways and their children | set (2026-12-09) | from Erd, "earth"; was Perds |
+| Ogs, Ngines, Meks | other off-world sailors: octopus-like; machines; robots and visibly mechanical androids, which degrade fast here | set (2026-12-09), not in the game | Meksurg is a Mek |
+| Gors | a people beside the Fers, given to the breeding and training of beasts and mounts | set (2026-12-09), not in the game | |
+| Iren | a place of the metal exchange: iron trade, tools and weapons bettered | set (2026-12-09), not in the game | |
+| Maidey, Sos, Kargo, Beacon | Erd places | offered | what they remember: mayday, SOS, cargo |
 | Erebus | where the cargo hauler came down | set | the cargo hauler of CLIo's *Derelict* has this name |
 | the Gird | the equatorial belt, under Gord | in the slice | girdle |
 | the Scarplands | the scarp country of the Gird, tide-flexed and broken, where the Fers have their holds; Fer's march lies in it | set (the term); in the slice | the first notes: "the Tidally-Flexed Equatorial Scarplands" |
@@ -53,7 +59,7 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | starsail | a ship or probe from outside, flying or fallen (the Erebus is one) | set |
 | skiff | a vessel of the moon's own peoples, under sail or otherwise driven | set |
 | flux-sailing | the Ancients' way of travel, a thing of legend: some guardian constructs and a few devices still do it | set |
-| startalk | the art of the flux (the MHD fields and the physics that hangs on them): in its lesser modes, finding the way, finding what is buried, small workings; in its greater, making things, and - for the strongest shamans - destroying. Kin to Eryxian Ethnosorcery (Star Talk, the Stellar Arts) | set (was "weaving") |
+| startalk | the art of the drift (the MHD fields and the physics that hangs on them): in its lesser modes, finding the way, finding what is buried, small workings; in its greater, making things, and - for the strongest shamans - destroying. Kin to Eryxian Ethnosorcery (Star Talk, the Stellar Arts) | set (was "weaving") |
 | startalker, the startalkers' ring | one who has the art; where a hold's startalkers stand together | in the slice |
 | scarab, tide-strider | mounts: scarp and scrap; flats and fens | in the slice (from the bestiary) |
 | starsailor | one who came down in a starsail | in the slice (offered) |
@@ -65,17 +71,17 @@ numbers all open to change).
 
 | Working | Kind | Needs | Does |
 | --- | --- | --- | --- |
-| Ward the gate | lesser startalk | flux 2 | watch +2 this season, more under a higher flux; a little notice |
-| Hush the hold | lesser startalk | flux 2 | notice falls, more under a higher flux; holds two seasons |
-| Soothe the relics | lesser startalk | flux 1, a relic | relics wear half as fast for two seasons |
-| Wake the Lamp | greater startalk | flux 4, a dead Lamp, 3 metal | may bring the Lamp back; likelier under a higher flux |
-| Call the curtain down | great startalk | flux 6, a High or Storm sky | everything walking toward the hold is weaker; much notice; the startalker mends two seasons |
+| Ward the gate | lesser startalk | kha 2 | watch +2 this season, more under a higher drift; a little notice |
+| Hush the hold | lesser startalk | kha 2 | notice falls, more under a higher drift; holds two seasons |
+| Soothe the relics | lesser startalk | kha 1, a relic | relics wear half as fast for two seasons |
+| Wake the Lamp | greater startalk | kha 4, a dead Lamp, 3 metal | may bring the Lamp back; likelier under a higher drift |
+| Call the curtain down | great startalk | kha 6, a High or Storm sky | everything walking toward the hold is weaker; much notice; the startalker mends two seasons |
 | Make a spear | craft | craft 1, a forge, 3 metal | a spear: might +1 for whoever carries it |
 | Make ring-mail | craft | craft 2, a forge, 5 metal | ring-mail: might +2 |
-| Make a talking-rod | craft | craft 2, the Startalk finding, 3 metal, 3 lore | a talking-rod: flux +1 |
+| Make a talking-rod | craft | craft 2, the Startalk finding, 3 metal, 3 lore | a talking-rod: kha +1 |
 
 Also gear: the **sidearm** Vey comes with (might +2), which fails within a few seasons, sooner
-under a high flux - as every device from outside does.
+under a high drift - as every device from outside does.
 
 ### Workings that are learned
 
@@ -84,8 +90,8 @@ he knows. All names **offered**.
 
 | Working | Comes to a hero | Does |
 | --- | --- | --- |
-| The ship-word | answering the voice on the Erebus's bridge; or taught, two seasons, flux 2 | the old devices keep watch: +2 each, two seasons |
-| The door-word | behind the third of the Nine Doors; or taught, one season, flux 1 | said at a door: the next is likelier this season, and less deadly |
+| The ship-word | answering the voice on the Erebus's bridge; or taught, two seasons, kha 2 | the old devices keep watch: +2 each, two seasons |
+| The door-word | behind the third of the Nine Doors; or taught, one season, kha 1 | said at a door: the next is likelier this season, and less deadly |
 | Boarding drill | Vey knows it; taught, two seasons, might 3 | watch +2 for two seasons |
 | Muster the households | Gram, as Gate-warden | watch +1 this season for each idle household |
 | Ride the bounds | Ilka and Hor, as Outrider | notice -2, dread -1 |
@@ -102,9 +108,9 @@ one for each level above the first, three at most. Might +1 each. When the hero 
 hurt, one of them may be lost. **The stable**: a strider gentled at the Vent-palms, or called
 in, waits at the gate for whoever takes it (`give strider gram`).
 
-**Behind the Nine Doors** (all **offered**): the second, a humming stone (flux +1, song +1); the
+**Behind the Nine Doors** (all **offered**): the second, a humming stone (kha +1, song +1); the
 third, the door-word; the fourth, a door-glaive (might +3); the fifth, worked metal; the sixth, a
-still-mantle (might +2, flux +2); the eighth, a listening crown (flux +3, word +1); the ninth, the
+still-mantle (might +2, kha +2); the eighth, a listening crown (kha +3, word +1); the ninth, the
 sky seen from underneath (lore, and dread falls). **The Beastmaster** (Bry's third title) can take
 a **scarp-stalker**, a mount that halves every road, and set **beasts at the gate** (watch +3).
 
@@ -113,7 +119,7 @@ a **scarp-stalker**, a mount that halves every road, and set **beasts at the gat
 | Thing | Comes | The twist |
 | --- | --- | --- |
 | The Lair-moth | when the Salt Stair's lair is 7, or after it is burned out | the nests were laid by it; it makes for the Lamp (stronger while the Lamp burns); beaten, the Stair is quiet for good |
-| The Marrow Chimes | found under the Diggings | they ring things into being (the chime-born). Still them (craft 2): no more wardens, and the Lamp goes out with them. Or listen, then ring them a new figure (flux 4): what they make next guards the gate (watch +3) |
+| The Marrow Chimes | found under the Diggings | they ring things into being (the chime-born). Still them (craft 2): no more wardens, and the Lamp goes out with them. Or listen, then ring them a new figure (kha 4): what they make next guards the gate (watch +3) |
 | The Interruptor | once a door of the nine is open and there are startalkers | walks to the Vent-palms and stands; no startalk answers while it does, and only might can pull it down |
 | Blinders, the Blinder | in the Deep; the Blinder at dread 30 | on the field nothing of them is seen: no lane shows where they come, but for what the Lamp picks out |
 | Meksurg | after the crew deck is opened | the ship's surgeon, its mind rotted; comes for the four it kept alive. In its case, when it is stopped, a fifth |
@@ -142,18 +148,18 @@ each is, the titles, and every number: in the game, open to change.
 | Hero | Titles | Strengths | Comes |
 | --- | --- | --- | --- |
 | Gram | Warden, Gate-warden, Wall-captain | might 4 | a defence that held; a wall or a watch post built; a warden broken on the wall |
-| Nak | Delver, Deep-delver, Doorbreaker | might 2, flux 1 | the quarry or the diggings built; a store filled; found behind one of the Nine Doors |
+| Nak | Delver, Deep-delver, Doorbreaker | might 2, kha 1 | the quarry or the diggings built; a store filled; found behind one of the Nine Doors |
 | Bry | Herder, Drover, Beastmaster | herd 2, might 2; a tide-strider | the vent-palms built; the households growing in an Ember |
-| Sen | Startalker, Skyspeaker, Stormcaller | might 1, flux 2, song 1 | a finding learned; a flux storm; the singers' lodge built |
+| Sen | Startalker, Skyspeaker, Stormcaller | might 1, kha 2, song 1 | a finding learned; a storm in the drift; the singers' lodge built |
 | Ilka | Rider, Outrider, Road-captain | might 3, herd 1; a scarab | a trade with the Rigs riders; the households growing; hulk-houses built |
 | Vey | Starsailor | might 2, craft 1; a tide-strider, a sidearm; boarding drill | one of three who may step forward if the castaways are taken in; or found when the Erebus is taken back |
 | Sol | Shipguard, Wall-sergeant, Shield of the hold | might 4; a sidearm; boarding drill | as Vey |
 | Kab | Shipmaster, Pilot of the flats, Second founder | word 2, craft 1, might 1; the ship-word | as Vey |
 | Chi | Ship's cook, Quartermaster, Chief | craft 1, herd 1, word 1; learns "Salt it down" | found alive on the Erebus's crew deck |
-| Ka | Startalker, Skyspeaker, Stormcaller | flux 3; "the ring-child" until the name is earned | the startalkers' ring built; a flux storm once there is a lodge |
+| Ka | Startalker, Skyspeaker, Stormcaller | kha 3; "the ring-child" until the name is earned | the startalkers' ring built; a storm in the drift once there is a lodge |
 | Dru | Smith, Ironwright, Relic-smith | craft 2, might 2 | the forge built; the metal store full |
 | Hor | Rider, Outrider, Road-captain | might 3, word 1; a scarab | beaten in the ring at Rigs; a trade there; a threat stopped on the road |
-| Oan | Singer, Count-keeper, Loremaster | song 2, flux 1 | one of the first findings |
+| Oan | Singer, Count-keeper, Loremaster | song 2, kha 1 | one of the first findings |
 | Tesh | Envoy, Speaker, Oathbinder | word 2, might 1 | visitors let up onto the wall; a trade at Rigs |
 
 ## What there is to do in the march
@@ -166,20 +172,20 @@ each is, the titles, and every number: in the game, open to change.
 | Rigs | trade; bargain for a scarab; hear the rumours (the Nine Doors); ride in the ring (Hor) |
 | the Salt Stair | scout it; raid it (the lair is 3 the less); burn it out, once it is raided down to 4 |
 | the Nine Doors | open the next door: nine of them, each harder; rods behind the third, the map of Kalhir and Rihlak behind the sixth, the stair behind the ninth |
-| the Erebus | the cargo hold (might) - the crew deck (word) and the engine room (craft) - the bridge (flux), where the beacon is silenced or left to call - the core vault |
+| the Erebus | the cargo hold (might) - the crew deck (word) and the engine room (craft) - the bridge (kha), where the beacon is silenced or left to call - the core vault |
 | any place something holds | stand there, and fight it for the place |
 
 ## What gathers
 
 | Name | What | Standing |
 | --- | --- | --- |
-| the lair | the Salt Stair's number: it grows each season, faster in the Deep and under a high flux; everything that comes down from it is as strong as it is | in the game |
+| the lair | the Salt Stair's number: it grows each season, faster in the Deep and under a high drift; everything that comes down from it is as strong as it is | in the game |
 | takers | shamblers that come for the quarry, the diggings or the wreck and stay: the work there brings nothing until they are driven out | in the game |
 | Dread | what gathers whatever Fer does: it rises each season, with notice and with the lair; six signs mark it | in the game |
 | the Tread | what walks out of the west, from the Nine Doors, when the signs have run: older than the wardens, after whoever speaks to the sky. It comes back | in the game (offered: its name and what it is) |
 
-What the strengths do, for heroes at home: **might** and **flux** stand on the wall (flux the more
-the higher the sky's flux) and meet what walks the roads; **song** brings lore; **word** keeps Fer
+What the strengths do, for heroes at home: **might** and **kha** stand on the wall (kha the more
+the higher the drift) and meet what walks the roads; **song** brings lore; **word** keeps Fer
 less noticed, and gets more in trade; **herd** brings food; **craft** adds to the watch where
 there is a forge, and makes relics last.
 
@@ -217,7 +223,7 @@ there is a forge, and makes relics last.
 
 | Name | What | Standing |
 | --- | --- | --- |
-| Mag-shamblers | living, slow, crusted in iron filings; stirred by dark and flux | in the slice (from the bestiary) |
+| Mag-shamblers | living, slow, crusted in iron filings; stirred by dark and drift | in the slice (from the bestiary) |
 | the Bent | people once, of a hold that did not last a Nearing | in the slice |
 | wardens | constructs of the Ancients, shielded, drawn to working machines | in the slice |
 | visitors | off-worlders in sealed suits, with motives of their own | in the slice |

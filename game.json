@@ -4,12 +4,12 @@
   "subtitle": "The Last Generation",
   "description": "Strategy by turns on a moon where machines fail. Keep the hold of Fer through the six years before the Nearing.",
   "author": "Daniel Sandner",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "website": "eryxian.com",
   "words": {
     "fers": "Fers",
     "ship": "Erebus",
-    "perds": "Perds",
+    "erds": "Erds",
     "taros": "Taros",
     "gird": "Gird",
     "scarplands": "Scarplands",
@@ -19,7 +19,8 @@
     "whorls": "Whorls",
     "hask": "Old Hask",
     "gord": "Gord",
-    "er_minor": "Er Minor"
+    "er_minor": "Er Minor",
+    "khal": "khal"
   },
   "style": "elegant",
   "console": {"like": "amber", "border": "heavy", "menu_look": "line", "menu_border": "heavy"},
