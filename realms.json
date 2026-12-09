@@ -540,7 +540,9 @@
                   "food": "3 + herd"
                 }
               }
-            ]
+            ],
+            "keeps": true,
+            "deed": 3
           },
           "gentle": {
             "name": "Gentle a strider",
@@ -611,7 +613,9 @@
                   "dread": -1
                 }
               }
-            ]
+            ],
+            "keeps": true,
+            "deed": 3
           }
         }
       },
@@ -641,7 +645,9 @@
                 }
               }
             ],
-            "trains": "flux"
+            "trains": "flux",
+            "keeps": true,
+            "deed": 3
           },
           "dig": {
             "name": "Dig deep",
@@ -1049,7 +1055,9 @@
                 }
               }
             ],
-            "fail_say": "The wind turns. {Who} smokes a great deal of open flat."
+            "fail_say": "The wind turns. {Who} smokes a great deal of open flat.",
+            "keeps": true,
+            "deed": 3
           },
           "seal": {
             "name": "Seal the hold",
@@ -1119,7 +1127,9 @@
                   "dread": -2
                 }
               }
-            ]
+            ],
+            "keeps": true,
+            "deed": 3
           },
           "raid": {
             "name": "Raid",

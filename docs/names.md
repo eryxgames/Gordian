@@ -39,7 +39,7 @@ open to change. **Offered**: suggested, not used yet. All of them live in data (
 | Uranga, Abaas | the equatorial continent / region | set (notes) | |
 | Kalhir / Rihlak | two ruins of the Ancients on opposed sides of the moon: standing landmarks of a stone-like material, with deep and high parts, that change over time | set | a name and its mirror (was Kalir / Rilak) |
 | Noleth / Thelon | a second mirrored pair | offered | from the author's Noleth and Ethelon |
-| Barath, Angara, Garnus | places | set (notes) | |
+| Barath, Angara, Gars | places (Gars was Garnus: "Oan of Gars") | set (notes) | |
 | Kalhir (on the map of the Great Year) | far down the scarp past the Nine Doors; shut, except under a high sky to a great startalker | in the game | |
 | the Tell, the Polis, the Republic | the three ages of knowing in the Great Year | in the game (from the rules) | |
 | the Hold, the League, the Awakening, the Departure | the four endings of the Great Year | in the game (from the rules) | |
@@ -188,7 +188,6 @@ there is a forge, and makes relics last.
 | Name | Standing | From |
 | --- | --- | --- |
 | Asha / Ashar (the zone), Mount Meru (at the pole), Borea | set (notes) | |
-| Varga | offered | Svarga, heaven; sounds as Varog's own |
 | Iry | offered | Iriy, the Slavic paradise the birds fly to |
 | Aaru | offered | the Egyptian Field of Reeds (for northern methane fens) |
 | Druva, Hara, Thula, Himin | offered | the fixed pole star; the Avestan world mountain; Thule; the Norse heaven-cliffs |

@@ -102,6 +102,9 @@ A fight you lead is fought on a field: three lanes, your line along them, a rese
 each round, heroes as captains, and an enemy that masses, feints or stands (`fights stands` for
 the older way, `fights auto` to leave fights to the captains).
 
+A hero sent to hunt, patrol, dowse, scout or smoke the hold keeps at it season after season,
+and grows by it, until given another order (`rest ilka` has a hero leave off).
+
 Enter alone opens the orders; Left or Esc on their first page closes them. When the game ends,
 each hero gets a line of song for what that hero did (`songs` says them as they stand).
 
