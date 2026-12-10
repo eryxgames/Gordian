@@ -255,7 +255,7 @@
         "start": 4,
         "max": 100,
         "show_max": false,
-        "rate": "0.5 + 0.5 * deep + notice / 60 + lair_salt / 20"
+        "rate": "(0.5 + 0.5 * deep + notice / 60 + lair_salt / 20) * dreading"
       },
       "opened": {
         "name": "Doors opened",
@@ -279,7 +279,7 @@
       "name": "households",
       "start": 6,
       "eats": {
-        "food": 1
+        "food": "hunger"
       },
       "growth": "0.34 if food > people * 2 else 0",
       "room": "6 + 3 * hulks",
@@ -3549,6 +3549,7 @@
         "habit": "Bugrats do not circle and do not wait. There are only more of them."
       }
     },
+    "threat_scale": "threat",
     "fail_if": "people < 3",
     "fail_text": "Too few are left to keep a wall. The last households of {name:fer} load what they can carry and take the {name:gird} road east.",
     "empty_text": "No one is left in {name:fer}.",
@@ -4223,7 +4224,7 @@
         "rate": "0.15 * people + 0.25 * works + (2 - stillroom) * (lamp + pump) + 2 * storm + diggings - 2.5 - 0.3 * word + 0.5 * (polis + republic) - 0.5 * council - 0.3 * pacts - notice / 12"
       },
       "dread": {
-        "rate": "0.15 + 0.25 * deep + notice / 250 + lair_salt / 60"
+        "rate": "(0.15 + 0.25 * deep + notice / 250 + lair_salt / 60) * dreading"
       }
     },
     "values": {

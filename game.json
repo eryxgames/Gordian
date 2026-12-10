@@ -4,7 +4,7 @@
   "subtitle": "The Last Generation",
   "description": "Strategy by turns on a moon where machines fail. Keep the hold of Fer through the six years before the Nearing.",
   "author": "Daniel Sandner",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "website": "eryxian.com",
   "words": {
     "fers": "Fers",
@@ -27,6 +27,7 @@
   },
   "style": "elegant",
   "console": {"like": "amber", "border": "heavy", "menu_look": "line", "menu_border": "heavy"},
+  "menus": "bar",
   "initial_scene": "fer",
   "title_banner": {"style": "line", "palette": "amber"},
   "show_title": false,
@@ -37,6 +38,21 @@
     "last": {"name": "The Last Generation", "description": "Twenty-four seasons: the six years before the Nearing. One hold, one wall."},
     "year": {"name": "The Great Year", "description": "Eighty-eight seasons, Nearing to Nearing: three ages, four ways to end.",
              "on_start": [{"goto": "great"}]}
+  },
+  "difficulty": {
+    "name": "Sung",
+    "prompt": "How is it sung?",
+    "default": "count",
+    "values": {"threat": 1, "hunger": 1, "dreading": 1},
+    "levels": {
+      "lullaby": {"name": "As a lullaby", "score": 0.75,
+                  "description": "Easier. What comes to the wall comes weaker, the households eat less, and dread gathers slowly. For a first telling.",
+                  "values": {"threat": 0.8, "hunger": 0.9, "dreading": 0.8}},
+      "count": {"name": "As the count has it", "description": "The moon as it is."},
+      "dirge": {"name": "As a dirge", "score": 1.5,
+                "description": "Harder. What comes to the wall comes stronger, the households eat more, and dread gathers fast.",
+                "values": {"threat": 1.25, "hunger": 1.1, "dreading": 1.25}}
+    }
   },
   "score": {"realm_score": 1, "win": 100}
 }

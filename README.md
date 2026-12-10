@@ -48,7 +48,14 @@ git clone https://github.com/eryxgames/Gordian
 cd Gordian
 python play.py            # or: ./play.sh (Linux, macOS), play.bat (Windows)
 python play.py --mode year     # straight to the Great Year
+python play.py --difficulty dirge   # and the level, unasked: lullaby, count, dirge
 ```
+
+A new game asks two things: which telling (the last six years, or the whole Great Year) and
+how it is sung - **as a lullaby** (easier: what comes to the wall comes weaker, the
+households eat less, dread gathers slowly), **as the count has it** (the moon as it is) or
+**as a dirge** (harder; and the score counts for more). Ctrl+C leaves the game at once, with
+the terminal as it was; `save` first if the season is worth keeping.
 
 The game is this folder; the engine is [CLIo](https://github.com/eryxgames/CLIo). The first time,
 `play.py` fetches the engine named in `engine.json` into `.clio/` here - a folder git ignores, so
@@ -63,6 +70,7 @@ cd CLIo
 python clio.py ../Gordian              # play
 python clio.py ../Gordian --check      # look the game's files over
 python -m engine.realm ../Gordian 12   # a steward plays each telling twelve times: how often Fer stands
+python -m engine.realm ../Gordian fer 12 --difficulty all   # ...the short one, at every level
 ```
 
 **Two views.** In the **screen** view the map of the march, the stores and the sky stay at the

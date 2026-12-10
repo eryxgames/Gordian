@@ -192,8 +192,28 @@ def main(argv):
         given = argv[i + 1]
         del argv[i:i + 2]
     home = engine(update, given)
-    return subprocess.call([sys.executable, os.path.join(home, "clio.py"), HERE] + argv)
+    return played([sys.executable, os.path.join(home, "clio.py"), HERE] + argv)
+
+
+def played(command):
+    """The game run to its end: what it exits with. Ctrl+C reaches the game as well as this launcher (they
+    share the terminal), and it is the game's to answer - it puts the terminal back and leaves - so the
+    launcher only waits for it, and says nothing."""
+    try:
+        game = subprocess.Popen(command)
+    except KeyboardInterrupt:
+        return 130
+    while True:
+        try:
+            return game.wait()
+        except KeyboardInterrupt:
+            continue
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        code = main(sys.argv[1:])
+    except KeyboardInterrupt:                        # while the engine was being fetched: no traceback
+        sys.stderr.write("\nStopped.\n")
+        code = 130
+    sys.exit(code)

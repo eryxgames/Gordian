@@ -138,6 +138,12 @@ Erebus's hold sealed or gone to the bugrats, the doors, the count in clay, the l
 then the songs. Nineteen lines in the short game, three more in the Great Year; all **offered**.
 The six great fights have a `herald`: a card before the fight, and battle music.
 
+**How it is sung** (`difficulty` in `game.json`): three levels, asked after the telling - *as a
+lullaby* (`threat` 0.8, `hunger` 0.9, `dreading` 0.8; score x 0.75), *as the count has it* (all 1)
+and *as a dirge* (1.25, 1.1, 1.25; score x 1.5). `threat` multiplies the strength of everything
+that comes (`threat_scale`), `hunger` is what a household eats, `dreading` multiplies the rate at
+which dread gathers. Names and numbers **offered**.
+
 **The songs** (`songs` in `realms.json`): when the game ends, each hero is given one line, chosen
 by what that hero did: stood in the road, was carried home too often, taught, tried everything,
 or was simply there. Eighteen lines, the grand ones first; all **offered**. `songs` at the prompt
