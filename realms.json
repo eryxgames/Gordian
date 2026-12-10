@@ -2208,6 +2208,60 @@
         "text": "The striders and the hounds of the hold, set before the gate and told to stay. Watch +3 for two seasons.",
         "say": "{Who} sets the beasts before the gate. They stay. Things on the flats see them there and think again.",
         "learn_say": "The beasts of the hold stand where {who} puts them."
+      },
+      "lament": {
+        "name": "The dirge",
+        "verb": "sing",
+        "kind": "singer's, in a fight",
+        "if": "song >= 1",
+        "trains": "song",
+        "text": "In a fight. Sung over the lane where the singer stands, it weakens what comes down that lane until the fight is over.",
+        "field": {
+          "weaken": "clamp(0.15 + 0.05 * song, 0.15, 0.4)",
+          "lasts": "fight",
+          "text": "What comes down this lane comes weaker, till the fight is over.",
+          "say": "{Who} sings the dirge over {lane}: every name that ever ended there. What comes down it comes slower."
+        }
+      },
+      "squall": {
+        "name": "Squall",
+        "verb": "talk",
+        "kind": "lesser startalk, in a fight",
+        "if": "kha >= 2 and not interrupted",
+        "trains": "kha",
+        "text": "In a fight. A squall in the drift over the lane where the startalker stands: for one round, what comes down it comes much thinner.",
+        "field": {
+          "weaken": "clamp(0.25 + 0.05 * kha, 0.3, 0.6)",
+          "text": "This round, what comes down this lane comes much thinner.",
+          "say": "{Who} calls a squall down on {lane}. It lasts as long as a held breath, and that is long enough."
+        }
+      },
+      "driftread": {
+        "name": "Read the drift",
+        "verb": "talk",
+        "kind": "lesser startalk, in a fight",
+        "if": "kha >= 1 and not interrupted",
+        "trains": "kha",
+        "text": "In a fight. The startalker listens to the drift over the field: the next round is seen as it truly comes, no feint and nothing hidden.",
+        "field": {
+          "reveal": true,
+          "text": "The next round is seen as it truly comes: no feint, and nothing hidden.",
+          "say": "{Who} listens to the drift over the field. What comes next will not come unseen."
+        }
+      },
+      "closeline": {
+        "name": "Close the line",
+        "verb": "call",
+        "kind": "captain's, in a fight",
+        "if": "might >= 3",
+        "trains": "might",
+        "text": "In a fight. Where the captain stands, a breached line is made whole again, and stands firmer for the round.",
+        "field": {
+          "mend": true,
+          "strengthen": 0.15,
+          "text": "A breached line here is whole again, and firmer this round.",
+          "say": "{Who} closes the line at {lane}: shields locked, and the gap gone."
+        }
       }
     },
     "gear": {
@@ -3708,11 +3762,7 @@
       "lead": "Take the field yourself: the lanes, round by round",
       "leave": "Leave it to the captains",
       "reserve_name": "The reserve",
-      "art": {
-        "name": "Startalk",
-        "if": "kha >= 2 and not interrupted",
-        "text": "Speak to the sky over one lane, once. What comes down it comes thinner. It is noticed."
-      }
+      "art": false
     },
     "meetings": {
       "peddler": {

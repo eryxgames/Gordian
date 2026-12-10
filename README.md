@@ -48,14 +48,16 @@ git clone https://github.com/eryxgames/Gordian
 cd Gordian
 python play.py            # or: ./play.sh (Linux, macOS), play.bat (Windows)
 python play.py --mode year     # straight to the Great Year
-python play.py --difficulty dirge   # and the level, unasked: lullaby, count, dirge
+python play.py --difficulty warrior   # and the path, unasked: listener, warrior
 ```
 
 A new game asks two things: which telling (the last six years, or the whole Great Year) and
-how it is sung - **as a lullaby** (easier: what comes to the wall comes weaker, the
-households eat less, dread gathers slowly), **as the count has it** (the moon as it is) or
-**as a dirge** (harder; and the score counts for more). Ctrl+C leaves the game at once, with
-the terminal as it was; `save` first if the season is worth keeping.
+which path - the **Path of a Listener** (the moon as it is) or the **Path of a Warrior**
+(harder: what comes to the wall comes stronger, the households eat more, dread gathers fast;
+and the score counts for more). A third path opens when the Warrior's has been walked to a
+hold that stood. `new` at the prompt (or New game in the menu) begins again, asking both.
+Ctrl+C leaves the game at once, with the terminal as it was; `save` first if the season is
+worth keeping.
 
 The game is this folder; the engine is [CLIo](https://github.com/eryxgames/CLIo). The first time,
 `play.py` fetches the engine named in `engine.json` into `.clio/` here - a folder git ignores, so
@@ -108,7 +110,11 @@ called in waits at the gate, and `give strider gram` gives it.
 
 A fight you lead is fought on a field: three lanes, your line along them, a reserve to send
 each round, heroes as captains, and an enemy that masses, feints or stands (`fights stands` for
-the older way, `fights auto` to leave fights to the captains).
+the older way, `fights auto` to leave fights to the captains). A captain can work something
+on the lane he stands in, each working once a fight: a singer's **dirge** weakens what comes
+down it for the rest of the fight; a startalker's **squall** thins it far more, for one round;
+**reading the drift** shows the next round as it truly comes; a strong arm can **close the
+line** where it was breached.
 
 A hero sent to hunt, patrol, dowse, scout or smoke the hold keeps at it season after season,
 and grows by it, until given another order (`rest ilka` has a hero leave off).

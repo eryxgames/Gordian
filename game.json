@@ -4,7 +4,7 @@
   "subtitle": "The Last Generation",
   "description": "Strategy by turns on a moon where machines fail. Keep the hold of Fer through the six years before the Nearing.",
   "author": "Daniel Sandner",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "website": "eryxian.com",
   "words": {
     "fers": "Fers",
@@ -40,18 +40,23 @@
              "on_start": [{"goto": "great"}]}
   },
   "difficulty": {
-    "name": "Sung",
-    "prompt": "How is it sung?",
-    "default": "count",
+    "name": "Walked",
+    "prompt": "Which path?",
+    "default": "listener",
+    "opened": "A new path is open: {name}.",
     "values": {"threat": 1, "hunger": 1, "dreading": 1},
     "levels": {
-      "lullaby": {"name": "As a lullaby", "score": 0.75,
-                  "description": "Easier. What comes to the wall comes weaker, the households eat less, and dread gathers slowly. For a first telling.",
-                  "values": {"threat": 0.8, "hunger": 0.9, "dreading": 0.8}},
-      "count": {"name": "As the count has it", "description": "The moon as it is."},
-      "dirge": {"name": "As a dirge", "score": 1.5,
-                "description": "Harder. What comes to the wall comes stronger, the households eat more, and dread gathers fast.",
-                "values": {"threat": 1.25, "hunger": 1.1, "dreading": 1.25}}
+      "listener": {"name": "Path of a Listener",
+                   "description": "The moon as it is. Listen first: the sky, the count and the wall will each say what they need.",
+                   "text": "You have selected the path of a listener. Walk well."},
+      "warrior": {"name": "Path of a Warrior", "score": 1.5,
+                  "description": "Harder. What comes to the wall comes stronger, the households eat more, and dread gathers fast.",
+                  "text": "You have selected the path of a warrior. Walk well.",
+                  "values": {"threat": 1.25, "hunger": 1.1, "dreading": 1.25}},
+      "noreturn": {"name": "Path of No Return", "score": 2, "after": "warrior",
+                   "description": "Hardest. The road south, that nobody walks back: everything comes harder, and the stores are never enough.",
+                   "text": "You have selected the path of no return. Walk well.",
+                   "values": {"threat": 1.5, "hunger": 1.2, "dreading": 1.5}}
     }
   },
   "score": {"realm_score": 1, "win": 100}

@@ -138,11 +138,21 @@ Erebus's hold sealed or gone to the bugrats, the doors, the count in clay, the l
 then the songs. Nineteen lines in the short game, three more in the Great Year; all **offered**.
 The six great fights have a `herald`: a card before the fight, and battle music.
 
-**How it is sung** (`difficulty` in `game.json`): three levels, asked after the telling - *as a
-lullaby* (`threat` 0.8, `hunger` 0.9, `dreading` 0.8; score x 0.75), *as the count has it* (all 1)
-and *as a dirge* (1.25, 1.1, 1.25; score x 1.5). `threat` multiplies the strength of everything
-that comes (`threat_scale`), `hunger` is what a household eats, `dreading` multiplies the rate at
-which dread gathers. Names and numbers **offered**.
+**The paths** (`difficulty` in `game.json`): asked after the telling. *Path of a Listener* (the
+game as written: `threat`, `hunger`, `dreading` all 1) and *Path of a Warrior* (1.25, 1.1, 1.25;
+score x 1.5) are open from the first; *Path of No Return* (1.5, 1.2, 1.5; score x 2) is shown
+only once a game on the Warrior's path has been won. Each is answered "You have selected the
+path of ... Walk well." `threat` multiplies the strength of everything that comes
+(`threat_scale`), `hunger` is what a household eats, `dreading` multiplies the rate at which
+dread gathers. The paths' names are the author's (Listener, Warrior); "No Return" (after the
+Southland of No Return) and all numbers are **offered**.
+
+**Workings in a fight** (`field` on a working in `realms.json`): done by a captain on the lane he
+stands in, each once a fight. *The dirge* (song 1: takes 0.15 + 0.05 x song off the lane, for the
+fight), *Squall* (kha 2: 0.25 + 0.05 x kha, for the round), *Read the drift* (kha 1: the next
+round is seen truly), *Close the line* (might 3: a breached line whole again, 15% firmer for the
+round). "Dirge" as an attack is the author's; the rest **offered** (squall from his storm words).
+The field's one unnamed art ("Startalk") is gone: the squall is what it was.
 
 **The songs** (`songs` in `realms.json`): when the game ends, each hero is given one line, chosen
 by what that hero did: stood in the road, was carried home too often, taught, tried everything,
