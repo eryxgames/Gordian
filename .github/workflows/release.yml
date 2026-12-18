@@ -1,0 +1,75 @@
+# Release: push a tag like v0.20.0 and this workflow
+#   1. checks the tag matches "version" in game.json,
+#   2. fetches the engine (CLIo, at the "ref" of engine.json) and has it look the game over (--check),
+#   3. builds two folders with tools/build.py, the engine inside both, so nothing is fetched to play:
+#        gordian-moon-VERSION          needs Python 3.8+ (Windows, Linux, macOS, Termux)
+#        gordian-moon-VERSION-windows  Python is inside it: unzip, and start "Gordian Moon.bat"
+#   4. makes a GitHub release with both as zips, its notes the "## VERSION" section of CHANGELOG.md,
+#   5. pushes both to itch.io with butler (if the BUTLER_API_KEY secret is set).
+#
+# Once, by hand: make the project on itch.io (its address is ITCH_PROJECT below: user/game), and put an
+# itch.io API key (itch.io -> Settings -> API keys) in this repository's secrets as BUTLER_API_KEY.
+# itch.io channels: "windows" (Python inside) and "win-linux-mac" (the game and its engine; Python 3.8+).
+# For a release that stays as it was built, set "ref" in engine.json to a tag of CLIo first, not a branch.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  ITCH_PROJECT: eryxgames/gordian
+  PYTHON_VERSION: "3.12"
+  PYTHON_EMBED: https://www.python.org/ftp/python/3.12.8/python-3.12.8-embed-amd64.zip
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - name: Tag matches the game's version
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          game=$(python3 -c "import json; print(json.load(open('game.json'))['version'])")
+          echo "tag $version, game $game"
+          test "$version" = "$game"
+          awk -v v="$version" '$1=="##" && $2==v {on=1; next} /^## / {on=0} on' CHANGELOG.md > notes.md
+          test -s notes.md || echo "Gordian Moon $version." > notes.md
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: The engine
+        run: |
+          repo=$(python3 -c "import json; print(json.load(open('engine.json'))['repo'])")
+          ref=$(python3 -c "import json; print(json.load(open('engine.json')).get('ref') or 'main')")
+          git clone --depth 1 --branch "$ref" "$repo" "$RUNNER_TEMP/clio"
+          git -C "$RUNNER_TEMP/clio" log -1 --format="CLIo %h (%s)"
+      - name: The game's files, looked over
+        run: python3 "$RUNNER_TEMP/clio/clio.py" . --check
+      - name: Build
+        run: |
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/python-embed.zip" "$PYTHON_EMBED"
+          python3 tools/build.py --engine "$RUNNER_TEMP/clio" --windows "$RUNNER_TEMP/python-embed.zip"
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "dist/gordian-moon-$VERSION.zip" "dist/gordian-moon-$VERSION-windows.zip" \
+            --title "Gordian Moon $VERSION" --notes-file notes.md
+      - name: Push to itch.io
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          if [ -z "$BUTLER_API_KEY" ]; then echo "No BUTLER_API_KEY secret: skipping itch.io"; exit 0; fi
+          curl -fsSL --retry 5 -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler && chmod +x butler/butler
+          ./butler/butler -V
+          ./butler/butler push "dist/gordian-moon-$VERSION-windows" "$ITCH_PROJECT:windows" --userversion "$VERSION"
+          ./butler/butler push "dist/gordian-moon-$VERSION" "$ITCH_PROJECT:win-linux-mac" --userversion "$VERSION"
+          # what itch.io made of them (a build still processing, or failed there, is said here)
+          ./butler/butler status "$ITCH_PROJECT:windows" || true
+          ./butler/butler status "$ITCH_PROJECT:win-linux-mac" || true

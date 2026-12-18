@@ -108,6 +108,11 @@ hero's second title, or taught by one hero to another (`teach vey drill gram`). 
 sends two households from the works to walk with a hero as his spears; a strider gentled or
 called in waits at the gate, and `give strider gram` gives it.
 
+What a hero comes by (a find on the road, a door's gift, a mount brought in) is his to take up
+first: you see what it gives beside what he has, and choose whether he takes it or it goes to
+the store or the stable at Fer. In his orders, **Gear and ride** shows what he carries and
+rides and what each thing waiting at Fer would give in its place.
+
 A fight you lead is fought on a field: three lanes, your line along them, a reserve to send
 each round, heroes as captains, and an enemy that masses, feints or stands (`fights stands` for
 the older way, `fights auto` to leave fights to the captains). A captain can work something
@@ -159,7 +164,10 @@ realms.json                                        the hold: seasons, drift, sto
                                                    events, threats, sites, heroes - every name and
                                                    number is here. "great" is the Great Year: it is
                                                    "like" "fer", and holds only what differs
-docs/                                              names, older lore notes
+docs/                                              names, older lore notes, how a release is made
+tools/build.py                                     builds the game with its engine inside, for a release
+itch/                                              the itch.io page: its texts, cover and screenshots
+.github/workflows/release.yml                      a tag builds, and pushes to GitHub and itch.io
 legacy/prototype/                                  the first version in Python (2024-25), kept for reference
 ```
 
